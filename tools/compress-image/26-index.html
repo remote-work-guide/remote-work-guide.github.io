@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضغط الصور أونلاين مجانًا — تقليل حجم JPG وPNG بدون رفع</title>
+<meta name="description" content="اضغط صور JPG وPNG وWebP في متصفحك: اختار الجودة أو حدّد حجم معيّن، ونزّل الصور الأصغر. مفيش رفع، مفيش تسجيل، وبيانات التصوير بتتشال من الصورة.">
+<link rel="canonical" href="https://remote-work-guide.github.io/compress-image/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ضغط الصور — أداة مجانية تعمل في متصفحك">
+<meta property="og:description" content="قلّل حجم صورك بدون رفعها على أي سيرفر. جودة تختارها، أو حجم تحدده، وبيانات الموقع والتاريخ بتتشال.">
+<meta property="og:url" content="https://remote-work-guide.github.io/compress-image/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "ضغط الصور",
+      "url": "https://remote-work-guide.github.io/compress-image/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Any modern browser with JavaScript",
+      "inLanguage": ["ar", "en"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "أداة مجانية لضغط صور JPG وPNG وWebP داخل المتصفح، بجودة تختارها أو حجم تحدده، بدون رفع الصور إلى أي سيرفر."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "قد إيه الحجم بيقل؟", "acceptedAnswer": { "@type": "Answer", "text": "صور الموبايل عادةً بتقل من 50% لـ85% على جودة 0.75–0.8، وده أقل من اللي العين بتلاحظه في أغلب الحالات. لو اخترت تصغير الأبعاد كمان، النسبة بتزيد." } },
+        { "@type": "Question", "name": "هل الأبعاد بتتغير؟", "acceptedAnswer": { "@type": "Answer", "text": "لأ، إلا لو اخترت من الإعدادات تصغير أطول ضلع. الضغط لوحده بيقلل الجودة مش المقاس." } },
+        { "@type": "Question", "name": "هل الضغط بيشيل بيانات التصوير؟", "acceptedAnswer": { "@type": "Answer", "text": "أيوه. الصورة الناتجة بتتعاد ترميزها، فبيانات EXIF زي مكان التصوير وتاريخه وطراز الكاميرا بتتشال. ده مفيد قبل نشر صورة على الإنترنت." } },
+        { "@type": "Question", "name": "ليه صورة PNG مش بتقل أوي؟", "acceptedAnswer": { "@type": "Answer", "text": "PNG ضغطه بدون فقدان، والمتصفح ما بيقدرش يعمل ضغط PNG أحسن من الأصلي. لو الصورة مش محتاجة شفافية، حوّلها JPG من الإعدادات وهتقل بكتير." } },
+        { "@type": "Question", "name": "هل صوري بتترفع على سيرفر؟", "acceptedAnswer": { "@type": "Answer", "text": "لا. الصفحة بدون سيرفر خلفي، والضغط بيحصل جوه متصفحك، وتقدر تفصل الإنترنت بعد فتح الصفحة وتكمّل عادي." } },
+        { "@type": "Question", "name": "فيه حد لعدد الصور؟", "acceptedAnswer": { "@type": "Answer", "text": "مفيش حد من عندنا. لو عندك عشرات الصور بحجم كبير، اشتغل على الكمبيوتر." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">ضغط الصور وتقليل حجمها</h1>
+    <p class="lede" data-i18n="lede">قلّل حجم صور JPG وPNG وWebP من غير ما ترفعها على أي سيرفر. اختار الجودة بنفسك، أو حدّد الحجم اللي محتاجه والأداة تدور عليه. صور كتير مرة واحدة.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.batch">دفعة واحدة</span></li>
+      <li class="chip"><span data-i18n="chip.exif">بيشيل بيانات الموقع من الصورة</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">أداة الضغط</h2>
+
+      <div class="drop" id="drop" role="button" tabindex="0" aria-describedby="drop-sub" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب الصور هنا</strong>
+        <span id="drop-sub" data-i18n="drop.sub">أو اضغط لاختيار الصور — JPG وPNG وWebP، صور كتير مرة واحدة</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار صور</span></span>
+        <input id="file" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden>
+      </div>
+
+      <ol class="files" id="files" aria-live="polite"></ol>
+
+      <div class="opts" id="opts" hidden>
+        <div class="field full">
+          <span class="label" data-i18n="opt.mode">طريقة الضغط</span>
+          <div class="seg" role="group" data-i18n-attr="aria-label:opt.mode">
+            <button type="button" id="mode-q" aria-pressed="true" data-i18n="opt.mode.quality">بجودة محددة</button>
+            <button type="button" id="mode-s" aria-pressed="false" data-i18n="opt.mode.size">بحجم محدد</button>
+          </div>
+        </div>
+        <div class="field" id="f-quality">
+          <label for="quality"><span data-i18n="opt.quality">الجودة</span>: <span id="qval">78%</span></label>
+          <input id="quality" type="range" min="40" max="95" step="1" value="78">
+          <small data-i18n="opt.quality.hint">78% مناسبة لأغلب الصور. أقل = حجم أصغر وجودة أقل.</small>
+        </div>
+        <div class="field" id="f-target" hidden>
+          <label for="target" data-i18n="opt.target">الحجم المطلوب لكل صورة (كيلوبايت)</label>
+          <input id="target" type="number" min="20" max="5000" step="10" value="200" inputmode="numeric">
+          <small data-i18n="opt.target.hint">الأداة تدور على أعلى جودة توصل للحجم ده. لو مش ممكن، بتعطيك أصغر حجم تقدر عليه.</small>
+        </div>
+        <div class="field">
+          <label for="maxdim" data-i18n="opt.maxdim">أطول ضلع</label>
+          <select id="maxdim">
+            <option value="0" data-i18n="opt.maxdim.keep">من غير تصغير</option>
+            <option value="2000">2000 px</option>
+            <option value="1600">1600 px</option>
+            <option value="1200">1200 px</option>
+            <option value="800">800 px</option>
+          </select>
+          <small data-i18n="opt.maxdim.hint">تصغير الأبعاد بيقلل الحجم أكتر، ومفيد لصور الويب.</small>
+        </div>
+        <div class="field">
+          <label for="format" data-i18n="opt.format">صيغة الناتج</label>
+          <select id="format">
+            <option value="auto" data-i18n="opt.format.auto">نفس الصيغة (PNG يفضل PNG)</option>
+            <option value="jpeg" data-i18n="opt.format.jpeg">JPG (أصغر حجم، بدون شفافية)</option>
+            <option value="webp" data-i18n="opt.format.webp">WebP (أصغر من JPG غالبًا)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="run">
+        <button class="btn btn-primary" id="run" type="button" disabled data-i18n="run">اضغط الصور</button>
+        <button class="btn btn-ghost" id="reset" type="button" hidden data-i18n="reset">ابدأ من جديد</button>
+      </div>
+      <p class="hint" data-i18n="hint">الصور بتتعاد ترميزها في متصفحك، فبيانات التصوير (المكان والتاريخ) بتتشال من الناتج.</p>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript. فعّله في المتصفح وجرّب تاني.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>اختار الصور.</strong> اسحبها على الصفحة، أو اضغط واختارها. تقدر تختار عشرات الصور مرة واحدة.</li>
+        <li><strong>اختار الجودة أو الحجم.</strong> جودة 78% مناسبة لأغلب الحالات. أو حدّد حجم بالكيلوبايت (مثلًا 200 ك.ب لصورة في موقع أو استمارة) والأداة تدور على الجودة اللي توصله.</li>
+        <li><strong>نزّل الناتج.</strong> كل صورة لوحدها، أو الكل في ملف ZIP واحد.</li>
+      </ol>
+
+      <h2>ليه صورك ما بتطلعش من جهازك</h2>
+      <p>الصفحة ملفات ثابتة على GitHub Pages: مفيش سيرفر بيستقبل صور، ولا حساب، ولا قاعدة بيانات. المتصفح بيفك ترميز الصورة ويحطها على canvas ويعيد ترميزها من جديد على جهازك، والناتج بيتنزّل عندك مباشرة.</p>
+      <p>اختبر بنفسك: افتح الصفحة، افصل الإنترنت، واضغط صورك. هتشتغل عادي.</p>
+
+      <div class="note">
+        <p><strong>فايدة جانبية مهمة:</strong> لأن الصورة بتتعاد ترميزها، بيانات التصوير المخزنة جواها (مكان التصوير بالـGPS، تاريخ ووقت التصوير، طراز الكاميرا) بتتشال من الناتج. الصورة الأصلية على جهازك ما بتتغيرش، لكن النسخة اللي بتنزّلها نضيفة من البيانات دي.</p>
+      </div>
+
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>مفيش ضغط بدون فقدان.</strong> أي ضغط في المتصفح معناه إعادة ترميز، فجزء من التفاصيل بيتشال. على 78% أغلب الناس مش بيلاحظوا الفرق، لكن لو الصورة للطباعة أو لملف عمل، استخدم جودة 90% أو فوق.</li>
+        <li><strong>PNG مش بيقل أوي.</strong> ضغط PNG بدون فقدان، والمتصفح ما بيقدرش يعمل أحسن من الأصلي. لو الشفافية مش مطلوبة، اختار صيغة JPG.</li>
+        <li><strong>الشفافية بتتحول أبيض</strong> لو اخترت JPG لصورة PNG فيها خلفية شفافة.</li>
+        <li><strong>مش بيحسّن الصورة.</strong> الضغط بيقلل الحجم، مش بيصلّح صورة مشوشة أو قديمة.</li>
+        <li><strong>الصيغ المدعومة:</strong> JPG وPNG وWebP. صور HEIC من الآيفون لازم تتحول الأول.</li>
+      </ul>
+
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+        <details><summary>قد إيه الحجم بيقل؟</summary><div class="a"><p>صور الموبايل عادةً بتقل من 50% لـ85% على جودة 0.75–0.8، وده أقل من اللي العين بتلاحظه في أغلب الحالات. لو اخترت تصغير الأبعاد كمان، النسبة بتزيد.</p></div></details>
+        <details><summary>هل الأبعاد بتتغير؟</summary><div class="a"><p>لأ، إلا لو اخترت من الإعدادات تصغير أطول ضلع. الضغط لوحده بيقلل الجودة مش المقاس.</p></div></details>
+        <details><summary>هل الضغط بيشيل بيانات التصوير؟</summary><div class="a"><p>أيوه. الصورة الناتجة بتتعاد ترميزها، فبيانات EXIF زي مكان التصوير وتاريخه وطراز الكاميرا بتتشال. ده مفيد قبل نشر صورة على الإنترنت.</p></div></details>
+        <details><summary>ليه صورة PNG مش بتقل أوي؟</summary><div class="a"><p>PNG ضغطه بدون فقدان، والمتصفح ما بيقدرش يعمل ضغط PNG أحسن من الأصلي. لو الصورة مش محتاجة شفافية، حوّلها JPG من الإعدادات وهتقل بكتير.</p></div></details>
+        <details><summary>هل صوري بتترفع على سيرفر؟</summary><div class="a"><p>لا. الصفحة بدون سيرفر خلفي، والضغط بيحصل جوه متصفحك، وتقدر تفصل الإنترنت بعد فتح الصفحة وتكمّل عادي.</p></div></details>
+        <details><summary>فيه حد لعدد الصور؟</summary><div class="a"><p>مفيش حد من عندنا. لو عندك عشرات الصور بحجم كبير، اشتغل على الكمبيوتر.</p></div></details>
+      </div>
+    </section>
+
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Choose images.</strong> Drop them on the page or pick them. Dozens at once is fine.</li>
+        <li><strong>Pick a quality or a size.</strong> 78% suits most photos. Or set a size in kilobytes (200 KB for a form, say) and the tool searches for the quality that fits.</li>
+        <li><strong>Download.</strong> Each image on its own, or all of them in one ZIP.</li>
+      </ol>
+
+      <h2>Why your images never leave your device</h2>
+      <p>This page is static files on GitHub Pages: no server that accepts images, no account, no database. Your browser decodes the image, draws it on a canvas and re-encodes it on your device, and the result is saved from there.</p>
+      <p>Check it: open the page, disconnect, then compress. It still works.</p>
+
+      <div class="note">
+        <p><strong>A useful side effect:</strong> because the image is re-encoded, the metadata stored inside it (GPS location, capture date, camera model) is stripped from the output. Your original on disk is untouched; the copy you download is clean.</p>
+      </div>
+
+      <h2>What it cannot do</h2>
+      <ul>
+        <li><strong>No lossless compression.</strong> Any in-browser compression means re-encoding, so some detail goes. At 78% most people will not see it; for print or client work use 90% or higher.</li>
+        <li><strong>PNG barely shrinks.</strong> PNG is lossless, and the browser cannot beat the original encoding. Choose JPG if you do not need transparency.</li>
+        <li><strong>Transparency becomes white</strong> when you send a transparent PNG to JPG.</li>
+        <li><strong>It does not improve images.</strong> Compression makes files smaller, not photos better.</li>
+        <li><strong>Supported formats:</strong> JPG, PNG, WebP. HEIC from an iPhone has to be converted first.</li>
+      </ul>
+
+      <h2>Frequently asked</h2>
+      <div class="faq">
+        <details><summary>How much smaller do files get?</summary><div class="a"><p>Phone photos usually drop 50% to 85% at quality 0.75–0.8, which is below what most people can see. Downscaling the long edge makes the saving bigger.</p></div></details>
+        <details><summary>Do the dimensions change?</summary><div class="a"><p>No, unless you pick a long-edge limit. Compression lowers quality, not pixel size.</p></div></details>
+        <details><summary>Does it strip photo metadata?</summary><div class="a"><p>Yes. EXIF such as GPS location, date and camera model is dropped from the output. That is worth having before you post a photo publicly.</p></div></details>
+        <details><summary>Why does a PNG barely shrink?</summary><div class="a"><p>PNG is lossless and the browser cannot encode it better than the original. Convert to JPG if you do not need transparency.</p></div></details>
+        <details><summary>Are my images uploaded anywhere?</summary><div class="a"><p>No. There is no backend and the work happens inside your browser.</p></div></details>
+        <details><summary>Is there a limit on how many images?</summary><div class="a"><p>Not from us. For dozens of large images a computer is more comfortable.</p></div></details>
+      </div>
+    </section>
+
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../images-to-pdf/"><span data-i18n="related.img2pdf">صور إلى PDF</span><span data-i18n="related.img2pdf.sub">حوّل صور الموبايل لمستند</span></a></li>
+        <li><a href="../merge-pdf/"><span data-i18n="related.merge">دمج ملفات PDF</span><span data-i18n="related.merge.sub">اجمع أكتر من PDF في ملف واحد</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+
+<script src="../assets/shell.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
