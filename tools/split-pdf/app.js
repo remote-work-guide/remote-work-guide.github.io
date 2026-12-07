@@ -29,6 +29,8 @@
     'opt.mode.chunks': { ar: 'نطاقات بعدد صفحات محدد (ZIP)', en: 'Chunks of a set size (ZIP)' },
     'opt.chunk': { ar: 'عدد الصفحات في كل ملف', en: 'Pages per file' },
     'opt.name': { ar: 'اسم الملف الناتج', en: 'Output file name' },
+    'opt.shrink': { ar: 'اضغط الصور في الناتج (ملف أصغر، جودة أقل)', en: 'Compress the images in the result (smaller file, lower quality)' },
+    'status.shrinking': { ar: 'بنضغط الصور…', en: 'Compressing the images…' },
     'opt.name.hint': { ar: 'في وضع ZIP، الاسم بيتضاف قبله رقم الجزء.', en: 'In ZIP mode the part number is added to the name.' },
     'run': { ar: 'قسّم الملف', en: 'Split the file' },
     'reset': { ar: 'ابدأ من جديد', en: 'Start over' },
@@ -70,6 +72,7 @@
   var drop = T.$('#drop'), input = T.$('#file'), panel = T.$('#panel'), grid = T.$('#grid');
   var info = T.$('#fileinfo'), modeSel = T.$('#mode'), chunkField = T.$('#f-chunk'), chunk = T.$('#chunk');
   var outname = T.$('#outname'), runBtn = T.$('#run'), resetBtn = T.$('#reset');
+  var shrink = T.$('#shrink');
 
   function tr(key, vars) {
     var s = T.t(key);
@@ -94,6 +97,25 @@
     runBtn.disabled = n === 0 || busy;
   }
 
+  var io = null;
+  function watchThumbs() {
+    if (!window.ToolsThumbs) return;
+    if (!io) {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          io.unobserve(en.target);
+          var li = en.target;
+          var cv = li.querySelector('canvas');
+          if (!cv || !buf) return;
+          window.ToolsThumbs.render('split', new Uint8Array(buf), Number(li.getAttribute('data-i')), cv, 150)
+            .catch(function () {});
+        });
+      }, { rootMargin: '300px' });
+    }
+    Array.prototype.forEach.call(grid.children, function (li) { io.observe(li); });
+  }
+
   function render() {
     grid.innerHTML = '';
     pages.forEach(function (p) {
@@ -104,6 +126,10 @@
       li.setAttribute('aria-checked', sel[p.i] ? 'true' : 'false');
       li.tabIndex = 0;
 
+      var th = document.createElement('span'); th.className = 'th';
+      var cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true');
+      th.appendChild(cv);
+      li.setAttribute('data-i', String(p.i));
       var tick = document.createElement('span'); tick.className = 'tick'; tick.innerHTML = T.icon('check');
       var n = document.createElement('span'); n.className = 'n'; n.textContent = String(p.i + 1);
       var sz = document.createElement('span'); sz.className = 'sz';
@@ -131,9 +157,11 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
       });
 
+      li.appendChild(th);
       li.appendChild(tick); li.appendChild(n); li.appendChild(sz); li.appendChild(ops);
       grid.appendChild(li);
     });
+    watchThumbs();
     refreshInfo();
   }
 
@@ -196,12 +224,22 @@
     var out = await PDFLib.PDFDocument.create();
     var src = await PDFLib.PDFDocument.load(buf, { updateMetadata: false });
     var copied = await out.copyPages(src, indices);
+    var map = new Map();
+    var pairs = [];
     copied.forEach(function (pg, k) {
       var extra = rot[indices[k]] || 0;
       var base = pages[indices[k]].base || 0;
       pg.setRotation(PDFLib.degrees(((base + extra) % 360 + 360) % 360));
       out.addPage(pg);
+      map.set(src.getPage(indices[k]).ref.toString(), pg.ref);
+      pairs.push([src.getPage(indices[k]), pg]);
     });
+    if (window.PDFOutline) {
+      try {
+        window.PDFOutline.copyInto(src, out, map, {}, { dropUnmapped: true });
+        window.PDFOutline.remapLinks(src, out, pairs, map, { dropUnmapped: true });
+      } catch (e) { /* a broken outline must not break the split */ }
+    }
     return out.save({ useObjectStreams: true });
   }
 
@@ -214,6 +252,13 @@
     try {
       if (modeSel.value === 'single') {
         var bytes = await buildOne(idx);
+        if (shrink.checked) {
+          T.status('info', tr('status.shrinking'));
+          try {
+            var shrunk = await window.PDFCompress.images(bytes, 0.7, function (i, n) { T.progress(i / n); });
+            if (shrunk && !shrunk.empty) bytes = shrunk.bytes;
+          } catch (e) {}
+        }
         T.progress(null);
         var blob = new Blob([bytes], { type: 'application/pdf' });
         var fn = base + '.pdf';
@@ -232,6 +277,12 @@
         var files = [];
         for (var g = 0; g < groups.length; g++) {
           var b2 = await buildOne(groups[g]);
+          if (shrink.checked) {
+            try {
+              var sh = await window.PDFCompress.images(b2, 0.7, null);
+              if (sh && !sh.empty) b2 = sh.bytes;
+            } catch (e) {}
+          }
           var name = modeSel.value === 'each'
             ? base + '-p' + (groups[g][0] + 1) + '.pdf'
             : base + '-' + (g + 1) + '.pdf';

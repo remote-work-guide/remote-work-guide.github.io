@@ -16,7 +16,12 @@
 <link rel="stylesheet" href="../assets/base.css">
 <style>
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:14px 0 0;padding:0;list-style:none}
-.pcard{border:1px solid var(--line);border-radius:var(--r);padding:9px 10px;background:#fff;display:grid;gap:3px;position:relative;cursor:pointer}
+.pcard{border:1px solid var(--line);border-radius:var(--r);padding:0;background:#fff;display:grid;gap:3px;position:relative;cursor:pointer;overflow:hidden}
+.pcard .th{display:grid;place-items:center;height:118px;background:#f6f7f9;border-bottom:1px solid var(--line-2);overflow:hidden}
+.pcard .th canvas{max-height:106px;max-width:100%;width:auto;height:auto;box-shadow:0 1px 2px rgba(15,23,42,.10)}
+.pcard .n{padding:7px 10px 0}
+.pcard .sz{padding:0 10px}
+.pcard .ops{padding:4px 10px 9px}
 .pcard[data-on="1"]{border-color:var(--accent);background:var(--accent-soft)}
 .pcard .n{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
 .pcard .sz{font-size:11.5px;color:var(--muted)}
@@ -104,6 +109,9 @@
             <input id="outname" type="text" value="pages" autocomplete="off" spellcheck="false">
             <small data-i18n="opt.name.hint">في وضع ZIP، الاسم بيتضاف قبله رقم الجزء.</small>
           </div>
+          <div class="field full">
+            <label class="chk" for="shrink"><input type="checkbox" id="shrink"><span data-i18n="opt.shrink">اضغط الصور في الناتج (ملف أصغر، جودة أقل)</span></label>
+          </div>
         </div>
 
         <div class="run">
@@ -134,7 +142,7 @@
       <ul>
         <li><strong>مفيش صور مصغّرة للصفحات.</strong> الاختيار بالأرقام والنطاقات عشان الصفحة تفضل خفيفة؛ لو محتاج تشوف الصفحة، افتح الملف في قارئ PDF جنبها.</li>
         <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
-        <li><strong>الروابط والعلامات المرجعية والنماذج</strong> مش بتتنقل للنسخة الجديدة، الصفحات نفسها بس.</li>
+        <li><strong>العلامات المرجعية والروابط الداخلية</strong> بتتنقل لو الصفحة اللي بتشاور عليها موجودة في الناتج، وأي علامة بتشاور على صفحة اتشالت بتتشال معاها. حقول النماذج والتعليقات اللي مش روابط مش بتتنقل.</li>
         <li><strong>مفيش ضغط ولا OCR.</strong> الصفحات بتتنقل بحجمها الأصلي.</li>
       </ul>
       <h2>أسئلة متكررة</h2>
@@ -158,7 +166,7 @@
       <ul>
         <li><strong>No page thumbnails.</strong> Selection is by number and range to keep the page light; open the file in a PDF reader beside it if you need to see the pages.</li>
         <li><strong>Encrypted files</strong> must be unlocked first.</li>
-        <li><strong>Links, bookmarks and form fields</strong> do not carry over; the pages do.</li>
+        <li><strong>Bookmarks and internal links</strong> carry over when the page they point at is part of the result; a bookmark pointing at a page you dropped goes with it. Form fields and annotations that are not links do not carry over.</li>
         <li><strong>No compression and no OCR.</strong></li>
       </ul>
     </section>
@@ -186,6 +194,9 @@
 </footer>
 <script src="../assets/shell.js"></script>
 <script src="../vendor/pdf-lib.min.js"></script>
+<script src="../assets/thumbs.js"></script>
+<script src="../assets/pdfoutline.js"></script>
+<script src="../assets/pdfcompress.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

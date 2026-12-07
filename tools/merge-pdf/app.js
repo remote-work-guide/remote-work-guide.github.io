@@ -27,6 +27,8 @@
     'drop.sub': { ar: 'أو اضغط لاختيار الملفات من جهازك — ملفات PDF فقط', en: 'or click to pick files from your device — PDF only' },
     'drop.pick': { ar: 'اختار ملفات', en: 'Choose files' },
     'opt.name': { ar: 'اسم الملف الناتج', en: 'Output file name' },
+    'opt.shrink': { ar: 'اضغط الصور في الناتج (ملف أصغر، جودة أقل)', en: 'Compress the images in the result (smaller file, lower quality)' },
+    'status.shrinking': { ar: 'بنضغط الصور…', en: 'Compressing the images…' },
     'opt.name.hint': { ar: 'من غير .pdf، هيتضاف لوحده.', en: 'Without .pdf; it is added for you.' },
     'run': { ar: 'ادمج الملفات', en: 'Merge files' },
     'reset': { ar: 'ابدأ من جديد', en: 'Start over' },
@@ -69,7 +71,8 @@
     'result.summary': { ar: '{pages} صفحة · {size}', en: '{pages} pages · {size}' },
     'result.from': { ar: 'من {files} ملفات', en: 'from {files} files' },
     'result.download': { ar: 'نزّل الملف', en: 'Download the file' },
-    'result.note': { ar: 'الملف اتعمل في متصفحك ولسه ما اتحفظش. اضغط التنزيل.', en: 'The file was built in your browser and is not saved yet. Press download.' }
+    'result.note': { ar: 'الملف اتعمل في متصفحك ولسه ما اتحفظش. اضغط التنزيل.', en: 'The file was built in your browser and is not saved yet. Press download.' },
+    'result.bookmarks': { ar: '{n} علامة مرجعية اتنقلت.', en: '{n} bookmarks carried over.' }
   };
 
   T.init({ dict: DICT });
@@ -80,6 +83,7 @@
   var input = T.$('#file');
   var list = T.$('#files');
   var opts = T.$('#opts');
+  var shrink = T.$('#shrink');
   var runBtn = T.$('#run');
   var resetBtn = T.$('#reset');
   var outname = T.$('#outname');
@@ -202,15 +206,37 @@
 
     try {
       var out = await PDFLib.PDFDocument.create();
+      var outlineState = {};
+      var bookmarks = 0;
       var done = 0;
       for (var i = 0; i < items.length; i++) {
         var src = await PDFLib.PDFDocument.load(items[i].buf, { updateMetadata: false });
+        var map = new Map();
+        var pairs = [];
         var pages = await out.copyPages(src, src.getPageIndices());
-        pages.forEach(function (p) { out.addPage(p); });
+        pages.forEach(function (p, k) {
+          map.set(src.getPage(k).ref.toString(), p.ref);
+          pairs.push([src.getPage(k), p]);
+          out.addPage(p);
+        });
+        if (window.PDFOutline) {
+          try {
+            bookmarks += window.PDFOutline.copyInto(src, out, map, outlineState);
+            window.PDFOutline.remapLinks(src, out, pairs, map);
+          } catch (e) { /* a broken outline must not break the merge */ }
+        }
         done++;
         T.progress(done / items.length);
       }
       var bytes = await out.save({ useObjectStreams: true });
+      if (shrink.checked) {
+        T.status('info', tr('status.shrinking'));
+        try {
+          var shrunk = await window.PDFCompress.images(bytes, 0.7, function (i, n) { T.progress(i / n); });
+          if (shrunk && !shrunk.empty) bytes = shrunk.bytes;
+        } catch (e) { /* keep the uncompressed result rather than failing the merge */ }
+        T.progress(null);
+      }
       var blob = new Blob([bytes], { type: 'application/pdf' });
       lastBlob = blob;
       var total = out.getPageCount();
@@ -222,6 +248,7 @@
         '<h2>' + tr('result.title') + '</h2>' +
         '<p class="big">' + filename + ' — ' + tr('result.summary', { pages: total, size: T.humanBytes(blob.size) }) + '<br><span class="sub">' + tr('result.from', { files: items.length }) + '</span></p>' +
         '<div class="row"><button class="btn btn-primary" type="button" id="dl">' + tr('result.download') + '</button></div>' +
+        (bookmarks ? '<p class="hint">' + tr('result.bookmarks', { n: bookmarks }) + '</p>' : '') +
         '<p class="hint">' + tr('result.note') + '</p>'
       );
       T.$('#dl').addEventListener('click', function () { T.download(blob, filename); });
