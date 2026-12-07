@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قص الصورة وتغيير مقاسها وتحويل الصيغة — بدون رفع</title>
+<meta name="description" content="اقصص أي جزء من الصورة، غيّر المقاس بالبكسل أو بمقاس جاهز، وحوّل بين JPG وPNG وWebP — كله في متصفحك بدون رفع الصورة.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/resize-image/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="قص الصورة وتغيير مقاسها — بدون رفع">
+<meta property="og:description" content="قص وتغيير مقاس وتحويل صيغة الصورة داخل متصفحك، بدون رفع ولا تسجيل.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/resize-image/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+#stage{position:relative;display:block;margin-top:var(--s4);touch-action:none;user-select:none;line-height:0;border-radius:var(--r);overflow:hidden;background:var(--soft-2)}
+#stage img{width:100%;height:auto;display:block}
+#cropBox{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(15,23,42,.45);pointer-events:none}
+#cropBox::after{content:"";position:absolute;inset:0;border:1px solid rgba(15,23,42,.35)}
+.hintline{font-size:13px;color:var(--muted);margin:8px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"قص الصورة وتغيير مقاسها","url":"https://remote-work-guide.github.io/tools/resize-image/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["ar","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"أداة مجانية لقص الصور وتغيير مقاساتها وتحويل صيغتها داخل المتصفح بدون رفع."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"هل الصورة بتترفع على سيرفر؟","acceptedAnswer":{"@type":"Answer","text":"لا. القص والتغيير بيحصلوا جوه متصفحك، وتقدر تفصل الإنترنت بعد فتح الصفحة وتكمّل عادي."}},
+{"@type":"Question","name":"هل الجودة بتقل لما أغيّر المقاس؟","acceptedAnswer":{"@type":"Answer","text":"التكبير بيدي تفاصيل مش موجودة أصلاً، فالنتيجة أنعم. التصغير بيحافظ على الشكل لكن بيقلل التفاصيل. لو محتاج تحسين حقيقي للجودة، ده محتاج موديل ذكاء اصطناعي مش أداة قص."}},
+{"@type":"Question","name":"أقدر أقص أكثر من صورة مرة واحدة؟","acceptedAnswer":{"@type":"Answer","text":"الأداة بتشتغل على صورة واحدة في المرة لأن القص محتاج تشوف الصورة وتحدد الجزء المطلوب. لتغيير مقاس صور كتير بنفس المقاس، استخدم أداة ضغط الصور."}}
+]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">قص الصورة وتغيير مقاسها</h1>
+    <p class="lede" data-i18n="lede">حدد الجزء اللي عايزه من الصورة بإصبعك أو بالماوس، غيّر المقاس بالبكسل أو بمقاس جاهز، وحوّل الصيغة بين JPG وPNG وWebP. كله في متصفحك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.presets">مقاسات جاهزة</span></li>
+      <li class="chip"><span data-i18n="chip.convert">تحويل صيغة</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">أداة القص والمقاس</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب صورة هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار صورة — JPG وPNG وWebP</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار صورة</span></span>
+        <input id="file" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div id="stage"><img id="prev" alt=""><div id="cropBox" hidden></div></div>
+        <p class="hintline" data-i18n="crop.hint">اسحب على الصورة عشان تحدد الجزء المطلوب. من غير سحب، الصورة كلها بتتحول.</p>
+        <div class="bar" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn btn-ghost" id="resetCrop" type="button" style="min-height:36px;padding:7px 13px;font-size:14px" data-i18n="crop.reset">الصورة كلها</button>
+          <button class="btn btn-ghost" id="centerSquare" type="button" style="min-height:36px;padding:7px 13px;font-size:14px" data-i18n="crop.square">مربع من النص</button>
+        </div>
+
+        <div class="opts">
+          <div class="field full">
+            <label for="preset" data-i18n="opt.preset">مقاس جاهز</label>
+            <select id="preset">
+              <option value="" data-i18n="opt.preset.none">من غير مقاس جاهز</option>
+              <option value="1080x1080">Instagram 1080 × 1080</option>
+              <option value="1080x1350">Instagram 1080 × 1350</option>
+              <option value="1080x1920">Story 1080 × 1920</option>
+              <option value="1600x900">X / Twitter 1600 × 900</option>
+              <option value="1280x720">YouTube 1280 × 720</option>
+              <option value="1200x630">Facebook link 1200 × 630</option>
+              <option value="600x600">صورة شخصية 600 × 600</option>
+              <option value="413x531">جواز سفر 35×45 مم</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="w" data-i18n="opt.w">العرض (بكسل)</label>
+            <input id="w" type="number" min="1" max="20000" inputmode="numeric" placeholder="تلقائي">
+          </div>
+          <div class="field">
+            <label for="h" data-i18n="opt.h">الارتفاع (بكسل)</label>
+            <input id="h" type="number" min="1" max="20000" inputmode="numeric" placeholder="تلقائي">
+          </div>
+          <div class="field">
+            <span class="label" data-i18n="opt.lock">حفظ النسبة</span>
+            <label style="display:flex;gap:8px;align-items:center;font-size:15px;font-weight:400;color:var(--ink-2)">
+              <input id="lock" type="checkbox" checked style="width:18px;height:18px;min-height:0"> <span data-i18n="opt.lock.label">لما أكتب عرض، الارتفاع يتظبط لوحده</span>
+            </label>
+          </div>
+          <div class="field">
+            <label for="format" data-i18n="opt.format">صيغة الناتج</label>
+            <select id="format">
+              <option value="jpeg">JPG</option>
+              <option value="png">PNG</option>
+              <option value="webp">WebP</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="quality"><span data-i18n="opt.quality">الجودة</span>: <span id="qval">90%</span></label>
+            <input id="quality" type="range" min="50" max="100" step="1" value="90">
+          </div>
+        </div>
+
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">اعمل الصورة</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">صورة تانية</button>
+        </div>
+        <p class="hint" data-i18n="hint">صورة واحدة في المرة. بيانات التصوير (المكان والتاريخ) بتتشال من الناتج.</p>
+      </div>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الصورة.</strong> هتظهر بحجم الشاشة، وتقدر تسحب عليها لتحديد الجزء اللي محتاجه.</li>
+        <li><strong>اختار المقاس.</strong> مقاس جاهز من القائمة (إنستجرام، ستوري، جواز سفر…) أو اكتب العرض والارتفاع بالبكسل. لو سبتهم فاضيين، الناتج بيطلع بمقاس الجزء اللي اخترته.</li>
+        <li><strong>نزّل.</strong> اختار الصيغة والجودة، اضغط «اعمل الصورة»، وبعدها نزّل الناتج.</li>
+      </ol>
+      <h2>ليه صورتك ما بتطلعش من جهازك</h2>
+      <p>الصفحة ملفات ثابتة على GitHub Pages: مفيش سيرفر بيستقبل صور. القص والتغيير بيتموا على canvas جوه المتصفح، والناتج بيتنزّل عندك. تقدر تفصل الإنترنت بعد فتح الصفحة وتكمّل.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>مش بتحسّن الجودة.</strong> التكبير بيدي صورة أنعم مش أدق. تحسين الجودة الحقيقي محتاج موديل ذكاء اصطناعي، وده مش هنا.</li>
+        <li><strong>مفيش قص تلقائي للوجوه</strong> ولا كشف تلقائي للخلفية. أنت اللي بتحدد الجزء.</li>
+        <li><strong>صورة واحدة في المرة</strong>، لأن القص محتاج تشوف الصورة.</li>
+        <li><strong>HEIC من الآيفون</strong> لازم يتحول الأول.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+        <details><summary>هل الصورة بتترفع على سيرفر؟</summary><div class="a"><p>لا. القص والتغيير بيحصلوا جوه متصفحك.</p></div></details>
+        <details><summary>هل الجودة بتقل لما أغيّر المقاس؟</summary><div class="a"><p>التكبير بيدي تفاصيل مش موجودة أصلاً، فالنتيجة أنعم. التصغير بيحافظ على الشكل لكن بيقلل التفاصيل.</p></div></details>
+        <details><summary>أقدر أقص أكثر من صورة مرة واحدة؟</summary><div class="a"><p>الأداة بتشتغل على صورة واحدة في المرة لأن القص محتاج تشوف الصورة. لتغيير مقاس صور كتير، استخدم أداة ضغط الصور.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open an image.</strong> Drag across it to pick the part you want.</li>
+        <li><strong>Choose a size.</strong> A preset (Instagram, story, passport) or width and height in pixels. Leave them empty and the output is the size of the area you selected.</li>
+        <li><strong>Download.</strong> Pick the format and quality, press "Make the image", then download.</li>
+      </ol>
+      <h2>Why your image never leaves your device</h2>
+      <p>Static files on GitHub Pages, no server that accepts images. Cropping and resizing run on a canvas in your browser.</p>
+      <h2>What it cannot do</h2>
+      <ul>
+        <li><strong>It does not improve quality.</strong> Upscaling gives a softer image, not a sharper one; real enhancement needs a model, and that is not here.</li>
+        <li><strong>No face detection</strong> and no automatic background removal. You pick the area.</li>
+        <li><strong>One image at a time</strong>, because cropping means looking at it.</li>
+        <li><strong>HEIC</strong> has to be converted first.</li>
+      </ul>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../compress-image/"><span data-i18n="related.compress">ضغط الصور</span><span data-i18n="related.compress.sub">قلّل حجم الصورة بدون ما تخسرها</span></a></li>
+        <li><a href="../images-to-pdf/"><span data-i18n="related.img2pdf">صور إلى PDF</span><span data-i18n="related.img2pdf.sub">حوّل صور الموبايل لمستند</span></a></li>
+        <li><a href="../split-pdf/"><span data-i18n="related.split">تقسيم PDF</span><span data-i18n="related.split.sub">استخرج صفحات أو قسّم الملف</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script src="../assets/shell.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
