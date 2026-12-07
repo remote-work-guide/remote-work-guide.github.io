@@ -146,3 +146,5 @@ html[lang="en"] .pf-article p,html[lang="en"] .pf-article li{font-size:15px}
 .pf-mark-del{position:absolute;width:20px;height:20px;border-radius:50%;border:1px solid var(--line-2);background:#fff;color:#a4231f;font-size:13px;line-height:1;cursor:pointer;padding:0;z-index:3}
 .pf-placing .pf-page{cursor:crosshair}
 .pf-dragging{outline:2px dashed var(--accent);background:rgba(15,107,82,.12)}
+
+.pf-lede--tight{margin-block-start:0;margin-block-end:.6rem;font-weight:600;color:var(--ink)}

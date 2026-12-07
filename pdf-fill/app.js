@@ -22,6 +22,7 @@ const els = {
   btnReset: document.getElementById('btnReset'),
   btnDownload: document.getElementById('btnDownload'),
   flatten: document.getElementById('flatten'),
+  overFields: document.getElementById('overFields'),
   resultBox: document.getElementById('resultBox'),
   resultPages: document.getElementById('resultPages'),
   tools: document.getElementById('tools'),
@@ -155,6 +156,16 @@ async function renderInto(container, doc, interactive) {
     if (interactive) {
       await buildWidgets(page, vp, overlay);
       overlay.addEventListener('click', (ev) => onOverlayClick(ev, overlay, wrap));
+      // "place anyway": with the toggle on, a point mark can sit on top of a form field
+      overlay.addEventListener('click', (ev) => {
+        const m = state.mode;
+        if (!m || ['highlight', 'whiteout', 'redact'].includes(m)) return;
+        if (!els.overFields || !els.overFields.checked) return;
+        if (!ev.target.closest('.pf-widget')) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        onOverlayClick(ev, overlay, wrap, true);
+      }, true);
       initRectDrag(overlay, wrap);
     }
   }
@@ -360,8 +371,8 @@ function useSignature() {
   setStatus(t('اضغط على المكان الذي تريد أن يظهر فيه التوقيع.', 'Click where the signature should go.'));
 }
 
-function onOverlayClick(ev, overlay, wrap) {
-  if (ev.target.closest('.pf-widget')) return;
+function onOverlayClick(ev, overlay, wrap, forceOverField) {
+  if (!forceOverField && ev.target.closest('.pf-widget')) return;
   if (state.pending) {
     const r = overlay.getBoundingClientRect();
     const x = (ev.clientX - r.left) / r.width;
@@ -847,7 +858,7 @@ function initRectDrag(overlay, wrap) {
   overlay.addEventListener('pointerdown', (ev) => {
     const m = state.mode;
     if (!m || !['highlight', 'whiteout', 'redact'].includes(m)) return;
-    if (ev.target.closest('.pf-widget')) return;
+    if (ev.target.closest('.pf-widget') && !(els.overFields && els.overFields.checked)) return;
     ev.preventDefault();
     start = pagePoint(overlay, ev);
     box = document.createElement('div');
