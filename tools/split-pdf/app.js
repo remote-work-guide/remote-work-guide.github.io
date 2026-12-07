@@ -109,7 +109,17 @@
           var cv = li.querySelector('canvas');
           if (!cv || !buf) return;
           window.ToolsThumbs.render('split', new Uint8Array(buf), Number(li.getAttribute('data-i')), cv, 150)
-            .catch(function () {});
+            .catch(function (err) {
+              cv.width = 90; cv.height = 120;
+              var g = cv.getContext('2d');
+              if (g) {
+                g.fillStyle = '#f6f6f4'; g.fillRect(0, 0, 90, 120);
+                g.fillStyle = '#9a9a94'; g.font = '600 34px system-ui, sans-serif'; g.textAlign = 'center';
+                g.fillText('?', 45, 74);
+              }
+              cv.setAttribute('title', T.t('thumb.failed'));
+              if (window.console) console.warn('split thumbnail failed', err && (err.message || err));
+            });
         });
       }, { rootMargin: '300px' });
     }

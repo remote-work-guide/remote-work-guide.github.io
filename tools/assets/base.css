@@ -89,8 +89,8 @@ h3{font-size:16.5px;line-height:1.5;font-weight:600;margin:var(--s5) 0 var(--s2)
 .file{display:flex;align-items:center;gap:var(--s3);padding:10px var(--s3);background:var(--bg)}
 .file + .file{border-top:1px solid var(--line-2)}
 .file .idx{font-size:12px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;min-width:1.6em}
-.file .name{font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.file .sub{font-size:12.5px;color:var(--muted);line-height:1.4}
+.file .name{display:block;font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file .sub{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
 .file .meta{flex:1 1 auto;min-width:0}
 .file .thumb{width:34px;height:44px;object-fit:cover;border:1px solid var(--line);border-radius:var(--r-xs);flex:0 0 auto}
 .icon-btn{
@@ -293,3 +293,5 @@ table.cmp td:first-child{color:var(--ink-2)}
 .chk{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer;margin:0 0 var(--s2)}
 .chk input{margin:2px 0 0;flex:0 0 auto;width:17px;height:17px;accent-color:var(--accent)}
 .chk span{min-width:0}
+
+input[type=range]{accent-color:var(--accent)}

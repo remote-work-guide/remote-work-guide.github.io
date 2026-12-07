@@ -67,6 +67,7 @@
     'status.noSaving': { ar: '«{name}» ماوفّرش مساحة: جرّب JPG أو صغّر أطول ضلع.', en: '«{name}» did not get smaller: try JPG or limit the longest edge.' },
     'status.keptSome': { ar: '{n} صورة كانت أصغر من نسخة الضغط فاتسابت زي ما هي.', en: '{n} image(s) were smaller than the re-encode, so the original was kept.' },
     'status.failed': { ar: 'حصلت مشكلة: {err}', en: 'Something went wrong: {err}' },
+    'status.failedSome': { ar: '{n} صورة ما اتعالجتش (أولها «{name}»). جرّبها لوحدها أو بصيغة تانية.', en: '{n} image(s) could not be processed (first: «{name}»). Try it on its own or in another format.' },
     'result.title': { ar: 'النتيجة', en: 'Results' },
     'result.total': { ar: '{files} صورة · من {before} لـ {after} (وفّرت {saved})', en: '{files} images · {before} to {after} (saved {saved})' },
     'result.downloadAll': { ar: 'نزّل الكل (ZIP)', en: 'Download all (ZIP)' },
@@ -294,10 +295,13 @@
     });
   }
 
+  var failures = [];
+
   function run() {
     if (!items.length) return;
     busy = true;
     results = [];
+    failures = [];
     T.clearResult();
     T.status('info', tr('status.working'));
     T.progress(0);
@@ -330,7 +334,10 @@
             blob: res.blob,
             w: res.w, h: res.h
           });
-        }).catch(function () {});
+        }).catch(function (err) {
+          failures.push({ name: it.file.name, err: String(err && (err.message || err)) });
+          if (window.console) console.warn('compress failed', it.file.name, err && (err.message || err));
+        });
       }).then(function () {
         done++;
         T.progress(done / items.length);
@@ -342,6 +349,9 @@
       if (!results.length) { T.status('err', tr('status.failed', { err: 'no output' })); return; }
       var kept = results.filter(function (r) { return r.kept; }).length;
       T.status('ok', tr('status.done') + (kept ? ' ' + tr('status.keptSome', { n: kept }) : ''));
+      if (failures.length) {
+        T.status('warn', tr('status.failedSome', { n: failures.length, name: failures[0].name }));
+      }
       showResults();
     });
   }
