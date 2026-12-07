@@ -1,0 +1,88 @@
+#page-tools{scroll-margin-top:72px}
+/* Page tools — rotate, delete, reorder pages, merge another PDF in.
+   Scoped to .pt-* so it can drop into an existing page without touching its styles. */
+.pt{
+  --pt-accent: var(--accent, #0f6b52);
+  --pt-accent-ink: var(--accent-ink, #0a4b39);
+  --pt-accent-tint: var(--accent-tint, #f0f6f3);
+  --pt-ink: var(--ink, #0e1318);
+  --pt-ink-2: var(--ink-2, #39424e);
+  --pt-muted: var(--muted, #69737f);
+  --pt-line: var(--line, #e3e7ec);
+  --pt-surface: var(--surface, #fafbfc);
+  --pt-r: var(--r, 8px);
+  --pt-r-sm: var(--r-sm, 6px);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--pt-ink);
+}
+.pt *{box-sizing:border-box}
+.pt-drop{
+  display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+  border:1px dashed #cfd7e0;border-radius:var(--pt-r);background:var(--pt-surface);
+  padding:28px 24px;cursor:pointer;transition:border-color .12s,background .12s
+}
+.pt-drop:hover,.pt-drop:focus-visible,.pt-drop.is-over{border-color:var(--pt-accent);background:var(--pt-accent-tint)}
+.pt-drop strong{font-size:16px;font-weight:600}
+.pt-drop span{font-size:13.5px;color:var(--pt-muted);line-height:1.6}
+.pt-pick{
+  display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-size:14px;font-weight:500;
+  color:var(--pt-accent-ink);border:1px solid #cfded7;background:#fff;border-radius:var(--pt-r-sm);padding:8px 12px
+}
+.pt-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 12px}
+.pt-btn{
+  display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:14px;font-weight:500;line-height:1;
+  padding:10px 14px;border-radius:var(--pt-r-sm);border:1px solid #d7dde4;background:#fff;color:var(--pt-ink);cursor:pointer
+}
+.pt-btn:hover{border-color:#c2ccd6}
+.pt-btn--primary{background:var(--pt-accent);border-color:var(--pt-accent);color:#fff}
+.pt-btn--primary:hover{background:var(--pt-accent-ink);border-color:var(--pt-accent-ink)}
+.pt-btn[disabled]{opacity:.45;cursor:default}
+.pt-meta{font-size:13px;color:var(--pt-muted);margin-inline-start:auto}
+.pt-grid{
+  list-style:none;padding:0;margin:0;display:grid;gap:12px;
+  grid-template-columns:repeat(auto-fill,minmax(132px,1fr))
+}
+.pt-card{
+  position:relative;border:1px solid var(--pt-line);border-radius:var(--pt-r);background:#fff;
+  padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0
+}
+.pt-card[data-deleted="1"]{opacity:.45}
+.pt-card[data-deleted="1"] .pt-thumb{filter:grayscale(1)}
+.pt-card[data-drag="1"]{border-color:var(--pt-accent);box-shadow:0 0 0 3px var(--pt-accent-tint)}
+.pt-thumb{
+  position:relative;background:var(--pt-surface);border:1px solid var(--pt-line);border-radius:4px;
+  aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;cursor:grab
+}
+.pt-thumb canvas{max-width:100%;max-height:100%;display:block;transition:transform .15s}
+.pt-thumb .pt-num{
+  position:absolute;inset-inline-start:5px;top:5px;background:rgba(14,19,24,.72);color:#fff;
+  font-size:11px;line-height:1;padding:3px 5px;border-radius:3px;font-variant-numeric:tabular-nums
+}
+.pt-card .pt-ops{display:flex;gap:5px}
+.pt-card .pt-ops button{
+  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  font:inherit;font-size:12px;padding:5px 0;min-height:28px;cursor:pointer;color:var(--pt-ink-2);
+  background:#fff;border:1px solid var(--pt-line);border-radius:var(--pt-r-sm)
+}
+.pt-card .pt-ops button:hover{background:var(--pt-surface);border-color:#c9d2dc}
+.pt-card .pt-ops button[aria-pressed="true"]{background:var(--pt-accent-tint);border-color:#cfe3d9;color:var(--pt-accent-ink)}
+.pt-card .pt-ops button:disabled{opacity:.4;cursor:default}
+.pt-msg{font-size:14px;line-height:1.6;padding:10px 12px;border-radius:var(--pt-r-sm);
+  border:1px solid var(--pt-line);background:var(--pt-surface);color:var(--pt-ink-2);margin:8px 0}
+.pt-msg--err{border-color:#f0cdc7;background:#fdf5f3;color:#8c2d1c}
+.pt-msg--ok{border-color:#cfe3d9;background:var(--pt-accent-tint);color:var(--pt-accent-ink)}
+.pt-progress{height:3px;background:#eef1f5;border-radius:2px;overflow:hidden;margin:8px 0}
+.pt-progress i{display:block;height:100%;width:0;background:var(--pt-accent);transition:width .2s}
+.pt-empty{display:none}
+.pt-result{margin-top:12px}
+.pt-result .pt-file{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  border:1px solid var(--pt-line);border-radius:var(--pt-r);padding:12px 14px;background:var(--pt-surface)}
+.pt-result .pt-file b{font-size:14px;font-weight:600}
+.pt-result .pt-file span{font-size:12.5px;color:var(--pt-muted)}
+@media (max-width:560px){
+  .pt-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px}
+  .pt-drop{padding:20px 16px}
+}
+/* the class rules above set display, so [hidden] needs to win explicitly */
+.pt-drop[hidden],.pt-bar[hidden],.pt-result[hidden],.pt-progress[hidden]{display:none!important}
