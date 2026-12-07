@@ -288,3 +288,8 @@ table.cmp td:first-child{color:var(--ink-2)}
 /* comparison links on the hub: the separator stays with the link, never starts a line */
 .pricing p a{white-space:nowrap}
 .pricing p a:not(:last-of-type)::after{content:" · "}
+
+/* optional in-result compression checkbox */
+.chk{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer;margin:0 0 var(--s2)}
+.chk input{margin:2px 0 0;flex:0 0 auto;width:17px;height:17px;accent-color:var(--accent)}
+.chk span{min-width:0}
