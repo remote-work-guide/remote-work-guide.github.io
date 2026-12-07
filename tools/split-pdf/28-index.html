@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقسيم PDF واستخراج صفحات — مجانًا وبدون رفع</title>
+<meta name="description" content="اختار صفحات من ملف PDF واستخرجها في ملف جديد، أو قسّم الملف لملف لكل صفحة، أو لنطاقات بعدد تحدده. كله في متصفحك بدون رفع الملف.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/split-pdf/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تقسيم PDF واستخراج صفحات — بدون رفع الملف">
+<meta property="og:description" content="استخرج صفحات من PDF أو قسّمه لملفات، داخل متصفحك، بدون رفع ولا تسجيل.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/split-pdf/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.pcard{border:1px solid var(--line);border-radius:var(--r);padding:9px 10px;background:#fff;display:grid;gap:3px;position:relative;cursor:pointer}
+.pcard[data-on="1"]{border-color:var(--accent);background:var(--accent-soft)}
+.pcard .n{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.pcard .sz{font-size:11.5px;color:var(--muted)}
+.pcard .ops{display:flex;gap:4px;margin-top:3px}
+.pcard .ops button{flex:1;border:1px solid var(--line);background:#fff;border-radius:var(--r-sm);font:inherit;font-size:12px;padding:3px 0;cursor:pointer;color:var(--ink-2);min-height:26px}
+.pcard .ops button:hover{background:var(--soft)}
+.pcard .tick{position:absolute;inset-inline-end:8px;top:8px;width:18px;height:18px;border-radius:var(--r-xs);border:1px solid #c7d1dc;background:#fff;display:grid;place-items:center;font-size:12px;color:#fff}
+.pcard[data-on="1"] .tick{background:var(--accent);border-color:var(--accent)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.bar .btn{min-height:38px;padding:8px 14px;font-size:14px}
+@media (max-width:560px){.bar .btn{width:auto;flex:0 1 auto}.bar input[type=text]{flex:1 1 130px;max-width:none}}
+#fileinfo{line-height:1.7}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"WebApplication","name":"تقسيم PDF واستخراج صفحات","url":"https://remote-work-guide.github.io/tools/split-pdf/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["ar","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"أداة مجانية لاستخراج صفحات من PDF أو تقسيمه إلى ملفات داخل المتصفح بدون رفع الملف."},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"هل الملف بيترفع على سيرفر؟","acceptedAnswer":{"@type":"Answer","text":"لا. الصفحة بدون سيرفر خلفي، والتقسيم بيحصل جوه متصفحك، وتقدر تفصل الإنترنت بعد فتح الصفحة وتكمّل عادي."}},
+      {"@type":"Question","name":"أقدر أدوّر الصفحات؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، تقدر تدوّر أي صفحة 90 درجة، والصفحات بتطلع بترتيب أرقامها الأصلي."}},
+      {"@type":"Question","name":"الملف محمي بكلمة سر؟","acceptedAnswer":{"@type":"Answer","text":"لازم تشيل الحماية الأول من أي قارئ PDF، وبعدين تفتحه هنا."}},
+      {"@type":"Question","name":"ليه مفيش صور مصغّرة للصفحات؟","acceptedAnswer":{"@type":"Answer","text":"عرض الصور المصغّرة محتاج مكتبة عرض PDF كاملة تتحمّل مع الصفحة. الأداة بتختار بالأرقام والنطاقات عشان تفضل سريعة وخفيفة."}}
+    ]}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">تقسيم PDF واستخراج صفحات</h1>
+    <p class="lede" data-i18n="lede">اختار الصفحات اللي محتاجها واستخرجها في ملف جديد، أو قسّم الملف لملف لكل صفحة، أو لنطاقات بعدد تحدده. الملف ما بيترفعش على أي سيرفر.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.rotate">تدوير الصفحات</span></li>
+      <li class="chip"><span data-i18n="chip.zip">تنزيل الكل في ZIP</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">أداة التقسيم</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="bar">
+          <button class="btn btn-ghost" id="all" type="button" data-i18n="bar.all">اختار الكل</button>
+          <button class="btn btn-ghost" id="none" type="button" data-i18n="bar.none">امسح الاختيار</button>
+          <input id="range" type="text" placeholder="1-3, 5, 8-10" style="max-width:190px" data-i18n-attr="aria-label:bar.range">
+          <button class="btn btn-ghost" id="apply" type="button" data-i18n="bar.apply">طبّق النطاق</button>
+        </div>
+        <ol class="pgrid" id="grid"></ol>
+
+        <div class="opts">
+          <div class="field full">
+            <label for="mode" data-i18n="opt.mode">طريقة التقسيم</label>
+            <select id="mode">
+              <option value="single" data-i18n="opt.mode.single">ملف واحد بالصفحات المختارة</option>
+              <option value="each" data-i18n="opt.mode.each">ملف لكل صفحة (ZIP)</option>
+              <option value="chunks" data-i18n="opt.mode.chunks">نطاقات بعدد صفحات محدد (ZIP)</option>
+            </select>
+          </div>
+          <div class="field" id="f-chunk" hidden>
+            <label for="chunk" data-i18n="opt.chunk">عدد الصفحات في كل ملف</label>
+            <input id="chunk" type="number" min="1" max="500" value="10" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="outname" data-i18n="opt.name">اسم الملف الناتج</label>
+            <input id="outname" type="text" value="pages" autocomplete="off" spellcheck="false">
+            <small data-i18n="opt.name.hint">في وضع ZIP، الاسم بيتضاف قبله رقم الجزء.</small>
+          </div>
+        </div>
+
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">قسّم الملف</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">الصفحات بتتنقل كما هي بدون إعادة ضغط. لو الملف فيه نماذج أو روابط، دول مش بيتنقلوا للنسخة الجديدة.</p>
+      </div>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> اسحبه على الصفحة أو اختاره من جهازك. هتظهر كل صفحة كبطاقة برقمها ومقاسها.</li>
+        <li><strong>اختار الصفحات.</strong> اضغط على البطاقة عشان تحددها، أو اكتب نطاق زي <code dir="ltr">1-3, 5</code> واضغط «طبّق النطاق». تقدر تدوّر أي صفحة 90 درجة.</li>
+        <li><strong>نزّل.</strong> ملف واحد بالصفحات المختارة، أو ملف لكل صفحة في ZIP، أو نطاقات بعدد تحدده.</li>
+      </ol>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>الصفحة ملفات ثابتة على GitHub Pages: مفيش سيرفر بيستقبل ملفات ولا قاعدة بيانات. المتصفح بيقرا الملف من جهازك، والتقسيم بيتم بكود جوه الصفحة، والناتج بيتنزّل عندك مباشرة. تقدر تتأكد بفصل الإنترنت بعد ما الصفحة تفتح.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>مفيش صور مصغّرة للصفحات.</strong> الاختيار بالأرقام والنطاقات عشان الصفحة تفضل خفيفة؛ لو محتاج تشوف الصفحة، افتح الملف في قارئ PDF جنبها.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+        <li><strong>الروابط والعلامات المرجعية والنماذج</strong> مش بتتنقل للنسخة الجديدة، الصفحات نفسها بس.</li>
+        <li><strong>مفيش ضغط ولا OCR.</strong> الصفحات بتتنقل بحجمها الأصلي.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+        <details><summary>هل الملف بيترفع على سيرفر؟</summary><div class="a"><p>لا. الصفحة بدون سيرفر خلفي، والتقسيم بيحصل جوه متصفحك.</p></div></details>
+        <details><summary>أقدر أدوّر الصفحات؟</summary><div class="a"><p>أيوه، تقدر تدوّر أي صفحة 90 درجة، والصفحات بتطلع بترتيب أرقامها الأصلي.</p></div></details>
+        <details><summary>الملف محمي بكلمة سر؟</summary><div class="a"><p>لازم تشيل الحماية الأول من أي قارئ PDF، وبعدين تفتحه هنا.</p></div></details>
+        <details><summary>ليه مفيش صور مصغّرة للصفحات؟</summary><div class="a"><p>عرض الصور المصغّرة محتاج مكتبة عرض PDF كاملة تتحمّل مع الصفحة. الأداة بتختار بالأرقام والنطاقات عشان تفضل سريعة وخفيفة.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> Drop it on the page or pick it. Every page shows as a card with its number and size.</li>
+        <li><strong>Pick pages.</strong> Tap a card to select it, or type a range like <code>1-3, 5</code> and press "Apply range". Any page can be rotated 90°.</li>
+        <li><strong>Download.</strong> One file with the selected pages, one file per page as a ZIP, or chunks of a size you choose.</li>
+      </ol>
+      <h2>Why your file never leaves your device</h2>
+      <p>This page is static files on GitHub Pages: no server that accepts files, no database. The split runs in code inside the page and the result is saved from your browser.</p>
+      <h2>What it cannot do</h2>
+      <ul>
+        <li><strong>No page thumbnails.</strong> Selection is by number and range to keep the page light; open the file in a PDF reader beside it if you need to see the pages.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+        <li><strong>Links, bookmarks and form fields</strong> do not carry over; the pages do.</li>
+        <li><strong>No compression and no OCR.</strong></li>
+      </ul>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../merge-pdf/"><span data-i18n="related.merge">دمج ملفات PDF</span><span data-i18n="related.merge.sub">اجمع أكتر من PDF في ملف واحد</span></a></li>
+        <li><a href="../resize-image/"><span data-i18n="related.resize">تغيير مقاس الصورة</span><span data-i18n="related.resize.sub">قص وتحويل صيغة بمقاسات جاهزة</span></a></li>
+        <li><a href="../images-to-pdf/"><span data-i18n="related.img2pdf">صور إلى PDF</span><span data-i18n="related.img2pdf.sub">حوّل صور الموبايل لمستند</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
