@@ -205,4 +205,9 @@
   <url><loc>https://remote-work-guide.github.io/tools/alternatives/sejda/</loc></url>
   <url><loc>https://remote-work-guide.github.io/tools/alternatives/pdffiller/</loc></url>
   <url><loc>https://remote-work-guide.github.io/tools/compress-pdf/</loc></url>
+  <url>
+    <loc>https://remote-work-guide.github.io/tools/upscale-image/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
 </urlset>
