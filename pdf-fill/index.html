@@ -14,6 +14,7 @@
 <meta property="og:locale" content="ar_AR">
 <meta property="og:locale:alternate" content="en_US">
 <link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./page-tools.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b52'/%3E%3Ctext x='16' y='23' font-size='13' fill='white' text-anchor='middle' font-family='sans-serif'%3EPDF%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -122,6 +123,12 @@
     </div>
   </section>
 
+  <section class="pf-tool" id="page-tools" aria-label="أدوات الصفحات">
+    <h2 data-ar="ترتيب الصفحات وتدويرها وحذفها" data-en="Reorder, rotate and delete pages">ترتيب الصفحات وتدويرها وحذفها</h2>
+    <p class="pf-lede" data-ar="افتح ملفًا، اسحب الصفحات لترتيبها، دوّرها أو احذفها، وأضف ملف PDF آخر لدمج صفحاته. ملفك الأصلي لا يُعدَّل." data-en="Open a file, drag the pages into order, rotate or delete them, and add another PDF to merge its pages in. Your original file is never changed.">افتح ملفًا، اسحب الصفحات لترتيبها، دوّرها أو احذفها، وأضف ملف PDF آخر لدمج صفحاته. ملفك الأصلي لا يُعدَّل.</p>
+    <div id="pt-root"></div>
+  </section>
+
   <article class="pf-article" id="article-ar" lang="ar" dir="rtl">
     <h2>ما الذي تفعله هذه الأداة؟</h2>
     <p>تفتح نموذج PDF قابلًا للتعبئة، وتكتب داخل حقوله مباشرة، وتضيف توقيعك، ثم تحصل على نسخة جديدة من الملف نفسه وقد امتلأت حقوله. هذا هو العمل الذي يشتريه الناس عادة من خدمات الاشتراك: ملء نموذج PDF وتوقيعه. هنا تفعله مجانًا وبلا حساب، والملف لا يُرفع إلى خادم.</p>
@@ -148,6 +155,8 @@
       <li>الملف الممسوح ضوئيًا (صورة ورق) لا يحتوي على حقول، فلا يمكن تعبئته هنا. الأداة تعمل على ملفات PDF التي صُمّمت أصلًا كنماذج.</li>
       <li>الملفات المحمية بكلمة مرور لا تُفتح، والأداة لا تطلب كلمات المرور ولا تحفظها.</li>
       <li>النص العربي داخل حقول PDF: يُكتب ويظهر صحيحًا عند العرض، لكن بعض برامج قراءة PDF القديمة قد تعرضه غير موصول. جرّب الملف على البرنامج الذي سيقرأه المستلم قبل الإرسال.</li>
+      <li>ترتيب الصفحات أو حذفها أو دمج ملف آخر: الصفحات تُنسخ كما هي ولا يُعاد ضغطها، فحجم الناتج يقارب حجم الصفحات التي أبقيْتها.</li>
+      <li>بعد إعادة الترتيب أو الحذف لا تبقى الإشارات المرجعية ولا الروابط ولا حقول النموذج ولا التعليقات المرتبطة بموضع داخل الملف. إن كنت تريد تعبئة النموذج وتوقيعه، فأتمم ذلك قبل إعادة الترتيب.</li>
     </ul>
 
     <h2>أسئلة متكررة</h2>
@@ -187,6 +196,8 @@
       <li>A scanned PDF (a picture of paper) has no fields, so it cannot be filled here. This works on PDFs that were designed as forms.</li>
       <li>Password-protected files will not open. The tool never asks for or stores a password.</li>
       <li>Arabic text inside PDF fields is written and displays correctly, but older PDF readers may show it unjoined. Open the result in the reader your recipient uses before sending.</li>
+      <li>Reordering, deleting or merging: pages are copied as they are and not recompressed, so the output is about the size of the pages you kept.</li>
+      <li>After a reorder or a delete, bookmarks, links, form fields and annotations that point inside the document do not survive, because those references are positional. If you need to fill and sign, do that before reordering.</li>
     </ul>
 
     <h2>Questions</h2>
@@ -209,8 +220,20 @@
 </footer>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"تعبئة وتوقيع PDF","alternateName":"Fill and Sign PDF","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"أداة مجانية تعمل داخل المتصفح لتعبئة حقول نماذج PDF وإضافة توقيع بالرسم أو الكتابة وتنزيل الملف، دون رفع الملف إلى أي خادم. A free in-browser tool to fill PDF form fields, add a drawn or typed signature, and download the finished file without uploading it.","featureList":["ملء حقول PDF","توقيع PDF بالرسم أو الكتابة","تنزيل ملف PDF مكتمل","يعمل دون رفع الملف"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"تعبئة وتوقيع PDF","alternateName":"Fill and Sign PDF","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"أداة مجانية تعمل داخل المتصفح لتعبئة حقول نماذج PDF وإضافة توقيع بالرسم أو الكتابة وتنزيل الملف، دون رفع الملف إلى أي خادم. A free in-browser tool to fill PDF form fields, add a drawn or typed signature, and download the finished file without uploading it.","featureList":["ملء حقول PDF","توقيع PDF بالرسم أو الكتابة","ترتيب الصفحات وتدويرها وحذفها ودمج ملفات PDF","تنزيل ملف PDF مكتمل","يعمل دون رفع الملف"]}
 </script>
 <script type="module" src="./app.js"></script>
+<script type="module">
+  import { mountPageTools } from './page-tools.js';
+  const ptRoot = document.getElementById('pt-root');
+  if (ptRoot) {
+    const pt = mountPageTools(ptRoot, { lang: document.documentElement.lang === 'en' ? 'en' : 'ar' });
+    const syncLang = () => pt.setLang(document.documentElement.lang === 'en' ? 'en' : 'ar');
+    for (const id of ['lang-ar', 'lang-en']) {
+      const b = document.getElementById(id);
+      if (b) b.addEventListener('click', () => setTimeout(syncLang, 0));
+    }
+  }
+</script>
 </body>
 </html>
