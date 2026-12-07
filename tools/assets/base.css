@@ -251,3 +251,40 @@ html[dir=rtl] .faq details[open] summary::after{transform:rotate(135deg)}
   .tool-list .t{font-size:15px}
   .faq summary{font-size:15px}
 }
+
+/* ---- comparison tables ----------------------------------------------- */
+.tbl-wrap{overflow-x:auto;margin:0 0 var(--s4);border:1px solid var(--line);border-radius:var(--r)}
+table.cmp{border-collapse:collapse;width:100%;min-width:540px;font-size:14.5px}
+table.cmp th,table.cmp td{padding:10px 12px;text-align:start;vertical-align:top;line-height:1.6;border-bottom:1px solid var(--line-2)}
+table.cmp thead th{background:var(--surface);font-weight:600;font-size:13.5px;color:var(--ink-2);border-bottom:1px solid var(--line);white-space:nowrap}
+table.cmp tbody tr:last-child td{border-bottom:0}
+table.cmp td:first-child{color:var(--ink-2)}
+.pill{display:inline-block;font-size:11.5px;line-height:1;padding:5px 7px;border-radius:3px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.on{background:var(--accent-tint);border-color:#cfe3d9;color:var(--accent-ink)}
+.pill.off{background:#fdf5f3;border-color:#f0cdc7;color:#8c2d1c}
+.src{font-size:12.5px;color:var(--muted);margin:0 0 var(--s4)}
+.src a{color:var(--ink-2)}
+.alt-list{list-style:none;padding:0;margin:0 0 var(--s5);display:grid;gap:var(--s2)}
+.alt-list a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-sm);text-decoration:none;color:var(--ink);background:var(--bg)}
+.alt-list a:hover{border-color:#c9d2dc;background:var(--surface)}
+.alt-list b{display:block;font-size:14.5px;font-weight:500}
+.alt-list span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.pricing{border:1px solid var(--line);border-radius:var(--r);padding:var(--s5);margin:0 0 var(--s6);background:var(--bg)}
+.pricing h2{margin-top:0}
+
+/* comparison tables on a phone: stack each row instead of scrolling sideways */
+@media (max-width:560px){
+  .tbl-wrap{overflow:visible;border:0;border-radius:0}
+  table.cmp{min-width:0}
+  table.cmp thead{display:none}
+  table.cmp tbody,table.cmp tr,table.cmp td{display:block;width:auto}
+  table.cmp tr{border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;margin-bottom:8px;background:#fff}
+  table.cmp td{border:0;padding:2px 0;font-size:14px;line-height:1.55}
+  table.cmp td:first-child{font-weight:500;color:var(--ink);margin-bottom:4px}
+  table.cmp td[data-ours]::before{content:attr(data-ours) ": ";color:var(--muted)}
+  table.cmp td[data-theirs]::before{content:attr(data-theirs) ": ";color:var(--muted)}
+}
+
+/* comparison links on the hub: the separator stays with the link, never starts a line */
+.pricing p a{white-space:nowrap}
+.pricing p a:not(:last-of-type)::after{content:" · "}
