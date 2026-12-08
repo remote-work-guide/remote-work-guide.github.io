@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل PDF إلى PNG — مجانًا وبدون رفع</title>
+<meta name="description" content="حوّل كل صفحة PDF لصورة PNG بدقة تختارها، في ZIP واحد، جوه المتصفح وبدون رفع.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/pdf-to-png/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحويل PDF إلى PNG">
+<meta property="og:description" content="حوّل كل صفحة PDF لصورة PNG بدقة تختارها، في ZIP واحد، جوه المتصفح وبدون رفع.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/pdf-to-png/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.field select{max-width:none}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "تحويل PDF إلى PNG",
+   "url": "https://remote-work-guide.github.io/tools/pdf-to-png/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "حوّل كل صفحة PDF لصورة PNG بدقة تختارها، في ZIP واحد، جوه المتصفح وبدون رفع."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ليه الملفات كبيرة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "PNG بيحفظ كل بكسل بدون ضغط بفقدان. لو محتاج حجم أصغر، استخدم JPG."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "أقدر أختار صفحات معينة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، اكتب زي 1-3, 5 في خانة الصفحات."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "الصور شفافة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ، الخلفية بيضا. الصفحة نفسها مش شفافة."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيشتغل على الموبايل؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، بس الدقة العالية بتاخد وقت على تليفون قديم."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">تحويل PDF إلى PNG</h1>
+    <p class="lede" data-i18n="lede">صورة PNG لكل صفحة، بدقة تختارها، من غير فقدان جودة. الملف ما بيطلعش من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.lossless">بدون فقدان جودة</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">الأداة</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="opts">
+          <div class="field">
+            <label for="dpi" data-i18n="opt.dpi">الدقة</label>
+            <select id="dpi">
+              <option value="150" selected data-i18n="dpi.150">150 DPI — متوازن</option>
+              <option value="300" data-i18n="dpi.300">300 DPI — للطباعة</option>
+              <option value="72" data-i18n="dpi.72">72 DPI — للمعاينة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="range" data-i18n="opt.pages">الصفحات</label>
+            <input id="range" type="text" placeholder="1-3, 5" autocomplete="off" spellcheck="false" dir="ltr">
+            <small data-i18n="opt.pages.hint">سيبه فاضي لكل الصفحات. مثال: 1-3, 5</small>
+          </div>
+          <div class="field full">
+            <label for="outname" data-i18n="opt.name">اسم ملف الـ ZIP</label>
+            <input id="outname" type="text" value="" placeholder="document-png" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">حوّل ونزّل</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">PNG بيطلع أوضح من JPG في النصوص والخطوط، بس حجمه أكبر بكتير. لو الحجم مهم، جرّب أداة PDF إلى JPG.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> اسحب PDF أو اختاره.</li>
+        <li><strong>اختار الدقة والصفحات.</strong> 150 DPI للشاشة، 300 للطباعة.</li>
+        <li><strong>نزّل الـ ZIP.</strong> صورة PNG لكل صفحة، باسم بيقول رقمها.</li>
+      </ol>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>الصفحات بتترسم على canvas جوه المتصفح والـ ZIP بيتعمل في الصفحة نفسها. مفيش رفع ولا طلب شبكة.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>ما بتستخرجش الصور الأصلية.</strong> دي صورة للصفحة كاملة؛ لاستخراج الصور المدمجة استخدم أداة استخراج الصور.</li>
+        <li><strong>النص بيبقى جزء من الصورة.</strong> مش هيتحدد ولا يتدوّر عليه.</li>
+        <li><strong>الحجم كبير</strong> لأن PNG بدون فقدان. لملفات أصغر استخدم JPG.</li>
+        <li><strong>ما بتعملش صور شفافة</strong>؛ الخلفية بيضا دايمًا.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>ليه الملفات كبيرة؟</summary><div class="a"><p>PNG بيحفظ كل بكسل بدون ضغط بفقدان. لو محتاج حجم أصغر، استخدم JPG.</p></div></details><details><summary>أقدر أختار صفحات معينة؟</summary><div class="a"><p>أيوه، اكتب زي 1-3, 5 في خانة الصفحات.</p></div></details><details><summary>الصور شفافة؟</summary><div class="a"><p>لأ، الخلفية بيضا. الصفحة نفسها مش شفافة.</p></div></details><details><summary>بيشتغل على الموبايل؟</summary><div class="a"><p>أيوه، بس الدقة العالية بتاخد وقت على تليفون قديم.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> Drop a PDF or pick one.</li>
+        <li><strong>Pick a resolution and pages.</strong> 150 DPI for screens, 300 for print.</li>
+        <li><strong>Download the ZIP.</strong> One PNG per page, named by page number.</li>
+      </ol>
+      <h2>Why the file stays on your device</h2>
+      <p>Pages are drawn on a canvas inside the browser and the ZIP is built in the page itself. Nothing is uploaded and no network request is made.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>It does not extract the original pictures.</strong> Each file is a picture of the whole page; use the extract-images tool for the embedded ones.</li>
+        <li><strong>The text becomes part of the image</strong>, so it cannot be selected or searched.</li>
+        <li><strong>The files are large</strong> because PNG is lossless. Use JPG when size matters.</li>
+        <li><strong>No transparent background</strong>; it is always white.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>Why are the files so big?</summary><div class="a"><p>PNG stores every pixel without lossy compression. For smaller files, use JPG.</p></div></details><details><summary>Can I pick pages?</summary><div class="a"><p>Yes, type something like 1-3, 5 in the pages box.</p></div></details><details><summary>Are the images transparent?</summary><div class="a"><p>No, the background is white.</p></div></details><details><summary>Does it work on a phone?</summary><div class="a"><p>Yes, though high resolution takes a while on an older phone.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../pdf-to-jpg/"><span data-i18n="rel1.t">تحويل PDF إلى JPG</span><span data-i18n="rel1.d">صور أخف للشير</span></a></li>
+        <li><a href="../extract-images/"><span data-i18n="rel2.t">استخراج الصور من PDF</span><span data-i18n="rel2.d">الصور الأصلية من جوه الملف</span></a></li>
+        <li><a href="../compress-pdf/"><span data-i18n="rel3.t">ضغط ملفات PDF</span><span data-i18n="rel3.d">قلّل الحجم</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنفتح الملف…","en":"Opening the file…"},"status.working":{"ar":"بنجهّز…","en":"Working…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح.","en":"That file is not a valid PDF."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم ملف الـ ZIP","en":"ZIP file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"tool.heading":{"ar":"الأداة","en":"Tool"},"opt.dpi":{"ar":"الدقة","en":"Resolution"},"dpi.150":{"ar":"150 DPI — متوازن","en":"150 DPI — balanced"},"dpi.300":{"ar":"300 DPI — للطباعة","en":"300 DPI — for print"},"dpi.72":{"ar":"72 DPI — للمعاينة","en":"72 DPI — for preview"},"run":{"ar":"حوّل ونزّل","en":"Convert and download"},"status.page":{"ar":"بنعمل صورة الصفحة {i} من {n}…","en":"Rendering page {i} of {n}…"},"h1":{"ar":"تحويل PDF إلى PNG","en":"PDF to PNG"},"lede":{"ar":"صورة PNG لكل صفحة، بدقة تختارها، من غير فقدان جودة. الملف ما بيطلعش من جهازك.","en":"One PNG per page at the resolution you choose, with no quality loss. The file never leaves your device."},"chip.lossless":{"ar":"بدون فقدان جودة","en":"Lossless"},"hint":{"ar":"PNG بيطلع أوضح من JPG في النصوص والخطوط، بس حجمه أكبر بكتير. لو الحجم مهم، جرّب أداة PDF إلى JPG.","en":"PNG keeps text and lines sharper than JPG, but the files are much bigger. If size matters, use PDF to JPG."},"title":{"ar":"تحويل PDF إلى PNG","en":"PDF to PNG"},"desc":{"ar":"حوّل صفحات PDF لصور PNG بدقة تختارها، في ZIP، جوه المتصفح وبدون رفع.","en":"Turn PDF pages into PNG images at the resolution you choose, zipped, no upload."},"related1":{"ar":"تحويل PDF إلى JPG","en":"PDF to JPG"},"related2":{"ar":"تحويل PDF إلى صور","en":"PDF to images"},"meta.title":{"ar":"تحويل PDF إلى PNG","en":"PDF to PNG"},"meta.description":{"ar":"حوّل كل صفحة PDF لصورة PNG بدقة تختارها، في ZIP واحد، جوه المتصفح وبدون رفع.","en":"Turn each PDF page into a PNG at the resolution you pick, in one ZIP, in your browser with no upload."},"rel1.t":{"ar":"تحويل PDF إلى JPG","en":"PDF to JPG"},"rel1.d":{"ar":"صور أخف للشير","en":"Smaller files to share"},"rel2.t":{"ar":"استخراج الصور من PDF","en":"Extract images"},"rel2.d":{"ar":"الصور الأصلية من جوه الملف","en":"The original pictures inside"},"rel3.t":{"ar":"ضغط ملفات PDF","en":"Compress PDF"},"rel3.d":{"ar":"قلّل الحجم","en":"Shrink the file"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../assets/thumbs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
