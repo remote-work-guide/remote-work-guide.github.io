@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل PDF إلى كتيب — مجانًا وبدون رفع</title>
+<meta name="description" content="رتّب صفحات PDF ككتيب مطوي (saddle stitch): صفحتين على كل وش بالترتيب الصح للطي والتدبيس، جوه المتصفح وبدون رفع.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/create-pdf-booklet/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحويل PDF إلى كتيب">
+<meta property="og:description" content="رتّب صفحات PDF ككتيب مطوي (saddle stitch): صفحتين على كل وش بالترتيب الصح للطي والتدبيس، جوه المتصفح وبدون رفع.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/create-pdf-booklet/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.field select{max-width:none}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "تحويل PDF إلى كتيب",
+   "url": "https://remote-work-guide.github.io/tools/create-pdf-booklet/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "رتّب صفحات PDF ككتيب مطوي (saddle stitch): صفحتين على كل وش بالترتيب الصح للطي والتدبيس، جوه المتصفح وبدون رفع."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "أطبع إزاي؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "على الوجهين، واقلب على الحرف الطويل (Flip on long edge)، بمقاس الورقة اللي اخترته، ومن غير «Fit to page» عشان ما يحجّمش تاني."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "لو عدد الصفحات مش من مضاعفات 4؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "بنضيف صفحات فاضية في الآخر لحد ما تبقى من مضاعفات 4، والعدد بيظهر في النتيجة."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيدعم الكتيب بأربع طيات؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ، طية واحدة في النص بس."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيغيّر جودة الصفحات؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ، الصفحات بتتنسخ كما هي، بس بتتحجّم لمساحة نص الورقة."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">تحويل PDF إلى كتيب</h1>
+    <p class="lede" data-i18n="lede">رتّب صفحات الملف كتيب مطوي: صفحتين على كل وش، بترتيب يخلي الأرقام متسلسلة بعد الطي. الملف ما بيطلعش من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.print">جاهز للطي والتدبيس</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">الأداة</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="opts">
+          <div class="field">
+            <label for="sheet" data-i18n="opt.sheet">مقاس الورقة</label>
+            <select id="sheet">
+              <option value="a4" selected data-i18n="sheet.a4">A4 بالعرض</option>
+              <option value="a3" data-i18n="sheet.a3">A3 بالعرض</option>
+              <option value="letter" data-i18n="sheet.letter">Letter بالعرض</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="outname" data-i18n="opt.name">اسم الملف الناتج</label>
+            <input id="outname" type="text" value="" placeholder="document-booklet" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">اعمل الكتيب ونزّل</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">اطبع على الوجهين واقلب على الحرف الطويل (Flip on long edge)، بعدين اطوي النص واربطه من النص.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> اسحب PDF أو اختاره.</li>
+        <li><strong>اختار مقاس الورقة.</strong> A4 بالعرض هو الافتراضي؛ A3 لو الكتاب كبير.</li>
+        <li><strong>نزّل واطبع.</strong> على الوجهين، واقلب على الحرف الطويل، وبعدين اطوي وادبّس.</li>
+      </ol>
+      <h2>الترتيب اللي بيتعمل</h2>
+      <p>لو الملف 8 صفحات، الأوش بتطلع كده: 8 و1، وبعدها 2 و7، وبعدها 6 و3، وبعدها 4 و5. كل صفحة بتتحجّم عشان تدخل نص الورقة من غير ما تتقص.</p>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>الصفحات بتتنسخ في المتصفح والملف الجديد بيتعمل فيه. مفيش رفع ولا طلب شبكة.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>ما بتطبعش لوحدها.</strong> بتطلع ملف جاهز؛ إعداد الطباعة على الوجهين عليك.</li>
+        <li><strong>ما بتضيفش علامات قص</strong> ولا خطوط طي على الورقة.</li>
+        <li><strong>طي واحد بس في النص.</strong> مفيش كتيب بأربع طيات ولا ترتيب «cut and stack».</li>
+        <li><strong>ما بتدوّرش الصفحات</strong> اللي جاية بمقاس مختلف؛ كلها بتتحجّم لنفس المساحة.</li>
+        <li><strong>ما بتضيفش أرقام صفحات</strong> جديدة؛ الأرقام اللي في الملف هي اللي بتتحرك مع صفحتها.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>أطبع إزاي؟</summary><div class="a"><p>على الوجهين، واقلب على الحرف الطويل (Flip on long edge)، بمقاس الورقة اللي اخترته، ومن غير «Fit to page» عشان ما يحجّمش تاني.</p></div></details><details><summary>لو عدد الصفحات مش من مضاعفات 4؟</summary><div class="a"><p>بنضيف صفحات فاضية في الآخر لحد ما تبقى من مضاعفات 4، والعدد بيظهر في النتيجة.</p></div></details><details><summary>بيدعم الكتيب بأربع طيات؟</summary><div class="a"><p>لأ، طية واحدة في النص بس.</p></div></details><details><summary>بيغيّر جودة الصفحات؟</summary><div class="a"><p>لأ، الصفحات بتتنسخ كما هي، بس بتتحجّم لمساحة نص الورقة.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> Drop a PDF or pick one.</li>
+        <li><strong>Pick a sheet size.</strong> A4 landscape is the default; A3 for a big booklet.</li>
+        <li><strong>Download and print.</strong> Double-sided, flip on the long edge, then fold and staple.</li>
+      </ol>
+      <h2>The order it produces</h2>
+      <p>For an 8-page file the sides come out as 8 and 1, then 2 and 7, then 6 and 3, then 4 and 5. Every page is scaled to fit its half of the sheet without being cropped.</p>
+      <h2>Why the file stays on your device</h2>
+      <p>The pages are copied and the new file is built in the browser. Nothing is uploaded and no network request is made.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>It does not print.</strong> You get a file; the double-sided setting is yours to make.</li>
+        <li><strong>No crop marks</strong> and no fold lines.</li>
+        <li><strong>One fold down the middle.</strong> No four-panel booklet and no cut-and-stack order.</li>
+        <li><strong>No rotating of odd-sized pages</strong>; every page is scaled into the same box.</li>
+        <li><strong>No new page numbers</strong>; the numbers already in the file travel with their page.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>How do I print it?</summary><div class="a"><p>Double-sided, flip on the long edge, at the sheet size you picked, and without fit-to-page so it is not scaled twice.</p></div></details><details><summary>What if the page count is not a multiple of 4?</summary><div class="a"><p>Blank pages are added at the end until it is, and the result tells you how many.</p></div></details><details><summary>Does it do a four-panel booklet?</summary><div class="a"><p>No, one fold down the middle only.</p></div></details><details><summary>Does it change page quality?</summary><div class="a"><p>No, pages are copied as they are, only scaled to fit half the sheet.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../n-up-pdf/"><span data-i18n="rel1.t">أكثر من صفحة على ورقة</span><span data-i18n="rel1.d">2 أو 4 صفحات في ورقة</span></a></li>
+        <li><a href="../split-pdf/"><span data-i18n="rel2.t">تقسيم PDF</span><span data-i18n="rel2.d">صفحات في ملفات منفصلة</span></a></li>
+        <li><a href="../add-page-numbers/"><span data-i18n="rel3.t">ترقيم صفحات PDF</span><span data-i18n="rel3.d">أرقام على كل صفحة</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنفتح الملف…","en":"Opening the file…"},"status.working":{"ar":"بنرتّب الصفحات…","en":"Laying the pages out…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح، أو متشفر بكلمة سر.","en":"That file is not a valid PDF, or it is password protected."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"tool.heading":{"ar":"الأداة","en":"Tool"},"opt.sheet":{"ar":"مقاس الورقة","en":"Sheet size"},"sheet.a4":{"ar":"A4 بالعرض","en":"A4 landscape"},"sheet.a3":{"ar":"A3 بالعرض","en":"A3 landscape"},"sheet.letter":{"ar":"Letter بالعرض","en":"Letter landscape"},"run":{"ar":"اعمل الكتيب ونزّل","en":"Build the booklet"},"result.info":{"ar":"{n} صفحة دخلت، {sheets} ورقة ({sides} وش)، و{padded} صفحة فاضية اتضافت في الآخر.","en":"{n} pages in, {sheets} sheets ({sides} sides), {padded} blank pages added at the end."},"hint":{"ar":"اطبع على الوجهين واقلب على الحرف الطويل (Flip on long edge)، بعدين اطوي النص واربطه من النص.","en":"Print double-sided, flip on the long edge, then fold down the middle and staple on the fold."},"chip.print":{"ar":"جاهز للطي والتدبيس","en":"Ready to fold and staple"},"h1":{"ar":"تحويل PDF إلى كتيب","en":"PDF booklet"},"lede":{"ar":"رتّب صفحات الملف كتيب مطوي: صفحتين على كل وش، بترتيب يخلي الأرقام متسلسلة بعد الطي. الملف ما بيطلعش من جهازك.","en":"Lay the pages out as a folded booklet: two pages per side, in the order that keeps the numbering right after folding. The file never leaves your device."},"title":{"ar":"تحويل PDF إلى كتيب","en":"PDF booklet"},"desc":{"ar":"رتّب صفحات PDF ككتيب مطوي بترتيب الطي والتدبيس، جوه المتصفح وبدون رفع.","en":"Impose PDF pages as a folded booklet in fold-and-staple order, no upload."},"meta.title":{"ar":"تحويل PDF إلى كتيب","en":"PDF booklet"},"meta.description":{"ar":"رتّب صفحات PDF ككتيب مطوي (saddle stitch): صفحتين على كل وش بالترتيب الصح للطي والتدبيس، جوه المتصفح وبدون رفع.","en":"Impose PDF pages as a folded saddle-stitch booklet: two pages per side in the right order to fold and staple, in the browser with no upload."},"rel1.t":{"ar":"أكثر من صفحة على ورقة","en":"N-up PDF"},"rel1.d":{"ar":"2 أو 4 صفحات في ورقة","en":"2 or 4 pages per sheet"},"rel2.t":{"ar":"تقسيم PDF","en":"Split PDF"},"rel2.d":{"ar":"صفحات في ملفات منفصلة","en":"Pages into separate files"},"rel3.t":{"ar":"ترقيم صفحات PDF","en":"Add page numbers"},"rel3.d":{"ar":"أرقام على كل صفحة","en":"Numbers on every page"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../assets/thumbs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
