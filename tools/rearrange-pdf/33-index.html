@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ترتيب صفحات PDF — مجانًا وبدون رفع</title>
+<meta name="description" content="قدّم وأخّر صفحة أو شيل صفحة أو كرّرها، ورتّب ملف PDF بالترتيب اللي تحبه، جوه المتصفح وبدون رفع.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/rearrange-pdf/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ترتيب صفحات PDF">
+<meta property="og:description" content="قدّم وأخّر صفحة أو شيل صفحة أو كرّرها، ورتّب ملف PDF بالترتيب اللي تحبه، جوه المتصفح وبدون رفع.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/rearrange-pdf/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin:14px 0;align-items:start}
+.grid .pg{overflow:hidden}
+.grid .pg{position:relative;padding:4px;border:1px solid #d8d8d8;border-radius:10px;background:#fff;cursor:pointer;line-height:0}
+.grid .pg canvas{width:100%!important;max-width:100%!important;height:auto!important;display:block;border-radius:6px}
+.grid .pg b{position:absolute;bottom:6px;left:6px;font-size:12px;line-height:1.5;background:rgba(0,0,0,.62);color:#fff;padding:0 6px;border-radius:6px}
+.grid .pg i{position:absolute;top:6px;right:6px;font-style:normal;font-size:12px;line-height:1.5;background:#2563eb;color:#fff;padding:0 6px;border-radius:6px;display:none}
+.grid .pg.on{border-color:#2563eb;box-shadow:0 0 0 2px rgba(37,99,235,.35)}
+.grid .pg.on i{display:block}
+.grid .more{grid-column:1/-1;font-size:13px;opacity:.75}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "ترتيب صفحات PDF",
+   "url": "https://remote-work-guide.github.io/tools/rearrange-pdf/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "قدّم وأخّر صفحة أو شيل صفحة أو كرّرها، ورتّب ملف PDF بالترتيب اللي تحبه، جوه المتصفح وبدون رفع."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ينفع أكرر صفحة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، اكتب رقمها مرتين في خانة الترتيب."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ينفع أشيل صفحة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، سيب رقمها بره الترتيب. لازم يفضل صفحة واحدة على الأقل."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "الجودة بتتغير؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ، الصفحات بتتنقل زي ما هي من غير إعادة ضغط."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيشتغل على الموبايل؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، الشبكة بتتظبط على عرض الشاشة."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">ترتيب صفحات PDF</h1>
+    <p class="lede" data-i18n="lede">دوس على الصفحات بالترتيب اللي عايزه، أو اكتب الأرقام بنفسك. تقدر كمان تشيل صفحة أو تكرّرها. الملف ما بيطلعش من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.drag">شيل وكرّر</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">الأداة</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="grid" id="grid"></div>
+        <div class="opts">
+          <div class="field full">
+            <label for="order" data-i18n="opt.order">ترتيب الصفحات</label>
+            <input id="order" type="text" dir="ltr" placeholder="3, 1, 2" autocomplete="off" spellcheck="false">
+            <small data-i18n="opt.order.hint">أرقام الصفحات بالترتيب، مفصولة بفاصلة. سيبها فاضية للترتيب الأصلي. تقدر تكرر رقم عشان تكرر صفحة، وتسيب رقم بره عشان تشيل الصفحة.</small>
+          </div>
+          <div class="field full">
+            <label for="outname" data-i18n="opt.name">اسم الملف الناتج</label>
+            <input id="outname" type="text" value="" placeholder="document-reordered" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">رتّب ونزّل</button>
+          <button class="btn btn-ghost" id="rev" type="button" data-i18n="rev">اعكس الترتيب</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">الأرقام بتتكتب من 1 لآخر صفحة، والفاصلة بينهم. لو سبته فاضي، الملف بيطلع بترتيبه الأصلي.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> اسحب PDF أو اختاره، وبتظهر صور صغيرة لكل صفحة.</li>
+        <li><strong>رتّب.</strong> دوس على الصفحات بالترتيب اللي عايزه، أو اكتب الأرقام في الخانة زي <bdi>3, 1, 2</bdi>.</li>
+        <li><strong>نزّل.</strong> ملف جديد بالترتيب ده، ونفس جودة الصفحات.</li>
+      </ol>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>الصفحات بتتنقل من ملف لملف جوه المتصفح، والصور الصغيرة بتترسم محليًا. مفيش رفع ولا طلب شبكة.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>ما بتدورش على نص.</strong> الترتيب بأرقام الصفحات بس، مش بالمحتوى.</li>
+        <li><strong>ما بتعدّلش جوه الصفحة</strong> ولا بتشيل جزء منها. لو محتاج تقصّ، استخدم أداة القص.</li>
+        <li><strong>الترتيب بيبدأ من 1</strong> زي ما هو مكتوب في الملف، مش برقم الصفحة المطبوع.</li>
+        <li><strong>الملفات الكبيرة</strong> بتوري أول 200 صفحة كصور صغيرة، والباقي بترتّبه بكتابة أرقامه.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+        <li><strong>ما بتحفظش الملف</strong> ولا بترفعه، فلو قفلت الصفحة هتختار الملف تاني.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>ينفع أكرر صفحة؟</summary><div class="a"><p>أيوه، اكتب رقمها مرتين في خانة الترتيب.</p></div></details><details><summary>ينفع أشيل صفحة؟</summary><div class="a"><p>أيوه، سيب رقمها بره الترتيب. لازم يفضل صفحة واحدة على الأقل.</p></div></details><details><summary>الجودة بتتغير؟</summary><div class="a"><p>لأ، الصفحات بتتنقل زي ما هي من غير إعادة ضغط.</p></div></details><details><summary>بيشتغل على الموبايل؟</summary><div class="a"><p>أيوه، الشبكة بتتظبط على عرض الشاشة.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> Drop a PDF or pick one; a small preview appears for each page.</li>
+        <li><strong>Set the order.</strong> Tap the pages in the order you want, or type the numbers, such as <bdi>3, 1, 2</bdi>.</li>
+        <li><strong>Download.</strong> A new file in that order, with the pages unchanged.</li>
+      </ol>
+      <h2>Why the file stays on your device</h2>
+      <p>Pages are moved from one document to another inside the browser and the previews are drawn locally. Nothing is uploaded and no network request is made.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>It does not search the text.</strong> Order is by page number, not by content.</li>
+        <li><strong>It does not edit inside a page</strong> or cut part of one. Use the crop tool for that.</li>
+        <li><strong>Numbering starts at 1</strong> as the file stores it, not at a printed page number.</li>
+        <li><strong>On large files</strong> the first 200 pages get previews; order the rest by typing their numbers.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+        <li><strong>Nothing is saved</strong> or uploaded, so closing the page means picking the file again.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>Can I repeat a page?</summary><div class="a"><p>Yes, write its number twice in the order box.</p></div></details><details><summary>Can I drop a page?</summary><div class="a"><p>Yes, leave its number out. At least one page has to stay.</p></div></details><details><summary>Does the quality change?</summary><div class="a"><p>No, pages are copied as they are with no re-compression.</p></div></details><details><summary>Does it work on a phone?</summary><div class="a"><p>Yes, the grid adapts to the screen width.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../n-up-pdf/"><span data-i18n="rel1.t">صفحات متعددة في ورقة</span><span data-i18n="rel1.d">وفّر ورق في الطباعة</span></a></li>
+        <li><a href="../rotate-pdf/"><span data-i18n="rel2.t">تدوير PDF</span><span data-i18n="rel2.d">لف الصفحات المقلوبة</span></a></li>
+        <li><a href="../remove-pdf-pages/"><span data-i18n="rel3.t">حذف صفحات</span><span data-i18n="rel3.d">شيل صفحات خالص</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنفتح الملف…","en":"Opening the file…"},"status.working":{"ar":"بنعمل الملف الجديد…","en":"Building the new file…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح.","en":"That file is not a valid PDF."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"tool.heading":{"ar":"الأداة","en":"Tool"},"opt.order":{"ar":"ترتيب الصفحات","en":"Page order"},"opt.order.hint":{"ar":"أرقام الصفحات بالترتيب، مفصولة بفاصلة. سيبها فاضية للترتيب الأصلي. تقدر تكرر رقم عشان تكرر صفحة، وتسيب رقم بره عشان تشيل الصفحة.","en":"Page numbers in order, comma separated. Leave empty for the original order. Repeat a number to duplicate a page, leave one out to drop it."},"run":{"ar":"رتّب ونزّل","en":"Reorder and download"},"rev":{"ar":"اعكس الترتيب","en":"Reverse the order"},"err.order":{"ar":"الترتيب مش مفهوم. اكتب أرقام من 1 لـ {n} مفصولة بفواصل.","en":"That order does not parse. Use numbers from 1 to {n}, separated by commas."},"result.count":{"ar":"الملف الجديد فيه {n} صفحة.","en":"The new file has {n} pages."},"thumb.label":{"ar":"صفحة {n}","en":"Page {n}"},"more.thumbs":{"ar":"العرض بيوري أول {n} صفحة من {total}. باقي الصفحات تقدر ترتّبها بكتابة أرقامها في الخانة تحت.","en":"The grid shows the first {n} of {total} pages. Order the rest by typing their numbers below."},"h1":{"ar":"ترتيب صفحات PDF","en":"Rearrange PDF pages"},"lede":{"ar":"دوس على الصفحات بالترتيب اللي عايزه، أو اكتب الأرقام بنفسك. تقدر كمان تشيل صفحة أو تكرّرها. الملف ما بيطلعش من جهازك.","en":"Tap the pages in the order you want, or type the numbers yourself. You can also drop a page or repeat one. The file never leaves your device."},"chip.drag":{"ar":"شيل وكرّر","en":"Drop and repeat"},"hint":{"ar":"الأرقام بتتكتب من 1 لآخر صفحة، والفاصلة بينهم. لو سبته فاضي، الملف بيطلع بترتيبه الأصلي.","en":"Numbers run from 1 to the last page, separated by commas. Left empty, the file comes out in its original order."},"title":{"ar":"ترتيب صفحات PDF","en":"Rearrange PDF pages"},"desc":{"ar":"رتّب صفحات PDF: قدّم، أخّر، شيل أو كرّر صفحة، جوه المتصفح وبدون رفع.","en":"Reorder PDF pages: move, drop or repeat one, in your browser, no upload."},"related1":{"ar":"صفحات متعددة في ورقة","en":"Pages per sheet"},"related2":{"ar":"تدوير PDF","en":"Rotate PDF"},"meta.title":{"ar":"ترتيب صفحات PDF","en":"Rearrange PDF pages"},"meta.description":{"ar":"قدّم وأخّر صفحة أو شيل صفحة أو كرّرها، ورتّب ملف PDF بالترتيب اللي تحبه، جوه المتصفح وبدون رفع.","en":"Move pages forward or back, drop one or repeat one, and put a PDF in the order you want, in your browser with no upload."},"rel1.t":{"ar":"صفحات متعددة في ورقة","en":"Pages per sheet"},"rel1.d":{"ar":"وفّر ورق في الطباعة","en":"Save paper when printing"},"rel2.t":{"ar":"تدوير PDF","en":"Rotate PDF"},"rel2.d":{"ar":"لف الصفحات المقلوبة","en":"Turn pages the right way up"},"rel3.t":{"ar":"حذف صفحات","en":"Remove pages"},"rel3.d":{"ar":"شيل صفحات خالص","en":"Delete pages entirely"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../assets/thumbs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
