@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إزالة البيانات الوصفية من PDF — مجانًا وبدون رفع</title>
+<meta name="description" content="امسح اسم المؤلف والعنوان والتواريخ واسم البرنامج من ملف PDF، جوه المتصفح وبدون رفع.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/remove-pdf-metadata/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="إزالة البيانات الوصفية من PDF">
+<meta property="og:description" content="امسح اسم المؤلف والعنوان والتواريخ واسم البرنامج من ملف PDF، جوه المتصفح وبدون رفع.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/remove-pdf-metadata/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.field select{max-width:none}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "إزالة البيانات الوصفية من PDF",
+   "url": "https://remote-work-guide.github.io/tools/remove-pdf-metadata/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "امسح اسم المؤلف والعنوان والتواريخ واسم البرنامج من ملف PDF، جوه المتصفح وبدون رفع."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "الكلام جوه الصفحات بيتأثر؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ، المحتوى زي ما هو. اللي بيتشال هو البيانات اللي حوالين الملف."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "أعرف إيه اللي هيتشال قبل كده؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، الأداة بتوريك اللي لقيته أول ما تفتح الملف."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيشيل اسمي من الملف خالص؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "من البيانات الوصفية أيوه. لكن لو اسمك مكتوب جوه الصفحة، استخدم أداة الحجب."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيغيّر الملف الأصلي؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ، الناتج ملف جديد."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">إزالة البيانات الوصفية من PDF</h1>
+    <p class="lede" data-i18n="lede">بيشيل اسم المؤلف والعنوان والموضوع والكلمات المفتاحية والتواريخ واسم البرنامج اللي كتب الملف. وبعد ما تخلص، بيوريك اللي كان موجود قبل المسح.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.see">بيوريك اللي هيتشال</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">الأداة</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <p class="note" id="found" style="margin-top:10px"></p>
+        <div class="opts">
+          <div class="field full">
+            <label for="outname" data-i18n="opt.name">اسم الملف الناتج</label>
+            <input id="outname" type="text" value="" placeholder="document-clean" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">امسح ونزّل</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">البيانات الوصفية مش هي المحتوى. الكلام جوه الصفحات بيفضل زي ما هو؛ اللي بيتشال هو البيانات اللي حوالين الملف.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> الأداة بتقرا البيانات الوصفية اللي فيه وبتوريهالك.</li>
+        <li><strong>اضغط امسح.</strong> العنوان والمؤلف والموضوع والكلمات المفتاحية والتواريخ واسم البرنامج بيتشالوا.</li>
+        <li><strong>نزّل الملف النظيف.</strong></li>
+      </ol>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>القراءة والمسح بيحصلوا جوه المتصفح على نسخة من الملف عندك. مفيش رفع ولا طلب شبكة.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>ما بتشيلش النص من الصفحات.</strong> لو المعلومات مكتوبة جوه الصفحة، دي محتاجة أداة الحجب.</li>
+        <li><strong>ما بتضمنش إن كل برنامج قراءة هيعرض صفر بيانات</strong>؛ بعض البرامج بتضيف اسمه هو نفسه وقت الفتح أو الطباعة.</li>
+        <li><strong>ما بتشيلش التوقيعات الرقمية</strong> ولا بتصلح الملف لو كان تالف.</li>
+        <li><strong>ما بتخفيش اسم الملف</strong> نفسه؛ ده بيتغير لما تنزّل.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>الكلام جوه الصفحات بيتأثر؟</summary><div class="a"><p>لأ، المحتوى زي ما هو. اللي بيتشال هو البيانات اللي حوالين الملف.</p></div></details><details><summary>أعرف إيه اللي هيتشال قبل كده؟</summary><div class="a"><p>أيوه، الأداة بتوريك اللي لقيته أول ما تفتح الملف.</p></div></details><details><summary>بيشيل اسمي من الملف خالص؟</summary><div class="a"><p>من البيانات الوصفية أيوه. لكن لو اسمك مكتوب جوه الصفحة، استخدم أداة الحجب.</p></div></details><details><summary>بيغيّر الملف الأصلي؟</summary><div class="a"><p>لأ، الناتج ملف جديد.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> It reads the metadata that is there and shows it to you.</li>
+        <li><strong>Press clean.</strong> Title, author, subject, keywords, dates and software name are cleared.</li>
+        <li><strong>Download the clean copy.</strong></li>
+      </ol>
+      <h2>Why the file stays on your device</h2>
+      <p>Reading and clearing happen inside the browser on a copy you already hold. Nothing is uploaded and no network request is made.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>It does not remove text from the pages.</strong> Information printed on a page needs the redaction tool.</li>
+        <li><strong>It cannot promise every reader shows zero fields</strong>; some add their own name when they open or print the file.</li>
+        <li><strong>It does not touch digital signatures</strong> and does not repair a damaged file.</li>
+        <li><strong>It does not hide the file name</strong>; that changes when you download.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>Does the content change?</summary><div class="a"><p>No, the pages stay as they are. What goes is the information around the file.</p></div></details><details><summary>Can I see what will be removed?</summary><div class="a"><p>Yes, it lists what it found as soon as the file opens.</p></div></details><details><summary>Does it remove my name completely?</summary><div class="a"><p>From the metadata, yes. If your name is printed on a page, use the redaction tool.</p></div></details><details><summary>Does it change the original?</summary><div class="a"><p>No, the result is a new file.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../rasterize-pdf/"><span data-i18n="rel1.t">تحويل PDF لصور ثابتة</span><span data-i18n="rel1.d">الصفحة تبقى صورة، مفيش نص ولا بيانات وصفية</span></a></li>
+        <li><a href="../pdf-info/"><span data-i18n="rel2.t">معلومات الملف</span><span data-i18n="rel2.d">شوف بيانات الملف</span></a></li>
+        <li><a href="../compress-pdf/"><span data-i18n="rel3.t">ضغط ملفات PDF</span><span data-i18n="rel3.d">قلّل الحجم</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنفتح الملف…","en":"Opening the file…"},"status.working":{"ar":"بنمسح البيانات…","en":"Cleaning the metadata…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح.","en":"That file is not a valid PDF."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"tool.heading":{"ar":"الأداة","en":"Tool"},"m.author":{"ar":"المؤلف","en":"Author"},"m.title":{"ar":"العنوان","en":"Title"},"m.subject":{"ar":"الموضوع","en":"Subject"},"m.creator":{"ar":"البرنامج اللي كتبه","en":"Creator"},"m.producer":{"ar":"البرنامج اللي صدّره","en":"Producer"},"m.keywords":{"ar":"كلمات مفتاحية","en":"Keywords"},"m.xmp":{"ar":"كتلة XMP","en":"XMP packet"},"found.some":{"ar":"لقينا في الملف: {list}","en":"Found in the file: {list}"},"found.none":{"ar":"مفيش بيانات وصفية ظاهرة في الملف.","en":"No visible metadata in this file."},"run":{"ar":"امسح ونزّل","en":"Clean and download"},"result.note":{"ar":"الاسم والتواريخ والبرنامج اللي كتب الملف اتشالوا من بيانات الملف.","en":"The name, dates and software fields were cleared from the document information."},"h1":{"ar":"إزالة البيانات الوصفية من PDF","en":"Remove PDF metadata"},"lede":{"ar":"بيشيل اسم المؤلف والعنوان والموضوع والكلمات المفتاحية والتواريخ واسم البرنامج اللي كتب الملف. وبعد ما تخلص، بيوريك اللي كان موجود قبل المسح.","en":"Clears the author, title, subject, keywords, dates and the software that wrote the file, and shows you what was there before it does."},"chip.see":{"ar":"بيوريك اللي هيتشال","en":"Shows what it removes"},"hint":{"ar":"البيانات الوصفية مش هي المحتوى. الكلام جوه الصفحات بيفضل زي ما هو؛ اللي بيتشال هو البيانات اللي حوالين الملف.","en":"Metadata is not the content. The words on the pages stay exactly as they are; what goes is the information around the file."},"title":{"ar":"إزالة البيانات الوصفية من PDF","en":"Remove PDF metadata"},"desc":{"ar":"امسح اسم المؤلف والتواريخ واسم البرنامج من ملف PDF، وشوف اللي اتشال، بدون رفع.","en":"Clear the author, dates and software name from a PDF and see what went, no upload."},"related1":{"ar":"حجب معلومات في PDF","en":"Redact a PDF"},"related2":{"ar":"معلومات الملف","en":"File info"},"meta.title":{"ar":"إزالة البيانات الوصفية من PDF","en":"Remove PDF metadata"},"meta.description":{"ar":"امسح اسم المؤلف والعنوان والتواريخ واسم البرنامج من ملف PDF، جوه المتصفح وبدون رفع.","en":"Clear the author name, title, dates and software name from a PDF, in your browser with no upload."},"rel1.t":{"ar":"تحويل PDF لصور ثابتة","en":"Rasterize a PDF"},"rel1.d":{"ar":"الصفحة تبقى صورة، مفيش نص ولا بيانات وصفية","en":"Turns pages into images, so no text or metadata survives"},"rel2.t":{"ar":"معلومات الملف","en":"File info"},"rel2.d":{"ar":"شوف بيانات الملف","en":"See the file's details"},"rel3.t":{"ar":"ضغط ملفات PDF","en":"Compress PDF"},"rel3.d":{"ar":"قلّل الحجم","en":"Shrink the file"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
