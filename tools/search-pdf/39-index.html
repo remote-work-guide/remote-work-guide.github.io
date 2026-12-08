@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بحث في PDF — مجانًا وبدون رفع</title>
+<meta name="description" content="ابحث عن كلمة أو جملة في ملف PDF وشوف كل النتايج مع رقم الصفحة، جوه المتصفح وبدون رفع.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/search-pdf/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="بحث في PDF">
+<meta property="og:description" content="ابحث عن كلمة أو جملة في ملف PDF وشوف كل النتايج مع رقم الصفحة، جوه المتصفح وبدون رفع.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/search-pdf/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.preview{position:relative;margin:14px 0;border:1px solid #d8d8d8;border-radius:12px;overflow:hidden;background:#f6f6f6}
+.preview canvas{display:block;width:100%;height:auto}
+.preview .hl{position:absolute;background:rgba(255,214,0,.45);outline:1px solid rgba(214,158,0,.7);pointer-events:none;border-radius:2px}
+.hits{list-style:none;padding:0;margin:14px 0}
+.hits li{margin:0 0 8px}
+.hits button{width:100%;text-align:start;background:#fff;border:1px solid #d8d8d8;border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit;line-height:1.7}
+.hits button:hover{border-color:#2563eb}
+.hits .pg{display:inline-block;font-size:12px;background:#eef2ff;color:#1e3a8a;border-radius:6px;padding:0 8px;margin-inline-end:8px}
+.hits mark{background:#fff3b0}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "بحث في PDF",
+   "url": "https://remote-work-guide.github.io/tools/search-pdf/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "ابحث عن كلمة أو جملة في ملف PDF وشوف كل النتايج مع رقم الصفحة، جوه المتصفح وبدون رفع."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "مفيش نتايج، ليه؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "غالبًا الملف صورة ممسوحة، أو الكلمة مكتوبة بشكل مختلف. جرّب كلمة أقصر."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيبحت في كل الصفحات؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، الصفحة ورا الصفحة لحد آخر الملف."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيقبل عربي وإنجليزي؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، بيدوّر في النص زي ما هو مكتوب."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيعدّل الملف؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ، الأداة للقراءة بس."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">بحث في PDF</h1>
+    <p class="lede" data-i18n="lede">اكتب الكلمة وبتشوف كل مرة اتذكرت فيها، في أي صفحة، وتقدر تشوف مكانها على الصفحة نفسها. الملف ما بيطلعش من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.all">كل الصفحات مرة واحدة</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">الأداة</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="opts">
+          <div class="field full">
+            <label for="q" data-i18n="opt.q">الكلمة أو الجملة</label>
+            <input id="q" type="search" autocomplete="off" spellcheck="false">
+            <small data-i18n="opt.q.hint">بيبحت في نص الملف كله، ومش بيفرّق بين الحروف الكبيرة والصغيرة.</small>
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">ابحث</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" id="summary"></p>
+        <div id="previewbox" hidden>
+          <div class="preview" id="preview"><canvas id="page"></canvas></div>
+        </div>
+        <ul class="hits" id="hits"></ul>
+        <p class="hint" data-i18n="hint">البحث بيشتغل على النص الموجود في الملف. الملف الممسوح ضوئيًا مالهوش نص، فمش هتلاقي فيه حاجة قبل OCR.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> اسحب PDF أو اختاره.</li>
+        <li><strong>اكتب الكلمة</strong> واضغط بحث.</li>
+        <li><strong>دوس على أي نتيجة</strong> عشان تشوف مكانها على الصفحة متظلل.</li>
+      </ol>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>النص بيتقرا من الملف جوه المتصفح والبحث بيحصل عندك. مفيش رفع ولا طلب شبكة.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>ما بتقراش الصور.</strong> الملف الممسوح ضوئيًا نصه مش موجود، فمفيش نتايج.</li>
+        <li><strong>مفيش بحث تقريبي</strong> ولا تصحيح أخطاء إملائية؛ لازم الكلمة تكون مكتوبة زي ما هي.</li>
+        <li><strong>ما بتدوّرش في التعليقات</strong> ولا في الحقول المملوءة، النص المطبوع بس.</li>
+        <li><strong>ما بتصدّرش النتايج</strong> لملف؛ بتشوفها على الشاشة.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>مفيش نتايج، ليه؟</summary><div class="a"><p>غالبًا الملف صورة ممسوحة، أو الكلمة مكتوبة بشكل مختلف. جرّب كلمة أقصر.</p></div></details><details><summary>بيبحت في كل الصفحات؟</summary><div class="a"><p>أيوه، الصفحة ورا الصفحة لحد آخر الملف.</p></div></details><details><summary>بيقبل عربي وإنجليزي؟</summary><div class="a"><p>أيوه، بيدوّر في النص زي ما هو مكتوب.</p></div></details><details><summary>بيعدّل الملف؟</summary><div class="a"><p>لأ، الأداة للقراءة بس.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> Drop a PDF or pick one.</li>
+        <li><strong>Type the word</strong> and search.</li>
+        <li><strong>Tap a hit</strong> to see it highlighted on the page.</li>
+      </ol>
+      <h2>Why the file stays on your device</h2>
+      <p>The text is read out of the file inside the browser and the search runs locally. Nothing is uploaded and no network request is made.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>It does not read pictures.</strong> A scanned file has no text, so there is nothing to find.</li>
+        <li><strong>No fuzzy search</strong> and no spell correction; the word has to be spelled as written.</li>
+        <li><strong>It does not search comments</strong> or filled form values, only the printed text.</li>
+        <li><strong>It does not export the hits</strong> to a file; they stay on screen.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>Why no hits?</summary><div class="a"><p>Most likely the file is a scan, or the word is written differently. Try a shorter word.</p></div></details><details><summary>Does it search every page?</summary><div class="a"><p>Yes, page by page to the end of the file.</p></div></details><details><summary>Does it handle Arabic and English?</summary><div class="a"><p>Yes, it matches the text as written.</p></div></details><details><summary>Does it change the file?</summary><div class="a"><p>No, it only reads.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../pdf-to-text/"><span data-i18n="rel1.t">تحويل PDF إلى نص</span><span data-i18n="rel1.d">نص عادي للنسخ</span></a></li>
+        <li><a href="../redact-pdf/"><span data-i18n="rel2.t">حجب معلومات في PDF</span><span data-i18n="rel2.d">شيل نص من الملف</span></a></li>
+        <li><a href="../pdf-info/"><span data-i18n="rel3.t">معلومات الملف</span><span data-i18n="rel3.d">تفاصيل وأسماء الخطوط</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنفتح الملف…","en":"Opening the file…"},"status.working":{"ar":"بنجهّز…","en":"Working…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح.","en":"That file is not a valid PDF."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"tool.heading":{"ar":"الأداة","en":"Tool"},"opt.q":{"ar":"الكلمة أو الجملة","en":"Word or phrase"},"opt.q.hint":{"ar":"بيبحت في نص الملف كله، ومش بيفرّق بين الحروف الكبيرة والصغيرة.","en":"Searches all the text in the file, ignoring upper and lower case."},"run":{"ar":"ابحث","en":"Search"},"page.short":{"ar":"صفحة {n}","en":"page {n}"},"summary":{"ar":"{n} نتيجة في {pages} صفحة.","en":"{n} hits on {pages} pages."},"summary.none":{"ar":"مفيش نتائج لـ {q}.","en":"No hits for {q}."},"status.searching":{"ar":"بنبحت…","en":"Searching…"},"err.noq":{"ar":"اكتب كلمة الأول.","en":"Type a word first."},"h1":{"ar":"بحث في PDF","en":"Search in a PDF"},"lede":{"ar":"اكتب الكلمة وبتشوف كل مرة اتذكرت فيها، في أي صفحة، وتقدر تشوف مكانها على الصفحة نفسها. الملف ما بيطلعش من جهازك.","en":"Type a word and see every time it appears, on which page, and jump to it on the page itself. The file never leaves your device."},"chip.all":{"ar":"كل الصفحات مرة واحدة","en":"Every page at once"},"hint":{"ar":"البحث بيشتغل على النص الموجود في الملف. الملف الممسوح ضوئيًا مالهوش نص، فمش هتلاقي فيه حاجة قبل OCR.","en":"Search works on the text the file actually contains. A scanned file has none, so nothing is found until it goes through OCR."},"title":{"ar":"بحث في PDF","en":"Search in a PDF"},"desc":{"ar":"ابحث عن كلمة في كل صفحات PDF وشوف مكانها على الصفحة، بدون رفع.","en":"Search every page of a PDF for a word and see where it sits, no upload."},"related1":{"ar":"تحويل PDF إلى نص","en":"PDF to text"},"related2":{"ar":"حجب معلومات في PDF","en":"Redact a PDF"},"meta.title":{"ar":"بحث في PDF","en":"Search in a PDF"},"meta.description":{"ar":"ابحث عن كلمة أو جملة في ملف PDF وشوف كل النتايج مع رقم الصفحة، جوه المتصفح وبدون رفع.","en":"Find a word or phrase in a PDF and see every hit with its page number, in your browser with no upload."},"rel1.t":{"ar":"تحويل PDF إلى نص","en":"PDF to text"},"rel1.d":{"ar":"نص عادي للنسخ","en":"Plain text to copy"},"rel2.t":{"ar":"حجب معلومات في PDF","en":"Redact a PDF"},"rel2.d":{"ar":"شيل نص من الملف","en":"Take text out of the file"},"rel3.t":{"ar":"معلومات الملف","en":"File info"},"rel3.d":{"ar":"تفاصيل وأسماء الخطوط","en":"Details and fonts"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../assets/thumbs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
