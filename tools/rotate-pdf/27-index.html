@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تدوير صفحات PDF — مجانًا وبدون رفع</title>
+<meta name="description" content="دوّر كل صفحات PDF أو بعضها 90 أو 180 أو 270 درجة جوه المتصفح، بدون رفع الملف وبدون فقد جودة.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/rotate-pdf/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تدوير صفحات PDF">
+<meta property="og:description" content="دوّر كل صفحات PDF أو بعضها 90 أو 180 أو 270 درجة جوه المتصفح، بدون رفع الملف وبدون فقد جودة.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/rotate-pdf/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:7px;margin:14px 0 0;padding:0;list-style:none}
+.pcell{border:1px solid var(--line);border-radius:var(--r-sm);background:#fff;font:inherit;font-size:14px;
+  font-variant-numeric:tabular-nums;padding:9px 0;cursor:pointer;color:var(--ink);min-height:40px}
+.pcell[data-on="1"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.pcell[data-on="2"]{border-color:#e0b3a8;background:#fdf3f1;color:#8c2d1c;font-weight:600;text-decoration:line-through}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.bar .btn{min-height:34px;padding:6px 12px;font-size:13.5px}
+#fileinfo{line-height:1.7}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "تدوير صفحات PDF",
+   "url": "https://remote-work-guide.github.io/tools/rotate-pdf/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "دوّر كل صفحات PDF أو بعضها 90 أو 180 أو 270 درجة جوه المتصفح، بدون رفع الملف وبدون فقد جودة."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "هل بيتغير حجم الملف؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ. التدوير بيتسجّل كخاصية على الصفحة، فالصفحة نفسها بتتنقل زي ما هي بدون إعادة ضغط."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "أقدر أدوّر صفحة واحدة بس؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه. «امسح الاختيار» وبعدين اضغط على رقم الصفحة اللي عايزها."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "الصفحة كانت مدوّرة قبل كده؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "الأداة بتقرا التدوير القديم وبتضيف عليه، فمش هتلاقي صفحة اتلفّت مرتين بالغلط."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيشتغل على الموبايل؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، وبنفس الطريقة. مفيش أي رفع للملف فمش محتاج نت سريع."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">تدوير صفحات PDF</h1>
+    <p class="lede" data-i18n="lede">دوّر الصفحات المقلوبة أو الجانبية 90 أو 180 أو 270 درجة. اختار كل الصفحات أو بعضها، والناتج بيتنزّل من غير ما الملف يطلع من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.quality">بدون فقد جودة</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">أداة التدوير</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="bar">
+          <button class="btn btn-ghost" id="all" type="button" data-i18n="bar.all">اختار الكل</button>
+          <button class="btn btn-ghost" id="none" type="button" data-i18n="bar.none">امسح الاختيار</button>
+        </div>
+        <ol class="pgrid" id="grid"></ol>
+        <div class="opts">
+          <div class="field full">
+            <label for="angle" data-i18n="opt.angle">زاوية التدوير</label>
+            <select id="angle">
+              <option value="90" selected data-i18n="angle.cw">90 درجة مع عقارب الساعة</option>
+              <option value="-90" data-i18n="angle.ccw">90 درجة عكس عقارب الساعة</option>
+              <option value="180" data-i18n="angle.180">180 درجة (الصفحة المقلوبة)</option>
+            </select>
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">دوّر ونزّل</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">التدوير بيتسجّل على الصفحة نفسها، مش على شكلها بس. الصفحات اللي فيها تدوير قديم بيتحسب صح، فمش هتلاقي صفحة اتلفّت زيادة.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> اسحب PDF على الصفحة أو اختاره، وهتظهر كل صفحة كرقم تقدر تضغط عليه.</li>
+        <li><strong>اختار الصفحات.</strong> كل الصفحات مختارة في الأول؛ اضغط على رقم عشان تشيله من الاختيار، أو «امسح الاختيار» واختار اللي محتاجه بس.</li>
+        <li><strong>اختار الزاوية ونزّل.</strong> 90 يمين أو شمال أو 180، والناتج ملف PDF جديد.</li>
+      </ol>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>الصفحة ملفات ثابتة بدون سيرفر، والتدوير بيتكتب في الملف بكود جوه المتصفح. مفيش نسخة بتروح لأي مكان، وتقدر تفصل الإنترنت بعد ما الصفحة تفتح.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>مش بتدوّر صورة جوه صفحة.</strong> لو الصفحة نفسها مظبوطة والصورة اللي فيها مايلة، محتاج محرر صور.</li>
+        <li><strong>مفيش قص ولا تغيير مقاس</strong> هنا؛ التدوير بس.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+        <li><strong>علامات مرجعية أو روابط</strong> بتفضل زي ما هي، لأن الصفحات بتتنقل كما هي.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>هل بيتغير حجم الملف؟</summary><div class="a"><p>لأ. التدوير بيتسجّل كخاصية على الصفحة، فالصفحة نفسها بتتنقل زي ما هي بدون إعادة ضغط.</p></div></details><details><summary>أقدر أدوّر صفحة واحدة بس؟</summary><div class="a"><p>أيوه. «امسح الاختيار» وبعدين اضغط على رقم الصفحة اللي عايزها.</p></div></details><details><summary>الصفحة كانت مدوّرة قبل كده؟</summary><div class="a"><p>الأداة بتقرا التدوير القديم وبتضيف عليه، فمش هتلاقي صفحة اتلفّت مرتين بالغلط.</p></div></details><details><summary>بيشتغل على الموبايل؟</summary><div class="a"><p>أيوه، وبنفس الطريقة. مفيش أي رفع للملف فمش محتاج نت سريع.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> Drop a PDF or pick one; every page appears as a number you can tap.</li>
+        <li><strong>Pick pages.</strong> All pages start selected; tap a number to leave it out, or clear the selection and choose only what you need.</li>
+        <li><strong>Choose the angle and download.</strong> 90 either way or 180, and you get a new PDF.</li>
+      </ol>
+      <h2>Why your file stays on your device</h2>
+      <p>The page is static with no server, and the rotation is written into the file by code running in your browser. Nothing is sent anywhere, and you can disconnect once the page has loaded.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>It does not rotate a picture inside a page.</strong> If the page is straight and the photo on it is crooked, you need an image editor.</li>
+        <li><strong>No cropping or resizing</strong> here; rotation only.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+        <li><strong>Bookmarks and links</strong> stay as they are, because the pages are copied unchanged.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>Does the file size change?</summary><div class="a"><p>No. Rotation is stored as a page property, so the page itself is copied without recompression.</p></div></details><details><summary>Can I rotate a single page?</summary><div class="a"><p>Yes. Clear the selection, then tap the number of the page you want.</p></div></details><details><summary>What if a page was already rotated?</summary><div class="a"><p>The tool reads the existing rotation and adds to it, so no page ends up rotated twice by accident.</p></div></details><details><summary>Does it work on a phone?</summary><div class="a"><p>Yes, the same way. Nothing is uploaded, so a fast connection is not needed.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../remove-pdf-pages/"><span data-i18n="rel1.t">حذف صفحات من PDF</span><span data-i18n="rel1.d">شيل الصفحات اللي مش محتاجها</span></a></li>
+        <li><a href="../split-pdf/"><span data-i18n="rel2.t">تقسيم PDF</span><span data-i18n="rel2.d">استخرج صفحات أو قسّم الملف لملفات</span></a></li>
+        <li><a href="../merge-pdf/"><span data-i18n="rel3.t">دمج ملفات PDF</span><span data-i18n="rel3.d">اجمع أكتر من PDF في ملف واحد</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنفتح الملف…","en":"Opening the file…"},"status.working":{"ar":"بندوّر الصفحات…","en":"Rotating…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح.","en":"That file is not a valid PDF."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"h1":{"ar":"تدوير صفحات PDF","en":"Rotate PDF pages"},"lede":{"ar":"دوّر الصفحات المقلوبة أو الجانبية 90 أو 180 أو 270 درجة. اختار كل الصفحات أو بعضها، والناتج بيتنزّل من غير ما الملف يطلع من جهازك.","en":"Turn sideways or upside-down pages by 90, 180 or 270 degrees. Pick every page or just some; the result downloads without the file leaving your device."},"chip.quality":{"ar":"بدون فقد جودة","en":"No quality loss"},"tool.heading":{"ar":"أداة التدوير","en":"Rotator"},"opt.angle":{"ar":"زاوية التدوير","en":"Rotation"},"angle.cw":{"ar":"90 درجة مع عقارب الساعة","en":"90 degrees clockwise"},"angle.ccw":{"ar":"90 درجة عكس عقارب الساعة","en":"90 degrees anticlockwise"},"angle.180":{"ar":"180 درجة (الصفحة المقلوبة)","en":"180 degrees (upside down)"},"bar.all":{"ar":"اختار الكل","en":"Select all"},"bar.none":{"ar":"امسح الاختيار","en":"Clear selection"},"info.count":{"ar":"{n} من {total} صفحة مختارة","en":"{n} of {total} pages selected"},"run":{"ar":"دوّر ونزّل","en":"Rotate and download"},"hint":{"ar":"التدوير بيتسجّل على الصفحة نفسها، مش على شكلها بس. الصفحات اللي فيها تدوير قديم بيتحسب صح، فمش هتلاقي صفحة اتلفّت زيادة.","en":"The rotation is written into the page, not just how it looks. Pages that were already rotated are accounted for, so nothing ends up over-rotated."},"related.split":{"ar":"تقسيم PDF","en":"Split PDF"},"related.split.sub":{"ar":"استخرج صفحات أو قسّم الملف لملفات","en":"Extract pages or split into files"},"related.remove":{"ar":"حذف صفحات من PDF","en":"Remove PDF pages"},"related.remove.sub":{"ar":"شيل الصفحات اللي مش محتاجها","en":"Drop the pages you do not need"},"related.merge":{"ar":"دمج ملفات PDF","en":"Merge PDF"},"related.merge.sub":{"ar":"اجمع أكتر من PDF في ملف واحد","en":"Join several PDFs into one"},"meta.title":{"ar":"تدوير صفحات PDF","en":"Rotate PDF pages"},"meta.description":{"ar":"دوّر كل صفحات PDF أو بعضها 90 أو 180 أو 270 درجة جوه المتصفح، بدون رفع الملف وبدون فقد جودة.","en":"Rotate all or some pages of a PDF by 90, 180 or 270 degrees in your browser, with no upload and no quality loss."},"rel1.t":{"ar":"حذف صفحات من PDF","en":"Remove PDF pages"},"rel1.d":{"ar":"شيل الصفحات اللي مش محتاجها","en":"Drop the pages you do not need"},"rel2.t":{"ar":"تقسيم PDF","en":"Split PDF"},"rel2.d":{"ar":"استخرج صفحات أو قسّم الملف لملفات","en":"Extract pages or split into files"},"rel3.t":{"ar":"دمج ملفات PDF","en":"Merge PDF"},"rel3.d":{"ar":"اجمع أكتر من PDF في ملف واحد","en":"Join several PDFs into one"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
