@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حجب معلومات في PDF — مجانًا وبدون رفع</title>
+<meta name="description" content="احجب نص أو صورة في PDF بمستطيل أسود، والصفحة بتتبني من جديد فالمحتوى بيتشال فعلًا مش بيتغطى.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/redact-pdf/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حجب معلومات في PDF">
+<meta property="og:description" content="احجب نص أو صورة في PDF بمستطيل أسود، والصفحة بتتبني من جديد فالمحتوى بيتشال فعلًا مش بيتغطى.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/redact-pdf/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.field select{max-width:none}
+.preview{position:relative;margin:14px 0;border:1px solid #d8d8d8;border-radius:12px;overflow:hidden;background:#f6f6f6;cursor:crosshair;touch-action:none}
+.preview canvas{display:block;width:100%;height:auto}
+.preview .box{position:absolute;background:#111;pointer-events:none}
+.preview .tmp{position:absolute;background:rgba(17,17,17,.55);border:1px dashed #2563eb;pointer-events:none}
+.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;font-size:14px}
+.count{text-align:center;font-size:14px;margin-top:6px}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "حجب معلومات في PDF",
+   "url": "https://remote-work-guide.github.io/tools/redact-pdf/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "احجب نص أو صورة في PDF بمستطيل أسود، والصفحة بتتبني من جديد فالمحتوى بيتشال فعلًا مش بيتغطى."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "اللي تحت المستطيل اتشال فعلًا؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه على الصفحات اللي فيها مستطيلات: الصفحة اتبنت من جديد كصورة، فالنص مش موجود في الملف. جرّب تحدد النص بعد التنزيل، مش هيتحدد."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ليه الصفحة بقت صورة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "عشان كده بس نقدر نضمن إن المحتوى اتشال. لو الصفحة فضلت نص، النص هيفضل موجود تحت المستطيل."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيشيل البيانات الوصفية؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ. لو محتاج تشيل اسم المؤلف والتواريخ، استخدم أداة إزالة البيانات الوصفية."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيشتغل على الموبايل؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، بتسحب بإصبعك على الصفحة."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">حجب معلومات في PDF</h1>
+    <p class="lede" data-i18n="lede">ارسم مستطيل على اللي عايز تخفيه، والصفحة بتتحول لصورة من غير المحتوى اللي تحته. مش تغطية، إزالة حقيقية. الملف ما بيطلعش من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.real">إزالة فعلية مش تغطية</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">الأداة</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="pager">
+          <button class="btn btn-ghost" id="prev" type="button" data-i18n="page.prev">السابق</button>
+          <span id="pageLbl"></span>
+          <button class="btn btn-ghost" id="next" type="button" data-i18n="page.next">التالي</button>
+        </div>
+        <div class="preview" id="preview">
+          <canvas id="page"></canvas>
+        </div>
+        <p class="count" id="count"></p>
+        <div class="opts">
+          <div class="field">
+            <label for="dpi" data-i18n="opt.dpi">جودة الصفحة بعد الحجب</label>
+            <select id="dpi">
+              <option value="150" selected data-i18n="dpi.150">150 DPI — متوازن</option>
+              <option value="200" data-i18n="dpi.200">200 DPI — أوضح</option>
+              <option value="100" data-i18n="dpi.100">100 DPI — ملف أصغر</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="outname" data-i18n="opt.name">اسم الملف الناتج</label>
+            <input id="outname" type="text" value="" placeholder="document-redacted" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">احجب ونزّل</button>
+          <button class="btn btn-ghost" id="clearboxes" type="button" data-i18n="opt.clear">امسح مستطيلات الصفحة دي</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">اسحب على الصفحة عشان ترسم مستطيل. الصفحات اللي فيها مستطيلات بتتحول لصور، فالنص اللي فيها مش هيتحدد ولا يتدوّر عليه بعد كده.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف</strong> وتنقّل للصفحة اللي فيها المعلومات.</li>
+        <li><strong>اسحب مستطيل</strong> على النص أو الصورة اللي عايز تخفيها. تقدر ترسم أكتر من واحد.</li>
+        <li><strong>نزّل.</strong> الصفحات اللي فيها مستطيلات بتتبني من جديد كصور، والمحتوى اللي تحتها مش موجود في الملف خلاص.</li>
+      </ol>
+      <h2>ليه ده مش زي المستطيل الأسود العادي</h2>
+      <p>لو حطيت مستطيل أسود فوق نص في برنامج عادي، النص بيفضل جوه الملف وأي حد يقدر ينسخه أو يفتحه بأداة تانية. هنا الصفحة بتتحول لصورة والمستطيل محروق فيها، فالنص الأصلي مش موجود أصلًا في الملف الناتج.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>الصفحة اللي فيها حجب بتبقى صورة.</strong> النص مش هيتحدد ولا يتدوّر عليه فيها، وحجمها بيكبر شوية.</li>
+        <li><strong>ما بتشيلش البيانات الوصفية</strong> زي اسم المؤلف وتاريخ الإنشاء من الملف نفسه.</li>
+        <li><strong>ما بتلاقيش المعلومات لوحدها</strong>؛ أنت اللي بتحدد مكانها بعينك.</li>
+        <li><strong>الصفحات المقلوبة</strong> (المدوّرة) ممكن المستطيل يتحرك مكانه عليها.</li>
+        <li><strong>ما بتصلحش الملف الأصلي</strong>؛ الناتج ملف جديد.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>اللي تحت المستطيل اتشال فعلًا؟</summary><div class="a"><p>أيوه على الصفحات اللي فيها مستطيلات: الصفحة اتبنت من جديد كصورة، فالنص مش موجود في الملف. جرّب تحدد النص بعد التنزيل، مش هيتحدد.</p></div></details><details><summary>ليه الصفحة بقت صورة؟</summary><div class="a"><p>عشان كده بس نقدر نضمن إن المحتوى اتشال. لو الصفحة فضلت نص، النص هيفضل موجود تحت المستطيل.</p></div></details><details><summary>بيشيل البيانات الوصفية؟</summary><div class="a"><p>لأ. لو محتاج تشيل اسم المؤلف والتواريخ، استخدم أداة إزالة البيانات الوصفية.</p></div></details><details><summary>بيشتغل على الموبايل؟</summary><div class="a"><p>أيوه، بتسحب بإصبعك على الصفحة.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file</strong> and go to the page that has the information.</li>
+        <li><strong>Drag a box</strong> over the text or picture to hide. You can draw several.</li>
+        <li><strong>Download.</strong> Pages with boxes are rebuilt as images, and what was under them is no longer in the file.</li>
+      </ol>
+      <h2>Why this is not a black rectangle</h2>
+      <p>A black rectangle drawn over text in an ordinary editor leaves the text in the file, where anyone can copy it or read it with another tool. Here the page becomes an image with the box burned in, so the original text is simply not in the result.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>A redacted page becomes an image.</strong> Its text cannot be selected or searched, and the page grows a little.</li>
+        <li><strong>It does not strip metadata</strong> such as the author name or creation date from the document.</li>
+        <li><strong>It does not find the information for you</strong>; you place the boxes by eye.</li>
+        <li><strong>Rotated pages</strong> can shift the box position.</li>
+        <li><strong>It does not change the original file</strong>; the result is a new file.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>Is what was under the box really gone?</summary><div class="a"><p>Yes, on pages that carry boxes: the page is rebuilt as an image, so the text is not in the file. Try selecting it after download and nothing happens.</p></div></details><details><summary>Why did the page become an image?</summary><div class="a"><p>That is the only way to guarantee the content is gone. If the page stayed text, the text would still be there under the box.</p></div></details><details><summary>Does it remove metadata?</summary><div class="a"><p>No. Use the metadata tool for the author name and dates.</p></div></details><details><summary>Does it work on a phone?</summary><div class="a"><p>Yes, you drag with your finger.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../pdf-to-jpg/"><span data-i18n="rel1.t">تحويل PDF إلى صور</span><span data-i18n="rel1.d">صورة لكل صفحة</span></a></li>
+        <li><a href="../remove-pdf-pages/"><span data-i18n="rel2.t">حذف صفحات</span><span data-i18n="rel2.d">شيل صفحة كاملة</span></a></li>
+        <li><a href="../pdf-to-word/"><span data-i18n="rel3.t">تحويل PDF إلى Word</span><span data-i18n="rel3.d">ملف DOCX قابل للتعديل</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنفتح الملف…","en":"Opening the file…"},"status.working":{"ar":"بنجهّز…","en":"Working…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح.","en":"That file is not a valid PDF."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"tool.heading":{"ar":"الأداة","en":"Tool"},"page.of":{"ar":"صفحة {i} من {n}","en":"Page {i} of {n}"},"page.prev":{"ar":"السابق","en":"Previous"},"page.next":{"ar":"التالي","en":"Next"},"boxes.count":{"ar":"{n} مستطيل مخفي.","en":"{n} boxes."},"opt.clear":{"ar":"امسح مستطيلات الصفحة دي","en":"Clear this page"},"opt.dpi":{"ar":"جودة الصفحة بعد الحجب","en":"Page quality after redaction"},"dpi.150":{"ar":"150 DPI — متوازن","en":"150 DPI — balanced"},"dpi.200":{"ar":"200 DPI — أوضح","en":"200 DPI — sharper"},"dpi.100":{"ar":"100 DPI — ملف أصغر","en":"100 DPI — smaller file"},"run":{"ar":"احجب ونزّل","en":"Redact and download"},"status.page":{"ar":"بنحجب الصفحة {i} من {n}…","en":"Redacting page {i} of {n}…"},"err.nobox":{"ar":"ارسم مستطيل على الأقل الأول.","en":"Draw at least one box first."},"result.pages":{"ar":"{n} صفحة اتبنت من جديد والمحتوى اللي تحتها اتشال فعلًا.","en":"{n} pages were rebuilt, and what was under the boxes is really gone."},"h1":{"ar":"حجب معلومات في PDF","en":"Redact a PDF"},"lede":{"ar":"ارسم مستطيل على اللي عايز تخفيه، والصفحة بتتحول لصورة من غير المحتوى اللي تحته. مش تغطية، إزالة حقيقية. الملف ما بيطلعش من جهازك.","en":"Draw a box over what has to go, and the page is rebuilt as an image without what was under it. Not a cover-up: a real removal. The file never leaves your device."},"chip.real":{"ar":"إزالة فعلية مش تغطية","en":"Removal, not a cover"},"hint":{"ar":"اسحب على الصفحة عشان ترسم مستطيل. الصفحات اللي فيها مستطيلات بتتحول لصور، فالنص اللي فيها مش هيتحدد ولا يتدوّر عليه بعد كده.","en":"Drag on the page to draw a box. Pages with boxes become images, so their text is no longer selectable or searchable afterwards."},"title":{"ar":"حجب معلومات في PDF","en":"Redact a PDF"},"desc":{"ar":"احجب نص أو صورة في PDF بمستطيل أسود، بإزالة حقيقية للمحتوى، بدون رفع.","en":"Black out text or images in a PDF with a real removal, no upload."},"related1":{"ar":"تحويل PDF إلى صور","en":"PDF to images"},"related2":{"ar":"تحويل PDF إلى Word","en":"PDF to Word"},"meta.title":{"ar":"حجب معلومات في PDF","en":"Redact a PDF"},"meta.description":{"ar":"احجب نص أو صورة في PDF بمستطيل أسود، والصفحة بتتبني من جديد فالمحتوى بيتشال فعلًا مش بيتغطى.","en":"Black out text or an image in a PDF; the page is rebuilt so the content is removed, not just covered."},"rel1.t":{"ar":"تحويل PDF إلى صور","en":"PDF to images"},"rel1.d":{"ar":"صورة لكل صفحة","en":"One image per page"},"rel2.t":{"ar":"حذف صفحات","en":"Remove pages"},"rel2.d":{"ar":"شيل صفحة كاملة","en":"Delete a whole page"},"rel3.t":{"ar":"تحويل PDF إلى Word","en":"PDF to Word"},"rel3.d":{"ar":"ملف DOCX قابل للتعديل","en":"An editable DOCX"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../assets/thumbs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
