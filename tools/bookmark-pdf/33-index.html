@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إضافة عناوين لملف PDF — مجانًا وبدون رفع</title>
+<meta name="description" content="ضيف لوحة عناوين (Bookmarks) حقيقية لملف PDF في المتصفح: عنوان لكل صفحة أو قائمة بأسماء الفصول، بدون رفع.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/bookmark-pdf/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="إضافة عناوين لملف PDF">
+<meta property="og:description" content="ضيف لوحة عناوين (Bookmarks) حقيقية لملف PDF في المتصفح: عنوان لكل صفحة أو قائمة بأسماء الفصول، بدون رفع.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/bookmark-pdf/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.field select{max-width:none} textarea{width:100%;min-height:120px;font:inherit;padding:10px;border:1px solid var(--line,#ddd);border-radius:10px}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "إضافة عناوين لملف PDF",
+   "url": "https://remote-work-guide.github.io/tools/bookmark-pdf/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "ضيف لوحة عناوين (Bookmarks) حقيقية لملف PDF في المتصفح: عنوان لكل صفحة أو قائمة بأسماء الفصول، بدون رفع."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "العناوين دي إيه بالظبط؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لوحة Outline جوه الـ PDF، اللي بتظهر على شمال الشاشة في Acrobat أو القارئ أو المتصفح، وبتوديك للصفحة على طول."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بتشتغل مع العناوين العربية؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، العنوان بيتكتب بترميز يونيكود جوه الملف، فبيظهر عربي في أي قارئ."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "أقدر أعمل فصول وأقسام؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ، مستوى واحد بس. الأداة مش بتعمل شجرة متداخلة."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيغيّر النص أو الشكل؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ، بس بيضيف كائنات العناوين ويضبط إعداد إن القارئ يفتح اللوحة."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">إضافة عناوين لملف PDF</h1>
+    <p class="lede" data-i18n="lede">ضيف لوحة عناوين حقيقية جوه الملف، عشان تتنقّل بين الصفحات من أي قارئ. الملف ما بيطلعش من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.real">عناوين PDF حقيقية</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">الأداة</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="opts">
+          <div class="field">
+            <label for="mode" data-i18n="opt.mode">طريقة العناوين</label>
+            <select id="mode">
+              <option value="pattern" selected data-i18n="mode.pattern">عنوان واحد لكل صفحة</option>
+              <option value="list" data-i18n="mode.list">قائمة أكتبها بنفسي</option>
+            </select>
+          </div>
+          <div class="field" id="wrap-pat">
+            <label for="pattern" data-i18n="opt.pattern">شكل العنوان</label>
+            <input id="pattern" type="text" value="" placeholder="صفحة {n}" autocomplete="off">
+            <small data-i18n="pat.hint">{n} بيتحوّل لرقم الصفحة. مثال: الفصل {n}</small>
+          </div>
+          <div class="field full" id="wrap-list" hidden>
+            <label for="list" data-i18n="opt.list">قائمة العناوين</label>
+            <textarea id="list" spellcheck="false" placeholder="1: المقدمة"></textarea>
+            <small data-i18n="list.hint">كل سطر: رقم الصفحة، نقطتين، العنوان. مثال: 1: المقدمة</small>
+          </div>
+          <div class="field full">
+            <label for="outname" data-i18n="opt.name">اسم الملف الناتج</label>
+            <input id="outname" type="text" value="" placeholder="document-bookmarks" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">ضيف العناوين ونزّل</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> اسحب PDF أو اختاره؛ بنقرا عدد الصفحات.</li>
+        <li><strong>اكتب العناوين.</strong> «عنوان لكل صفحة» بيعمل عنوان لكل صفحة بـ {n}، أو اكتب قائمتك: رقم الصفحة، نقطتين، العنوان.</li>
+        <li><strong>نزّل الملف.</strong> العناوين بتتحفظ جوه الـ PDF نفسه، مش في ملف جنبه.</li>
+      </ol>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>بنفتح الملف ونضيف لوحة العناوين ونحفظه في المتصفح. مفيش رفع ولا طلب شبكة.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>مفيش عناوين متداخلة.</strong> القائمة مستوى واحد؛ مش هتعمل فصول وجواها أقسام.</li>
+        <li><strong>ما بتكتشفش العناوين لوحدها.</strong> مفيش قراءة للنص ولا تخمين للفصول؛ العناوين منك.</li>
+        <li><strong>ما بتشيلش عناوين قديمة.</strong> لو الملف كان فيه لوحة عناوين، الجديدة بتحل مكانها في القارئ لكن مش بنمسح القديمة من الملف.</li>
+        <li><strong>ما بتغيّرش شكل الصفحات</strong> ولا بتحفظ مكان آخر قراءة.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>العناوين دي إيه بالظبط؟</summary><div class="a"><p>لوحة Outline جوه الـ PDF، اللي بتظهر على شمال الشاشة في Acrobat أو القارئ أو المتصفح، وبتوديك للصفحة على طول.</p></div></details><details><summary>بتشتغل مع العناوين العربية؟</summary><div class="a"><p>أيوه، العنوان بيتكتب بترميز يونيكود جوه الملف، فبيظهر عربي في أي قارئ.</p></div></details><details><summary>أقدر أعمل فصول وأقسام؟</summary><div class="a"><p>لأ، مستوى واحد بس. الأداة مش بتعمل شجرة متداخلة.</p></div></details><details><summary>بيغيّر النص أو الشكل؟</summary><div class="a"><p>لأ، بس بيضيف كائنات العناوين ويضبط إعداد إن القارئ يفتح اللوحة.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> Drop a PDF or pick one; the page count is read out.</li>
+        <li><strong>Write the titles.</strong> "One title per page" makes a bookmark for each page using {n}, or write your own list: page number, colon, title.</li>
+        <li><strong>Download.</strong> The bookmarks are stored inside the PDF itself, not in a file next to it.</li>
+      </ol>
+      <h2>Why the file stays on your device</h2>
+      <p>The file is opened, the outline is added and the file is saved in the browser. Nothing is uploaded and no network request is made.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>No nested bookmarks.</strong> The list is one level: no chapters with sections under them.</li>
+        <li><strong>It does not detect titles.</strong> There is no text reading or chapter guessing; the titles come from you.</li>
+        <li><strong>It does not delete an existing outline.</strong> A new one replaces it in the reader, but the old objects are left in the file.</li>
+        <li><strong>It does not change how pages look</strong> and does not save a reading position.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>What are these bookmarks exactly?</summary><div class="a"><p>A PDF outline stored in the file, the panel that shows on the left in Acrobat, a reader or a browser, which jumps you to the page.</p></div></details><details><summary>Do Arabic titles work?</summary><div class="a"><p>Yes, titles are stored as Unicode inside the file, so they show in Arabic in any reader.</p></div></details><details><summary>Can I make chapters and sections?</summary><div class="a"><p>No, one level only. It does not build a nested tree.</p></div></details><details><summary>Does it change the text or the layout?</summary><div class="a"><p>No, it only adds the outline objects and asks readers to open the panel.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../add-page-numbers/"><span data-i18n="rel1.t">ترقيم صفحات PDF</span><span data-i18n="rel1.d">أرقام على كل صفحة</span></a></li>
+        <li><a href="../split-pdf/"><span data-i18n="rel2.t">تقسيم PDF</span><span data-i18n="rel2.d">صفحات في ملفات منفصلة</span></a></li>
+        <li><a href="../merge-pdf/"><span data-i18n="rel3.t">دمج ملفات PDF</span><span data-i18n="rel3.d">ملف واحد من كذا ملف</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنفتح الملف…","en":"Opening the file…"},"status.working":{"ar":"بنكتب العناوين…","en":"Writing the bookmarks…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح، أو متشفر بكلمة سر.","en":"That file is not a valid PDF, or it is password protected."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"tool.heading":{"ar":"الأداة","en":"Tool"},"opt.mode":{"ar":"طريقة العناوين","en":"How to title them"},"mode.pattern":{"ar":"عنوان واحد لكل صفحة","en":"One title per page"},"mode.list":{"ar":"قائمة أكتبها بنفسي","en":"A list I write"},"opt.pattern":{"ar":"شكل العنوان","en":"Title pattern"},"pat.default":{"ar":"صفحة {n}","en":"Page {n}"},"pat.hint":{"ar":"{n} بيتحوّل لرقم الصفحة. مثال: الفصل {n}","en":"{n} becomes the page number. Example: Chapter {n}"},"opt.list":{"ar":"قائمة العناوين","en":"The list"},"list.hint":{"ar":"كل سطر: رقم الصفحة، نقطتين، العنوان. مثال: 1: المقدمة","en":"Each line: page number, a colon, the title. Example: 1: Introduction"},"list.sample":{"ar":"1: ","en":"1: "},"run":{"ar":"ضيف العناوين ونزّل","en":"Add bookmarks and download"},"err.line":{"ar":"السطر ده مش مفهوم: {line}. اكتبه زي 1: المقدمة","en":"That line does not parse: {line}. Write it like 1: Introduction"},"err.page":{"ar":"الصفحة {p} مش موجودة؛ الملف فيه {n} صفحة.","en":"Page {p} does not exist; the file has {n} pages."},"err.empty":{"ar":"القائمة فاضية.","en":"The list is empty."},"result.n":{"ar":"{n} عنوان جوه الملف. أي قارئ بيفتح لوحة العناوين هيلاقيهم.","en":"{n} bookmarks inside the file. Any reader with a bookmarks panel will list them."},"chip.real":{"ar":"عناوين PDF حقيقية","en":"Real PDF bookmarks"},"h1":{"ar":"إضافة عناوين لملف PDF","en":"Bookmark PDF"},"lede":{"ar":"ضيف لوحة عناوين حقيقية جوه الملف، عشان تتنقّل بين الصفحات من أي قارئ. الملف ما بيطلعش من جهازك.","en":"Add a real bookmarks panel inside the file so you can jump between pages in any reader. The file never leaves your device."},"title":{"ar":"إضافة عناوين لملف PDF","en":"Bookmark PDF"},"desc":{"ar":"ضيف عناوين (Bookmarks) حقيقية لملف PDF: عنوان لكل صفحة أو قائمة فصول، جوه المتصفح وبدون رفع.","en":"Add a real bookmarks outline to a PDF: one title per page or your own chapter list, no upload."},"meta.title":{"ar":"إضافة عناوين لملف PDF","en":"Bookmark PDF"},"meta.description":{"ar":"ضيف لوحة عناوين (Bookmarks) حقيقية لملف PDF في المتصفح: عنوان لكل صفحة أو قائمة بأسماء الفصول، بدون رفع.","en":"Add a real bookmarks outline to a PDF in the browser: one title per page or your own chapter list, no upload."},"rel1.t":{"ar":"ترقيم صفحات PDF","en":"Add page numbers"},"rel1.d":{"ar":"أرقام على كل صفحة","en":"Numbers on every page"},"rel2.t":{"ar":"تقسيم PDF","en":"Split PDF"},"rel2.d":{"ar":"صفحات في ملفات منفصلة","en":"Pages into separate files"},"rel3.t":{"ar":"دمج ملفات PDF","en":"Merge PDF"},"rel3.d":{"ar":"ملف واحد من كذا ملف","en":"Several files into one"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../assets/thumbs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
