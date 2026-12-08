@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معلومات ملف PDF — مجانًا وبدون رفع</title>
+<meta name="description" content="اعرف عدد صفحات PDF ومقاساتها وبيانات الملف والبرنامج اللي عمله، وهل فيه حقول نماذج أو تشفير، جوه المتصفح وبدون رفع.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/pdf-info/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="معلومات ملف PDF">
+<meta property="og:description" content="اعرف عدد صفحات PDF ومقاساتها وبيانات الملف والبرنامج اللي عمله، وهل فيه حقول نماذج أو تشفير، جوه المتصفح وبدون رفع.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/pdf-info/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+#info-list{display:grid;gap:0;margin:12px 0 0;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
+#info-list div{display:flex;gap:12px;padding:9px 12px;border-bottom:1px solid var(--line-2);font-size:13.5px;line-height:1.5}
+#info-list div:last-child{border-bottom:0}
+#info-list dt{flex:0 0 44%;color:var(--muted);margin:0}
+#info-list dd{flex:1 1 auto;margin:0;word-break:break-word;min-width:0}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "معلومات ملف PDF",
+   "url": "https://remote-work-guide.github.io/tools/pdf-info/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "اعرف عدد صفحات PDF ومقاساتها وبيانات الملف والبرنامج اللي عمله، وهل فيه حقول نماذج أو تشفير، جوه المتصفح وبدون رفع."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "البيانات دي بتتبعت لحد؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ. كل حاجة بتتقرا في المتصفح، وتقدر تفصل الإنترنت وتشوف بنفسك."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "أشيل اسم المؤلف من الملف؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "مش من هنا. الأداة بتقولك البيانات إيه؛ إزالة البيانات الوصفية شغل مختلف."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ليه مقاسات الصفحات مختلفة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "الملفات بتتجمّع من مصادر مختلفة، فممكن تلاقي A4 وLetter في نفس الملف. الأداة بتجمع المقاسات المتكررة."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "الملف مشفّر ومش بيفتح؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "الأداة مش هتقراه من غير كلمة السر، وبتقولك كده بدل ما تفشل بصمت."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">معلومات ملف PDF</h1>
+    <p class="lede" data-i18n="lede">قبل ما تبعت ملف لحد، شوف جواه إيه: عدد الصفحات، مقاساتها، اسم المؤلف والبرنامج اللي عمله، وهل فيه حقول أو تشفير. الملف ما بيطلعش من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.nostore">مفيش تخزين ولا رفع</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">أداة المعلومات</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">اقرا الملف</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">البيانات دي بتتقرا من الملف زي ما هو. لو حابب تشيل اسم المؤلف أو البرنامج قبل المشاركة، ده بيحتاج أداة إزالة بيانات وصفية.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> اسحب PDF أو اختاره من جهازك.</li>
+        <li><strong>اضغط «اقرا الملف».</strong> هتلاقي عدد الصفحات ومقاساتها وبيانات المستند والحقول والتشفير.</li>
+        <li><strong>شوف اللي محتاجه.</strong> مفيش تنزيل ولا تعديل، الأداة بتقرا بس.</li>
+      </ol>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>كل الأرقام بتتقرا من بنية الملف جوه المتصفح. مفيش رفع، ومفيش تخزين، ومفيش أي طلب شبكة بعد ما الصفحة تفتح.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>مش بتعرض الخطوط ولا الصور</strong> جوه الملف؛ ده محتاج تحليل أعمق.</li>
+        <li><strong>مش بتقرا ملف مشفّر</strong> من غير كلمة السر.</li>
+        <li><strong>مش بتشيل البيانات الوصفية</strong>؛ بتقولك هي إيه بس.</li>
+        <li><strong>مفيش فحص للفيروسات</strong> ولا حكم على محتوى الملف.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>البيانات دي بتتبعت لحد؟</summary><div class="a"><p>لأ. كل حاجة بتتقرا في المتصفح، وتقدر تفصل الإنترنت وتشوف بنفسك.</p></div></details><details><summary>أشيل اسم المؤلف من الملف؟</summary><div class="a"><p>مش من هنا. الأداة بتقولك البيانات إيه؛ إزالة البيانات الوصفية شغل مختلف.</p></div></details><details><summary>ليه مقاسات الصفحات مختلفة؟</summary><div class="a"><p>الملفات بتتجمّع من مصادر مختلفة، فممكن تلاقي A4 وLetter في نفس الملف. الأداة بتجمع المقاسات المتكررة.</p></div></details><details><summary>الملف مشفّر ومش بيفتح؟</summary><div class="a"><p>الأداة مش هتقراه من غير كلمة السر، وبتقولك كده بدل ما تفشل بصمت.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> Drop a PDF or pick one.</li>
+        <li><strong>Press read.</strong> You get the page count and sizes, the document data, the fields and the encryption state.</li>
+        <li><strong>Read it.</strong> Nothing is downloaded or changed; the tool only reads.</li>
+      </ol>
+      <h2>Why your file stays on your device</h2>
+      <p>Every value is read from the file's own structure inside your browser. Nothing is uploaded, nothing is stored, and no network request is made after the page loads.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>It does not list fonts or images</strong> inside the file; that needs a deeper parse.</li>
+        <li><strong>It cannot read an encrypted file</strong> without the password.</li>
+        <li><strong>It does not remove metadata</strong>; it only tells you what is there.</li>
+        <li><strong>No virus scan</strong> and no judgement about the content.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>Is any of this sent anywhere?</summary><div class="a"><p>No. Everything is read in the browser; disconnect and check for yourself.</p></div></details><details><summary>Can I remove the author name?</summary><div class="a"><p>Not here. This tool tells you what the data is; removing metadata is a different job.</p></div></details><details><summary>Why are the page sizes different?</summary><div class="a"><p>Files get assembled from different sources, so A4 and Letter can sit in one file. The tool groups repeated sizes.</p></div></details><details><summary>What if the file is encrypted?</summary><div class="a"><p>It will not read it without the password, and it says so instead of failing silently.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../compress-pdf/"><span data-i18n="rel1.t">ضغط ملفات PDF</span><span data-i18n="rel1.d">قلّل الحجم قبل ما تبعته</span></a></li>
+        <li><a href="../split-pdf/"><span data-i18n="rel2.t">تقسيم PDF</span><span data-i18n="rel2.d">استخرج صفحات أو قسّم الملف لملفات</span></a></li>
+        <li><a href="../pdf-to-text/"><span data-i18n="rel3.t">استخراج النص من PDF</span><span data-i18n="rel3.d">حوّل الكلام لملف نصي</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنقرا الملف…","en":"Reading the file…"},"status.working":{"ar":"بنجهّز…","en":"Working…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح.","en":"That file is not a valid PDF."},"result.title":{"ar":"اللي في الملف","en":"What is in the file"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"h1":{"ar":"معلومات ملف PDF","en":"PDF file information"},"lede":{"ar":"قبل ما تبعت ملف لحد، شوف جواه إيه: عدد الصفحات، مقاساتها، اسم المؤلف والبرنامج اللي عمله، وهل فيه حقول أو تشفير. الملف ما بيطلعش من جهازك.","en":"Before you send a file anywhere, see what is inside it: page count, page sizes, author and producer, and whether it carries fields or encryption. The file never leaves your device."},"chip.nostore":{"ar":"مفيش تخزين ولا رفع","en":"Nothing stored or uploaded"},"tool.heading":{"ar":"أداة المعلومات","en":"Info tool"},"run":{"ar":"اقرا الملف","en":"Read the file"},"hint":{"ar":"البيانات دي بتتقرا من الملف زي ما هو. لو حابب تشيل اسم المؤلف أو البرنامج قبل المشاركة، ده بيحتاج أداة إزالة بيانات وصفية.","en":"These values are read straight from the file. If you want the author or producer gone before sharing, that needs a metadata removal tool."},"row.file":{"ar":"اسم الملف","en":"File name"},"row.size":{"ar":"حجم الملف","en":"File size"},"row.pages":{"ar":"عدد الصفحات","en":"Pages"},"row.sizes":{"ar":"مقاسات الصفحات","en":"Page sizes"},"row.title":{"ar":"العنوان","en":"Title"},"row.author":{"ar":"المؤلف","en":"Author"},"row.subject":{"ar":"الموضوع","en":"Subject"},"row.creator":{"ar":"البرنامج اللي كتبه","en":"Creator"},"row.producer":{"ar":"البرنامج اللي صدّره","en":"Producer"},"row.created":{"ar":"تاريخ الإنشاء","en":"Created"},"row.modified":{"ar":"آخر تعديل","en":"Modified"},"row.fields":{"ar":"حقول نماذج","en":"Form fields"},"row.encrypted":{"ar":"تشفير","en":"Encryption"},"row.keywords":{"ar":"كلمات مفتاحية","en":"Keywords"},"val.none":{"ar":"مفيش","en":"None"},"val.yes":{"ar":"أيوه","en":"Yes"},"val.no":{"ar":"لأ","en":"No"},"status.enc":{"ar":"الملف مشفّر، فمش هنقدر نقرا بياناته من غير كلمة السر.","en":"The file is encrypted, so its data cannot be read without the password."},"related.cpdf":{"ar":"ضغط ملفات PDF","en":"Compress PDF"},"related.cpdf.sub":{"ar":"قلّل الحجم قبل ما تبعته","en":"Shrink it before sending"},"related.split":{"ar":"تقسيم PDF","en":"Split PDF"},"related.split.sub":{"ar":"استخرج صفحات أو قسّم الملف لملفات","en":"Extract pages or split into files"},"related.pdf2text":{"ar":"استخراج النص من PDF","en":"Extract text from a PDF"},"related.pdf2text.sub":{"ar":"حوّل الكلام لملف نصي","en":"Turn the words into a text file"},"meta.title":{"ar":"معلومات ملف PDF","en":"PDF file information"},"meta.description":{"ar":"اعرف عدد صفحات PDF ومقاساتها وبيانات الملف والبرنامج اللي عمله، وهل فيه حقول نماذج أو تشفير، جوه المتصفح وبدون رفع.","en":"See a PDF's page count and sizes, its document data and what made it, and whether it has form fields or encryption, in your browser with no upload."},"rel1.t":{"ar":"ضغط ملفات PDF","en":"Compress PDF"},"rel1.d":{"ar":"قلّل الحجم قبل ما تبعته","en":"Shrink it before sending"},"rel2.t":{"ar":"تقسيم PDF","en":"Split PDF"},"rel2.d":{"ar":"استخرج صفحات أو قسّم الملف لملفات","en":"Extract pages or split into files"},"rel3.t":{"ar":"استخراج النص من PDF","en":"Extract text from a PDF"},"rel3.d":{"ar":"حوّل الكلام لملف نصي","en":"Turn the words into a text file"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
