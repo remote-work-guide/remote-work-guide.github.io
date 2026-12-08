@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل PDF إلى Word — مجانًا وبدون رفع</title>
+<meta name="description" content="حوّل نص ملف PDF لمستند DOCX يفتح في Word أو Google Docs أو LibreOffice، جوه المتصفح وبدون رفع الملف.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/pdf-to-word/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحويل PDF إلى Word">
+<meta property="og:description" content="حوّل نص ملف PDF لمستند DOCX يفتح في Word أو Google Docs أو LibreOffice، جوه المتصفح وبدون رفع الملف.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/pdf-to-word/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "تحويل PDF إلى Word",
+   "url": "https://remote-work-guide.github.io/tools/pdf-to-word/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "حوّل نص ملف PDF لمستند DOCX يفتح في Word أو Google Docs أو LibreOffice، جوه المتصفح وبدون رفع الملف."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "الشكل هيطلع زي الـ PDF؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ. ده تحويل نص: الكلام بيتنقل، والتصميم لأ. لو محتاج الشكل، حوّل الصفحات لصور."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ليه الملف طلع فاضي؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "غالبًا الملف ممسوح (صورة). محتاج OCR الأول عشان يبقى فيه نص."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيشتغل مع العربي؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، لو الملف فيه طبقة نص عربي. النص بيتنقل زي ما هو، والتنسيق مش بيتنقل."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "الملف بيتحول على سيرفر؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ خالص. المكتبة بتتحمّل على جهازك والتحويل كله محلي."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">تحويل PDF إلى Word</h1>
+    <p class="lede" data-i18n="lede">النص بيتحوّل لمستند DOCX تقدر تعدّله وتنسّقه من جديد. الشكل الأصلي مش بيتنقل، والكلام هو اللي بيتنقل. الملف ما بيطلعش من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.editable">نص قابل للتعديل</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">أداة التحويل</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="opts">
+          <div class="field">
+            <label for="range" data-i18n="opt.pages">الصفحات</label>
+            <input id="range" type="text" placeholder="1-3, 5" autocomplete="off" spellcheck="false" dir="ltr">
+            <small data-i18n="opt.pages.hint">سيبه فاضي لكل الصفحات. مثال: 1-3, 5</small>
+          </div>
+          <div class="field">
+            <label for="outname" data-i18n="opt.name">اسم الملف الناتج</label>
+            <input id="outname" type="text" value="document" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field full">
+            <label class="chk" for="breaks"><input type="checkbox" id="breaks" checked><span data-i18n="opt.breaks">ابدأ كل صفحة في صفحة Word جديدة</span></label>
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">حوّل لـ Word</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">التحويل بيعتمد على طبقة النص في الملف. لو الملف صورة ممسوحة، مش هتلاقي نص تتحول، وده محتاج OCR الأول.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> اسحب PDF فيه نص، مش صورة ممسوحة.</li>
+        <li><strong>اضغط «حوّل».</strong> الأداة بتقرا النص صفحة صفحة وبتكتبه في مستند Word، وكل صفحة في صفحة Word جديدة لو سبت الخيار مفعّل.</li>
+        <li><strong>نزّل وعدّل.</strong> الملف بيفتح في Word أو Google Docs أو LibreOffice، وتقدر تعيد التنسيق زي ما تحب.</li>
+      </ol>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>قراءة النص وبناء ملف Word الاتنين بيحصلوا جوه متصفحك؛ مكتبة Word بتتحمّل مرة واحدة على أول تحويل، ومفيش أي ملف بيتبعت لأي سيرفر.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>الشكل مش بيتنقل.</strong> الأعمدة والجداول والصور والخطوط والألوان مش بتتحول؛ النص بس. لو محتاج الشكل زي ما هو، حوّل الصفحات لصور.</li>
+        <li><strong>الملفات الممسوحة</strong> مفيهاش نص، فمحتاجة OCR الأول.</li>
+        <li><strong>ترتيب الكلام</strong> بيتبع مواضع الكلمات، فممكن يتلخبط في المستندات متعددة الأعمدة.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>الشكل هيطلع زي الـ PDF؟</summary><div class="a"><p>لأ. ده تحويل نص: الكلام بيتنقل، والتصميم لأ. لو محتاج الشكل، حوّل الصفحات لصور.</p></div></details><details><summary>ليه الملف طلع فاضي؟</summary><div class="a"><p>غالبًا الملف ممسوح (صورة). محتاج OCR الأول عشان يبقى فيه نص.</p></div></details><details><summary>بيشتغل مع العربي؟</summary><div class="a"><p>أيوه، لو الملف فيه طبقة نص عربي. النص بيتنقل زي ما هو، والتنسيق مش بيتنقل.</p></div></details><details><summary>الملف بيتحول على سيرفر؟</summary><div class="a"><p>لأ خالص. المكتبة بتتحمّل على جهازك والتحويل كله محلي.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> Drop a PDF that has text, not a scan.</li>
+        <li><strong>Press convert.</strong> The tool reads the text page by page and writes it into a Word document, one Word page per PDF page if you leave that option on.</li>
+        <li><strong>Download and edit.</strong> The file opens in Word, Google Docs or LibreOffice, and you can restyle it however you like.</li>
+      </ol>
+      <h2>Why your file stays on your device</h2>
+      <p>Reading the text and building the Word file both happen inside your browser; the Word library loads once on the first conversion, and no file is sent to any server.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>The layout does not carry over.</strong> Columns, tables, images, fonts and colours are not converted; the text is. If you need the look preserved, convert the pages to images instead.</li>
+        <li><strong>Scanned files</strong> contain no text, so they need OCR first.</li>
+        <li><strong>Reading order</strong> follows where the words sit, so multi-column documents can jumble.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>Will it look like the PDF?</summary><div class="a"><p>No. This is a text conversion: the words carry over, the design does not. If you need the look, convert the pages to images.</p></div></details><details><summary>Why did I get an empty file?</summary><div class="a"><p>The file is probably a scan. It needs OCR first to have any text.</p></div></details><details><summary>Does it handle Arabic?</summary><div class="a"><p>Yes, when the file has an Arabic text layer. The text carries over as it is; formatting does not.</p></div></details><details><summary>Is the file converted on a server?</summary><div class="a"><p>No. The library loads on your device and the conversion is entirely local.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../pdf-to-text/"><span data-i18n="rel1.t">استخراج النص من PDF</span><span data-i18n="rel1.d">نص عادي من غير ملف Word</span></a></li>
+        <li><a href="../pdf-to-jpg/"><span data-i18n="rel2.t">تحويل PDF إلى صور</span><span data-i18n="rel2.d">لو محتاج الشكل زي ما هو</span></a></li>
+        <li><a href="../compress-pdf/"><span data-i18n="rel3.t">ضغط ملفات PDF</span><span data-i18n="rel3.d">قلّل حجم الملف</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنقرا الصفحة {i} من {n}…","en":"Reading page {i} of {n}…"},"status.working":{"ar":"بنجهّز…","en":"Working…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح.","en":"That file is not a valid PDF."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل ملف Word","en":"Download the Word file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {words} كلمة · {size}","en":"{name} — {words} words · {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"h1":{"ar":"تحويل PDF إلى Word","en":"Convert PDF to Word"},"lede":{"ar":"النص بيتحوّل لمستند DOCX تقدر تعدّله وتنسّقه من جديد. الشكل الأصلي مش بيتنقل، والكلام هو اللي بيتنقل. الملف ما بيطلعش من جهازك.","en":"The text becomes a DOCX you can edit and restyle. The original layout does not carry over; the words do. The file never leaves your device."},"chip.editable":{"ar":"نص قابل للتعديل","en":"Editable text"},"tool.heading":{"ar":"أداة التحويل","en":"Converter"},"opt.breaks":{"ar":"ابدأ كل صفحة في صفحة Word جديدة","en":"Start each PDF page on a new Word page"},"run":{"ar":"حوّل لـ Word","en":"Convert to Word"},"hint":{"ar":"التحويل بيعتمد على طبقة النص في الملف. لو الملف صورة ممسوحة، مش هتلاقي نص تتحول، وده محتاج OCR الأول.","en":"The conversion reads the file's text layer. If the file is a scan there is no text to convert, and that needs OCR first."},"status.building":{"ar":"بنبني ملف Word…","en":"Building the Word file…"},"status.lib":{"ar":"بنحمّل مكتبة Word (300 كيلوبايت، مرة واحدة)…","en":"Loading the Word library (300 KB, once)…"},"status.empty":{"ar":"مفيش نص في الملف. لو ده ملف ممسوح، محتاج OCR الأول.","en":"There is no text in the file. If it is a scan, it needs OCR first."},"related.pdf2text":{"ar":"استخراج النص من PDF","en":"Extract text from a PDF"},"related.pdf2text.sub":{"ar":"نص عادي من غير ملف Word","en":"Plain text without a Word file"},"related.pdf2jpg":{"ar":"تحويل PDF إلى صور","en":"PDF to images"},"related.pdf2jpg.sub":{"ar":"لو محتاج الشكل زي ما هو","en":"When you need the look preserved"},"related.cpdf":{"ar":"ضغط ملفات PDF","en":"Compress PDF"},"related.cpdf.sub":{"ar":"قلّل حجم الملف","en":"Shrink the file"},"meta.title":{"ar":"تحويل PDF إلى Word","en":"Convert PDF to Word"},"meta.description":{"ar":"حوّل نص ملف PDF لمستند DOCX يفتح في Word أو Google Docs أو LibreOffice، جوه المتصفح وبدون رفع الملف.","en":"Turn a PDF's text into a DOCX that opens in Word, Google Docs or LibreOffice, in your browser with no upload."},"rel1.t":{"ar":"استخراج النص من PDF","en":"Extract text from a PDF"},"rel1.d":{"ar":"نص عادي من غير ملف Word","en":"Plain text without a Word file"},"rel2.t":{"ar":"تحويل PDF إلى صور","en":"PDF to images"},"rel2.d":{"ar":"لو محتاج الشكل زي ما هو","en":"When you need the look preserved"},"rel3.t":{"ar":"ضغط ملفات PDF","en":"Compress PDF"},"rel3.d":{"ar":"قلّل حجم الملف","en":"Shrink the file"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/thumbs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
