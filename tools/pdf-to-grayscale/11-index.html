@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل PDF إلى أبيض وأسود — مجانًا وبدون رفع</title>
+<meta name="description" content="حوّل صفحات PDF لرمادي أو أبيض وأسود نقي جوه المتصفح، بدون رفع.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/pdf-to-grayscale/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحويل PDF إلى أبيض وأسود">
+<meta property="og:description" content="حوّل صفحات PDF لرمادي أو أبيض وأسود نقي جوه المتصفح، بدون رفع.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/pdf-to-grayscale/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.field select{max-width:none}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "تحويل PDF إلى أبيض وأسود",
+   "url": "https://remote-work-guide.github.io/tools/pdf-to-grayscale/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "حوّل صفحات PDF لرمادي أو أبيض وأسود نقي جوه المتصفح، بدون رفع."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "النص هيفضل قابل للتحديد؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ. التحويل بيرسم الصفحة صورة، فالنص بيبقى جزء من الصورة. لو محتاج النص، متستخدمش الأداة دي."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "الحجم بيصغر؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "مش دايمًا. لو الأصل نص خفيف، الصورة ممكن تبقى أكبر. جرّب 100 DPI أو استخدم أداة ضغط PDF."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "الفرق بين رمادي وأبيض وأسود؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "الرمادي بيحتفظ بالتدرّجات، والأبيض والأسود بيحوّل كل بكسل لأبيض أو أسود بس."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيشتغل على الملفات الممسوحة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، وده أنسب استخدام ليه، لأن الممسوح صورة أصلًا."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">تحويل PDF إلى أبيض وأسود</h1>
+    <p class="lede" data-i18n="lede">الصفحات بتتحول لرمادي أو أبيض وأسود نقي، مناسب للطباعة الرخيصة والملفات اللي محتاجة حجم أصغر. الملف ما بيطلعش من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.bw">رمادي أو أبيض وأسود</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">الأداة</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="opts">
+          <div class="field">
+            <label for="mode" data-i18n="opt.mode">الوضع</label>
+            <select id="mode">
+              <option value="gray" selected data-i18n="mode.gray">رمادي</option>
+              <option value="bw" data-i18n="mode.bw">أبيض وأسود نقي (بدون تدرّج)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dpi" data-i18n="opt.dpi">الدقة</label>
+            <select id="dpi">
+              <option value="150" selected data-i18n="dpi.150">150 DPI — متوازن</option>
+              <option value="100" data-i18n="dpi.100">100 DPI — ملف أصغر</option>
+              <option value="200" data-i18n="dpi.200">200 DPI — أوضح</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="range" data-i18n="opt.pages">الصفحات</label>
+            <input id="range" type="text" placeholder="1-3, 5" autocomplete="off" spellcheck="false" dir="ltr">
+            <small data-i18n="opt.pages.hint">سيبه فاضي لكل الصفحات. مثال: 1-3, 5</small>
+          </div>
+          <div class="field full">
+            <label for="outname" data-i18n="opt.name">اسم الملف الناتج</label>
+            <input id="outname" type="text" value="grayscale" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">حوّل ونزّل</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">الصفحات بتتحول لصور، فالنص بعد التحويل مش هيتحدد ولا يتدوّر عليه. لو محتاج النص يفضل نص، سيب الملف ملوّن.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> اسحب PDF أو اختاره.</li>
+        <li><strong>اختار رمادي أو أبيض وأسود نقي.</strong> الأبيض والأسود بيلغي التدرّجات، مفيد للنماذج والملفات الممسوحة.</li>
+        <li><strong>نزّل.</strong> ملف PDF جديد بصفحات بالأبيض والأسود.</li>
+      </ol>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>كل صفحة بتترسم على canvas جوه متصفحك، والألوان بتتحول في نفس الصفحة، والناتج بيتنزّل عندك. مفيش رفع ولا طلب شبكة.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>النص بيتحول صورة.</strong> بعد التحويل مش هتقدر تحدد الكلام أو تدوّر عليه.</li>
+        <li><strong>الحجم ممكن يزيد</strong> لو الملف الأصلي كان نص خفيف؛ اختار 100 DPI لو الحجم مهم.</li>
+        <li><strong>مفيش تحويل ذكي للألوان</strong> زي الحفاظ على علامات ملوّنة.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>النص هيفضل قابل للتحديد؟</summary><div class="a"><p>لأ. التحويل بيرسم الصفحة صورة، فالنص بيبقى جزء من الصورة. لو محتاج النص، متستخدمش الأداة دي.</p></div></details><details><summary>الحجم بيصغر؟</summary><div class="a"><p>مش دايمًا. لو الأصل نص خفيف، الصورة ممكن تبقى أكبر. جرّب 100 DPI أو استخدم أداة ضغط PDF.</p></div></details><details><summary>الفرق بين رمادي وأبيض وأسود؟</summary><div class="a"><p>الرمادي بيحتفظ بالتدرّجات، والأبيض والأسود بيحوّل كل بكسل لأبيض أو أسود بس.</p></div></details><details><summary>بيشتغل على الملفات الممسوحة؟</summary><div class="a"><p>أيوه، وده أنسب استخدام ليه، لأن الممسوح صورة أصلًا.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> Drop a PDF or pick one.</li>
+        <li><strong>Pick greyscale or pure black and white.</strong> Black and white drops the gradients, which suits forms and scans.</li>
+        <li><strong>Download.</strong> A new PDF with black and white pages.</li>
+      </ol>
+      <h2>Why your file stays on your device</h2>
+      <p>Each page is drawn to a canvas in your browser, the colours are converted in that same page, and the result saves to your device. Nothing is uploaded and no network request is made.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>The text becomes an image.</strong> Afterwards you cannot select or search it.</li>
+        <li><strong>The file can get bigger</strong> if the original was light text; pick 100 DPI when size matters.</li>
+        <li><strong>No smart colour handling</strong> such as keeping coloured highlights.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>Will the text stay selectable?</summary><div class="a"><p>No. The page is redrawn as an image, so the text becomes part of it. If you need the text, do not use this tool.</p></div></details><details><summary>Does the file get smaller?</summary><div class="a"><p>Not always. If the original was light text the image can be larger. Try 100 DPI or the compress tool.</p></div></details><details><summary>Greyscale or black and white?</summary><div class="a"><p>Greyscale keeps the gradients; black and white forces every pixel to one or the other.</p></div></details><details><summary>Does it work on scans?</summary><div class="a"><p>Yes, and that is its best fit, since a scan is already an image.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../compress-pdf/"><span data-i18n="rel1.t">ضغط ملفات PDF</span><span data-i18n="rel1.d">قلّل الحجم بعد التحويل</span></a></li>
+        <li><a href="../pdf-to-jpg/"><span data-i18n="rel2.t">تحويل PDF إلى صور</span><span data-i18n="rel2.d">صورة لكل صفحة</span></a></li>
+        <li><a href="../rotate-pdf/"><span data-i18n="rel3.t">تدوير صفحات PDF</span><span data-i18n="rel3.d">عدّل اتجاه الصفحات المقلوبة</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنفتح الملف…","en":"Opening the file…"},"status.working":{"ar":"بنعالج الصفحة {i} من {n}…","en":"Working on page {i} of {n}…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح.","en":"That file is not a valid PDF."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"tool.heading":{"ar":"الأداة","en":"Tool"},"opt.dpi":{"ar":"الدقة","en":"Resolution"},"dpi.100":{"ar":"100 DPI — ملف أصغر","en":"100 DPI — smaller file"},"dpi.150":{"ar":"150 DPI — متوازن","en":"150 DPI — balanced"},"dpi.200":{"ar":"200 DPI — أوضح","en":"200 DPI — sharper"},"run":{"ar":"حوّل ونزّل","en":"Convert and download"},"h1":{"ar":"تحويل PDF إلى أبيض وأسود","en":"PDF to grayscale"},"lede":{"ar":"الصفحات بتتحول لرمادي أو أبيض وأسود نقي، مناسب للطباعة الرخيصة والملفات اللي محتاجة حجم أصغر. الملف ما بيطلعش من جهازك.","en":"Pages become greyscale or pure black and white, good for cheap printing and for files that need to be smaller. The file never leaves your device."},"chip.bw":{"ar":"رمادي أو أبيض وأسود","en":"Grey or black and white"},"opt.mode":{"ar":"الوضع","en":"Mode"},"mode.gray":{"ar":"رمادي","en":"Greyscale"},"mode.bw":{"ar":"أبيض وأسود نقي (بدون تدرّج)","en":"Pure black and white (no grey)"},"hint":{"ar":"الصفحات بتتحول لصور، فالنص بعد التحويل مش هيتحدد ولا يتدوّر عليه. لو محتاج النص يفضل نص، سيب الملف ملوّن.","en":"Pages become images, so the text is no longer selectable or searchable afterwards. If the text has to stay text, keep the file in colour."},"title":{"ar":"تحويل PDF إلى أبيض وأسود","en":"Convert a PDF to grayscale"},"desc":{"ar":"حوّل صفحات PDF لرمادي أو أبيض وأسود نقي جوه المتصفح، بدون رفع.","en":"Turn PDF pages greyscale or black and white in your browser, no upload."},"related1":{"ar":"ضغط ملفات PDF","en":"Compress PDF"},"chips":{"ar":"chip.noupload","en":"chip.free"},"meta.title":{"ar":"تحويل PDF إلى أبيض وأسود","en":"Convert a PDF to grayscale"},"meta.description":{"ar":"حوّل صفحات PDF لرمادي أو أبيض وأسود نقي جوه المتصفح، بدون رفع.","en":"Turn PDF pages greyscale or black and white in your browser, no upload."},"rel1.t":{"ar":"ضغط ملفات PDF","en":"Compress PDF"},"rel1.d":{"ar":"قلّل الحجم بعد التحويل","en":"Shrink it afterwards"},"rel2.t":{"ar":"تحويل PDF إلى صور","en":"PDF to images"},"rel2.d":{"ar":"صورة لكل صفحة","en":"One image per page"},"rel3.t":{"ar":"تدوير صفحات PDF","en":"Rotate PDF pages"},"rel3.d":{"ar":"عدّل اتجاه الصفحات المقلوبة","en":"Fix sideways pages"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../assets/thumbs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
