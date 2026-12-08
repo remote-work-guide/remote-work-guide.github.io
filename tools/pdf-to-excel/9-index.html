@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل PDF إلى Excel — مجانًا وبدون رفع</title>
+<meta name="description" content="حوّل جداول PDF إلى ملف Excel (xlsx) قابل للتعديل، جوه المتصفح وبدون رفع.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/pdf-to-excel/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحويل PDF إلى Excel">
+<meta property="og:description" content="حوّل جداول PDF إلى ملف Excel (xlsx) قابل للتعديل، جوه المتصفح وبدون رفع.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/pdf-to-excel/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.field select{max-width:none}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "تحويل PDF إلى Excel",
+   "url": "https://remote-work-guide.github.io/tools/pdf-to-excel/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "حوّل جداول PDF إلى ملف Excel (xlsx) قابل للتعديل، جوه المتصفح وبدون رفع."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ليه الأعمدة مش مظبوطة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأن الأداة بتعتمد على مكان النص. جرّب تفتح الملف في Excel وتظبط عرض الأعمدة، أو استخدم ملف PDF أوضح."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "الأرقام بتتحوّل صح؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، الأرقام العادية بتتحوّل أرقام تقدر تجمعها. الأرقام اللي فيها رموز زي العملة بتفضل نص."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيشتغل مع الملفات الممسوحة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ، لازم OCR الأول عشان يبقى في نص يتقرا."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيحافظ على التنسيق؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ، مفيش ألوان ولا خطوط ولا حدود. القيمة هي البيانات نفسها."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">تحويل PDF إلى Excel</h1>
+    <p class="lede" data-i18n="lede">كل صفحة بتتحول لشيت، والنص بيتوزّع على صفوف وأعمدة حسب مكانه على الصفحة. الأرقام بتتحوّل أرقام حقيقية تقدر تجمعها. الملف ما بيطلعش من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.num">أرقام قابلة للجمع</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">الأداة</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="opts">
+          <div class="field full">
+            <label for="outname" data-i18n="opt.name">اسم الملف الناتج</label>
+            <input id="outname" type="text" value="" placeholder="document-tables" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">حوّل ونزّل</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">الجداول المظللة والمدمجة مش مضمونة. لو الجدول طالع مبعوج، الأسرع إنك تفتح الملف في Excel وتظبط عمودين وتكمّل.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> اسحب PDF أو اختاره.</li>
+        <li><strong>الأداة بتقرا مكان كل كلمة</strong> وبتجمّع اللي على نفس السطر في صف، واللي على نفس العمود في خانة.</li>
+        <li><strong>نزّل.</strong> ملف xlsx، شيت لكل صفحة، بأرقام حقيقية مش نص.</li>
+      </ol>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>الصفحات بتتقرا جوه المتصفح، والـ xlsx بيتبني في الصفحة نفسها. مفيش رفع ولا طلب شبكة.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>ما بتفهمش شكل الجدول.</strong> بتعتمد على مكان النص، فالجداول اللي فيها خلايا مدمجة أو صفوف متعددة السطور ممكن تطلع مش مظبوطة.</li>
+        <li><strong>ما بتعملش معادلات</strong> ولا تنسيق ولا ألوان. الأرقام بس هي اللي بتتحوّل أرقام.</li>
+        <li><strong>ما بتقراش الصور الممسوحة.</strong> لو الصفحة صورة، مفيش نص يتقرا. لازم OCR الأول.</li>
+        <li><strong>سقف الصفحات 50</strong> في الملف الواحد، وأول 5000 صف في الشيت.</li>
+        <li><strong>النص العربي</strong> بيتحط في الخلية زي ما هو، لكن اتجاه الخلية في Excel بتبع إعداداتك.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>ليه الأعمدة مش مظبوطة؟</summary><div class="a"><p>لأن الأداة بتعتمد على مكان النص. جرّب تفتح الملف في Excel وتظبط عرض الأعمدة، أو استخدم ملف PDF أوضح.</p></div></details><details><summary>الأرقام بتتحوّل صح؟</summary><div class="a"><p>أيوه، الأرقام العادية بتتحوّل أرقام تقدر تجمعها. الأرقام اللي فيها رموز زي العملة بتفضل نص.</p></div></details><details><summary>بيشتغل مع الملفات الممسوحة؟</summary><div class="a"><p>لأ، لازم OCR الأول عشان يبقى في نص يتقرا.</p></div></details><details><summary>بيحافظ على التنسيق؟</summary><div class="a"><p>لأ، مفيش ألوان ولا خطوط ولا حدود. القيمة هي البيانات نفسها.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> Drop a PDF or pick one.</li>
+        <li><strong>It reads where each word sits</strong> and groups what shares a line into a row, and what shares a column into a cell.</li>
+        <li><strong>Download.</strong> An xlsx with one sheet per page, numbers as numbers.</li>
+      </ol>
+      <h2>Why the file stays on your device</h2>
+      <p>Pages are read inside the browser and the xlsx is built in the page itself. Nothing is uploaded and no network request is made.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>It does not understand the table.</strong> It works from text positions, so merged cells and multi-line rows can come out misaligned.</li>
+        <li><strong>No formulas, styling or colours.</strong> Only plain numbers are recognised as numbers.</li>
+        <li><strong>It cannot read scans.</strong> A page that is a picture has no text to read; run OCR first.</li>
+        <li><strong>Caps at 50 pages</strong> per file and 5000 rows per sheet.</li>
+        <li><strong>Arabic text</strong> is stored as-is, but the cell direction in Excel follows your own settings.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>Why are the columns off?</summary><div class="a"><p>Because it works from text positions. Widen or move the columns in Excel, or try a cleaner PDF.</p></div></details><details><summary>Do numbers convert?</summary><div class="a"><p>Yes, plain numbers become numbers you can sum. Values with currency symbols stay text.</p></div></details><details><summary>Does it work with scans?</summary><div class="a"><p>No. Run OCR first so there is text to read.</p></div></details><details><summary>Does it keep the formatting?</summary><div class="a"><p>No colours, fonts or borders. What you get is the data.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../pdf-to-text/"><span data-i18n="rel1.t">تحويل PDF إلى نص</span><span data-i18n="rel1.d">نص عادي بدون تنسيق</span></a></li>
+        <li><a href="../pdf-to-word/"><span data-i18n="rel2.t">تحويل PDF إلى Word</span><span data-i18n="rel2.d">ملف DOCX قابل للتعديل</span></a></li>
+        <li><a href="../pdf-to-powerpoint/"><span data-i18n="rel3.t">تحويل PDF إلى PowerPoint</span><span data-i18n="rel3.d">كل صفحة سلايد</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنفتح الملف…","en":"Opening the file…"},"status.working":{"ar":"بنجهّز…","en":"Working…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح.","en":"That file is not a valid PDF."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"tool.heading":{"ar":"الأداة","en":"Tool"},"run":{"ar":"حوّل ونزّل","en":"Convert and download"},"status.page":{"ar":"بنقرا الصفحة {i} من {n}…","en":"Reading page {i} of {n}…"},"result.count":{"ar":"{sheets} شيت، {rows} صف.","en":"{sheets} sheets, {rows} rows."},"h1":{"ar":"تحويل PDF إلى Excel","en":"PDF to Excel"},"lede":{"ar":"كل صفحة بتتحول لشيت، والنص بيتوزّع على صفوف وأعمدة حسب مكانه على الصفحة. الأرقام بتتحوّل أرقام حقيقية تقدر تجمعها. الملف ما بيطلعش من جهازك.","en":"Each page becomes a sheet, and the text is spread into rows and columns by where it sits on the page. Numbers become real numbers you can sum. The file never leaves your device."},"chip.num":{"ar":"أرقام قابلة للجمع","en":"Numbers you can sum"},"hint":{"ar":"الجداول المظللة والمدمجة مش مضمونة. لو الجدول طالع مبعوج، الأسرع إنك تفتح الملف في Excel وتظبط عمودين وتكمّل.","en":"Shaded and merged tables are not guaranteed. If the sheet comes out crooked, it is quicker to fix a couple of columns in Excel than to re-type it."},"title":{"ar":"تحويل PDF إلى Excel","en":"PDF to Excel"},"desc":{"ar":"حوّل جداول PDF إلى ملف xlsx قابل للتعديل، شيت لكل صفحة، جوه المتصفح وبدون رفع.","en":"Turn PDF tables into an editable xlsx, one sheet per page, in your browser, no upload."},"related1":{"ar":"تحويل PDF إلى نص","en":"PDF to text"},"related2":{"ar":"تحويل PDF إلى Word","en":"PDF to Word"},"meta.title":{"ar":"تحويل PDF إلى Excel","en":"PDF to Excel"},"meta.description":{"ar":"حوّل جداول PDF إلى ملف Excel (xlsx) قابل للتعديل، جوه المتصفح وبدون رفع.","en":"Turn the tables in a PDF into an editable Excel file (xlsx), in your browser with no upload."},"rel1.t":{"ar":"تحويل PDF إلى نص","en":"PDF to text"},"rel1.d":{"ar":"نص عادي بدون تنسيق","en":"Plain text, no layout"},"rel2.t":{"ar":"تحويل PDF إلى Word","en":"PDF to Word"},"rel2.d":{"ar":"ملف DOCX قابل للتعديل","en":"An editable DOCX"},"rel3.t":{"ar":"تحويل PDF إلى PowerPoint","en":"PDF to PowerPoint"},"rel3.d":{"ar":"كل صفحة سلايد","en":"One slide per page"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../assets/thumbs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
