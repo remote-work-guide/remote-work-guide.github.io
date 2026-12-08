@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التعليق على PDF — مجانًا وبدون رفع</title>
+<meta name="description" content="اكتب ملاحظات وظلّل أسطر وارسم على صفحات PDF في المتصفح، ونزّل الملف بالتعليقات جواه، بدون رفع.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/annotate-pdf/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="التعليق على PDF">
+<meta property="og:description" content="اكتب ملاحظات وظلّل أسطر وارسم على صفحات PDF في المتصفح، ونزّل الملف بالتعليقات جواه، بدون رفع.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/annotate-pdf/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.anno{position:relative;margin-top:14px;border:1px solid var(--line,#ddd);border-radius:12px;overflow:hidden;background:#fff}
+.anno canvas{display:block;width:100%;height:auto}
+.anno #ov{position:absolute;inset:0;touch-action:none;cursor:crosshair}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.bar .seg{display:flex;gap:6px;border:1px solid var(--line,#ddd);border-radius:10px;padding:4px;background:#fff}
+.bar .seg button{border:0;background:transparent;padding:7px 10px;border-radius:7px;font:inherit;font-size:14px;cursor:pointer}
+.bar .seg button[aria-pressed="true"]{background:#111;color:#fff}
+.sw{display:flex;gap:6px}
+.sw button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #ccc;cursor:pointer}
+.sw button[aria-pressed="true"]{box-shadow:0 0 0 2px #111}
+.anno-input{position:absolute;z-index:5;border:1px solid #111;border-radius:6px;padding:4px 6px;font:inherit;font-size:14px;background:#fff;min-width:90px}
+.pager{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "التعليق على PDF",
+   "url": "https://remote-work-guide.github.io/tools/annotate-pdf/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "اكتب ملاحظات وظلّل أسطر وارسم على صفحات PDF في المتصفح، ونزّل الملف بالتعليقات جواه، بدون رفع."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "التعليق بيبقى قابل للتعديل؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ، بيتحفظ كطبقة صورة فوق الصفحة. لو محتاج تعليقات PDF حقيقية، استخدم برنامج بيعدّل التعليقات."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "النص العربي شغال؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، لأنه بيتكتب على canvas وبعدين بيتحول لصورة، مش نص PDF."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيغيّر النص الأصلي؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ. النص الأصلي بيفضل نص زي ما هو، والتعليقات طبقة فوقه."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيشتغل على الموبايل؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، بالإصبع أو بالقلم. التظليل والمستطيل بيتسحبوا بالإصبع."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">التعليق على PDF</h1>
+    <p class="lede" data-i18n="lede">اكتب ملاحظة، ظلّل سطر، أو ارسم على أي صفحة، ونزّل الملف بالتعليقات محفوظة جواه. الملف ما بيطلعش من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.arabic">عربي وإنجليزي</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">الأداة</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="anno" id="anno" hidden>
+          <canvas id="cv"></canvas>
+          <canvas id="ov"></canvas>
+        </div>
+        <div class="pager">
+          <button class="btn btn-ghost" id="prev" type="button" data-i18n="prev">السابقة</button>
+          <span id="pager"></span>
+          <button class="btn btn-ghost" id="next" type="button" data-i18n="next">التالية</button>
+        </div>
+        <div class="bar">
+          <div class="seg" id="modes" role="group" data-i18n-attr="aria-label:tool.heading">
+            <button type="button" data-mode="text" aria-pressed="true" data-i18n="mode.text">نص</button>
+            <button type="button" data-mode="hl" aria-pressed="false" data-i18n="mode.hl">تظليل</button>
+            <button type="button" data-mode="box" aria-pressed="false" data-i18n="mode.box">مستطيل</button>
+            <button type="button" data-mode="pen" aria-pressed="false" data-i18n="mode.pen">قلم</button>
+          </div>
+          <div class="sw" id="colors" role="group" data-i18n-attr="aria-label:tool.color">
+            <button type="button" data-color="#e11d48" style="background:#e11d48" aria-pressed="true" aria-label="red"></button>
+            <button type="button" data-color="#111111" style="background:#111" aria-pressed="false" aria-label="black"></button>
+            <button type="button" data-color="#2563eb" style="background:#2563eb" aria-pressed="false" aria-label="blue"></button>
+            <button type="button" data-color="#f59e0b" style="background:#f59e0b" aria-pressed="false" aria-label="amber"></button>
+          </div>
+          <label class="field" style="max-width:130px"><span data-i18n="tool.size">سمك الخط</span>
+            <input id="size" type="range" min="1" max="10" value="3">
+          </label>
+          <button class="btn btn-ghost" id="undo" type="button" data-i18n="tool.undo">تراجع</button>
+          <button class="btn btn-ghost" id="clear" type="button" data-i18n="tool.clear">امسح الصفحة</button>
+        </div>
+        <div class="opts">
+          <div class="field full">
+            <label for="outname" data-i18n="opt.name">اسم الملف الناتج</label>
+            <input id="outname" type="text" value="" placeholder="document-annotated" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">طبّق ونزّل</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">اكتب أو ارسم على الصفحة زي ما هي. النص العربي شغال لأنه بيتحول لصورة شفافة فوق الصفحة.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> اسحب PDF أو اختاره؛ الصفحة الأولى بتظهر على طول.</li>
+        <li><strong>اختار أداة واللون.</strong> نص، تظليل، مستطيل، أو قلم. تنقّل بين الصفحات بالسهمين.</li>
+        <li><strong>طبّق ونزّل.</strong> الرسم بيتحول لطبقة شفافة فوق كل صفحة اتعلّق عليها، والباقي زي ما هو.</li>
+      </ol>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>الصفحات بتترسم على canvas والتعليقات بتتحفظ في الصفحة نفسها. الـ PDF النهائي بيتجمّع في المتصفح. مفيش رفع ولا طلب شبكة.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>التعليق بيبقى صورة.</strong> مش تعليق PDF حقيقي، يعني مش هيتعدّل ولا هيتشال من برنامج تاني، ومش هيظهر في لوحة التعليقات في Acrobat.</li>
+        <li><strong>مفيش ملاحظات لاصقة ولا ختم «موافقة».</strong> نص وتظليل ومستطيل وقلم بس.</li>
+        <li><strong>ما بتشيلش حاجة من الصفحة.</strong> لو محتاج تخفي نص، استخدم أداة الحجب أو التسطيح.</li>
+        <li><strong>ما بتدوّرش على النص ولا بتستخرجه</strong>، وبتسيب النص الأصلي زي ما هو.</li>
+        <li><strong>الخط واحد</strong> (خط النظام) وحجمه ثابت نسبة لعرض الصفحة.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>التعليق بيبقى قابل للتعديل؟</summary><div class="a"><p>لأ، بيتحفظ كطبقة صورة فوق الصفحة. لو محتاج تعليقات PDF حقيقية، استخدم برنامج بيعدّل التعليقات.</p></div></details><details><summary>النص العربي شغال؟</summary><div class="a"><p>أيوه، لأنه بيتكتب على canvas وبعدين بيتحول لصورة، مش نص PDF.</p></div></details><details><summary>بيغيّر النص الأصلي؟</summary><div class="a"><p>لأ. النص الأصلي بيفضل نص زي ما هو، والتعليقات طبقة فوقه.</p></div></details><details><summary>بيشتغل على الموبايل؟</summary><div class="a"><p>أيوه، بالإصبع أو بالقلم. التظليل والمستطيل بيتسحبوا بالإصبع.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> Drop a PDF or pick one; the first page appears straight away.</li>
+        <li><strong>Pick a tool and a colour.</strong> Text, highlight, box or pen, and page through with the arrows.</li>
+        <li><strong>Apply and download.</strong> The drawing becomes a transparent layer on each annotated page; everything else stays as it was.</li>
+      </ol>
+      <h2>Why the file stays on your device</h2>
+      <p>Pages are drawn on a canvas and the notes are kept in the page itself. The final PDF is assembled in the browser. Nothing is uploaded and no network request is made.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>The annotation is a picture.</strong> It is not a real PDF comment, so another program cannot edit or delete it and it will not appear in Acrobat's comments panel.</li>
+        <li><strong>No sticky notes and no approval stamps.</strong> Text, highlight, box and pen only.</li>
+        <li><strong>It removes nothing</strong> from the page. To hide text, use redaction or flattening.</li>
+        <li><strong>No text search or extraction</strong>; the original text is left exactly as it was.</li>
+        <li><strong>One font</strong> (the system font) at a size that is a fixed share of the page width.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>Can the notes be edited later?</summary><div class="a"><p>No, they are stored as an image layer over the page. For real PDF comments, use a program that edits annotations.</p></div></details><details><summary>Does Arabic work?</summary><div class="a"><p>Yes, because it is drawn on a canvas and then stored as an image, not as PDF text.</p></div></details><details><summary>Does it change the original text?</summary><div class="a"><p>No. The original text stays text; the notes are a layer above it.</p></div></details><details><summary>Does it work on a phone?</summary><div class="a"><p>Yes, with a finger or a stylus. Highlight and box are dragged with a finger.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../flatten-pdf/"><span data-i18n="rel1.t">تسطيح PDF</span><span data-i18n="rel1.d">دمج الحقول والطبقات</span></a></li>
+        <li><a href="../watermark-pdf/"><span data-i18n="rel2.t">علامة مائية على PDF</span><span data-i18n="rel2.d">نص ثابت على كل صفحة</span></a></li>
+        <li><a href="../add-page-numbers/"><span data-i18n="rel3.t">ترقيم صفحات PDF</span><span data-i18n="rel3.d">أرقام على كل صفحة</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنفتح الملف…","en":"Opening the file…"},"status.working":{"ar":"بنجهّز…","en":"Working…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح.","en":"That file is not a valid PDF."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"tool.heading":{"ar":"الأداة","en":"Tool"},"run":{"ar":"طبّق ونزّل","en":"Apply and download"},"status.page":{"ar":"بنحفظ صفحة {i} من {n}…","en":"Saving page {i} of {n}…"},"err.empty":{"ar":"مفيش أي حاجة متكتوبة على الصفحة. ارسم أو اكتب الأول.","en":"Nothing has been added to a page yet. Draw or type something first."},"pager":{"ar":"صفحة {i} من {n}","en":"Page {i} of {n}"},"prev":{"ar":"السابقة","en":"Previous"},"next":{"ar":"التالية","en":"Next"},"mode.text":{"ar":"نص","en":"Text"},"mode.hl":{"ar":"تظليل","en":"Highlight"},"mode.box":{"ar":"مستطيل","en":"Box"},"mode.pen":{"ar":"قلم","en":"Pen"},"tool.color":{"ar":"اللون","en":"Colour"},"tool.size":{"ar":"سمك الخط","en":"Line thickness"},"tool.undo":{"ar":"تراجع","en":"Undo"},"tool.clear":{"ar":"امسح الصفحة","en":"Clear page"},"result.pages":{"ar":"الرسم اتحوّل لطبقة شفافة فوق {n} صفحة، والنص الأصلي لسه نص.","en":"The drawing was baked in as a transparent layer on {n} pages; the original text is still text."},"hint":{"ar":"اكتب أو ارسم على الصفحة زي ما هي. النص العربي شغال لأنه بيتحول لصورة شفافة فوق الصفحة.","en":"Type or draw straight on the page. Arabic text works because the drawing is turned into a transparent image over the page."},"chip.arabic":{"ar":"عربي وإنجليزي","en":"Arabic and English"},"h1":{"ar":"التعليق على PDF","en":"Annotate PDF"},"lede":{"ar":"اكتب ملاحظة، ظلّل سطر، أو ارسم على أي صفحة، ونزّل الملف بالتعليقات محفوظة جواه. الملف ما بيطلعش من جهازك.","en":"Type a note, highlight a line or draw on any page, then download the file with the notes inside it. The file never leaves your device."},"title":{"ar":"التعليق على PDF","en":"Annotate PDF"},"desc":{"ar":"اكتب وظلّل وارسم على صفحات PDF، ونزّل الملف بالتعليقات، جوه المتصفح وبدون رفع.","en":"Type, highlight and draw on PDF pages, then download the annotated file, no upload."},"meta.title":{"ar":"التعليق على PDF","en":"Annotate PDF"},"meta.description":{"ar":"اكتب ملاحظات وظلّل أسطر وارسم على صفحات PDF في المتصفح، ونزّل الملف بالتعليقات جواه، بدون رفع.","en":"Type notes, highlight lines and draw on PDF pages in the browser, then download the file with the notes inside, no upload."},"rel1.t":{"ar":"تسطيح PDF","en":"Flatten PDF"},"rel1.d":{"ar":"دمج الحقول والطبقات","en":"Merge fields and layers"},"rel2.t":{"ar":"علامة مائية على PDF","en":"Watermark PDF"},"rel2.d":{"ar":"نص ثابت على كل صفحة","en":"Fixed text on every page"},"rel3.t":{"ar":"ترقيم صفحات PDF","en":"Add page numbers"},"rel3.d":{"ar":"أرقام على كل صفحة","en":"Numbers on every page"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../assets/thumbs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
