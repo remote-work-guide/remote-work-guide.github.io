@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ترقيم صفحات PDF — مجانًا وبدون رفع</title>
+<meta name="description" content="أضف أرقام الصفحات على ملف PDF: الموضع والحجم والبداية والشكل اللي تختاره، جوه المتصفح وبدون رفع.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/add-page-numbers/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ترقيم صفحات PDF">
+<meta property="og:description" content="أضف أرقام الصفحات على ملف PDF: الموضع والحجم والبداية والشكل اللي تختاره، جوه المتصفح وبدون رفع.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/add-page-numbers/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "ترقيم صفحات PDF",
+   "url": "https://remote-work-guide.github.io/tools/add-page-numbers/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "أضف أرقام الصفحات على ملف PDF: الموضع والحجم والبداية والشكل اللي تختاره، جوه المتصفح وبدون رفع."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "أقدر أبدأ الترقيم من 5؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، غيّر «ابدأ من رقم». مفيد لو الملف جزء من مستند أكبر."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "الترقيم بيتشال بسهولة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "هو طبقة نص فوق الصفحة؛ أداة تحرير PDF متقدمة تقدر تشيله."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيشتغل مع الملفات الممسوحة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، لأن الأرقام بتتضاف كطبقة جديدة فوق الصورة الممسوحة."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ليه مفيش أرقام عربية؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "خطوط PDF القياسية مفيهاش الأرقام الهندية. تحميل خط عربي كامل بيكبّر الصفحة بمئات الكيلوبايت."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">ترقيم صفحات PDF</h1>
+    <p class="lede" data-i18n="lede">حُطّ رقم كل صفحة في المكان اللي تحبه، بصيغة زي «1» أو «1 / 10»، وابدأ من أي رقم. الملف ما بيطلعش من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.skip">تخطّي الغلاف</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">أداة الترقيم</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="opts">
+          <div class="field">
+            <label for="pos" data-i18n="opt.pos">الموضع</label>
+            <select id="pos">
+              <option value="bc" selected data-i18n="pos.bc">أسفل في النص</option>
+              <option value="br" data-i18n="pos.br">أسفل يمين</option>
+              <option value="bl" data-i18n="pos.bl">أسفل شمال</option>
+              <option value="tc" data-i18n="pos.tc">فوق في النص</option>
+              <option value="tr" data-i18n="pos.tr">فوق يمين</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fmt" data-i18n="opt.fmt">الشكل</label>
+            <select id="fmt">
+              <option value="n" selected>1</option>
+              <option value="n/N">1 / 10</option>
+              <option value="-n-">- 1 -</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="start" data-i18n="opt.start">ابدأ من رقم</label>
+            <input id="start" type="number" min="0" max="9999" value="1" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="size" data-i18n="opt.size">حجم الخط</label>
+            <select id="size">
+              <option value="10">10 pt</option>
+              <option value="12" selected>12 pt</option>
+              <option value="14">14 pt</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label class="chk" for="skip"><input type="checkbox" id="skip"><span data-i18n="opt.skip">سيب الصفحة الأولى من غير رقم</span></label>
+          </div>
+          <div class="field">
+            <label for="range" data-i18n="opt.pages">الصفحات</label>
+            <input id="range" type="text" placeholder="1-3, 5" autocomplete="off" spellcheck="false" dir="ltr">
+            <small data-i18n="opt.pages.hint">سيبه فاضي لكل الصفحات. مثال: 1-3, 5</small>
+          </div>
+          <div class="field">
+            <label for="outname" data-i18n="opt.name">اسم الملف الناتج</label>
+            <input id="outname" type="text" value="numbered" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">رقّم ونزّل</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">الأرقام بتتكتب كطبقة نص فوق الصفحة، فبتفضل قابلة للتحديد والبحث. الصفحات اللي فيها أرقام أصلًا مش هتتشال.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> اسحب PDF أو اختاره؛ هتلاقي عدد الصفحات وحجم الملف.</li>
+        <li><strong>اختار الموضع والشكل.</strong> تحت أو فوق، يمين أو شمال أو في النص، وشكل الرقم، والرقم اللي تبدأ منه.</li>
+        <li><strong>نزّل.</strong> ملف PDF جديد فيه الترقيم فوق المحتوى، والمحتوى نفسه ما بيتغيّرش.</li>
+      </ol>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>الصفحة ملفات ثابتة بدون سيرفر، والترقيم بيتكتب بكود جوه المتصفح على نسخة من الملف عندك، وبعدين بتتنزّل. تقدر تفصل الإنترنت بعد ما الصفحة تفتح.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>مش بتشيل ترقيم قديم.</strong> لو الصفحة فيها رقم مطبوع، الرقم الجديد بيتحط فوقيه أو جنبه.</li>
+        <li><strong>مفيش ترقيم عربي بأرقام هندية</strong> (١٢٣) في النسخة دي؛ الأرقام لاتينية.</li>
+        <li><strong>مفيش ترقيم بترتيب مختلف</strong> زي i, ii, iii للأقسام.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>أقدر أبدأ الترقيم من 5؟</summary><div class="a"><p>أيوه، غيّر «ابدأ من رقم». مفيد لو الملف جزء من مستند أكبر.</p></div></details><details><summary>الترقيم بيتشال بسهولة؟</summary><div class="a"><p>هو طبقة نص فوق الصفحة؛ أداة تحرير PDF متقدمة تقدر تشيله.</p></div></details><details><summary>بيشتغل مع الملفات الممسوحة؟</summary><div class="a"><p>أيوه، لأن الأرقام بتتضاف كطبقة جديدة فوق الصورة الممسوحة.</p></div></details><details><summary>ليه مفيش أرقام عربية؟</summary><div class="a"><p>خطوط PDF القياسية مفيهاش الأرقام الهندية. تحميل خط عربي كامل بيكبّر الصفحة بمئات الكيلوبايت.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> Drop a PDF or pick one; you get the page count and file size.</li>
+        <li><strong>Pick position and format.</strong> Top or bottom, left, right or centred, the number format, and the number to start from.</li>
+        <li><strong>Download.</strong> A new PDF with the numbers over the content; the content itself is untouched.</li>
+      </ol>
+      <h2>Why your file stays on your device</h2>
+      <p>The page is static with no server; the numbering is drawn by code in your browser onto a copy of your file, then saved to your device. It keeps working after you disconnect.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>It does not remove existing numbers.</strong> If a page already shows a printed number, the new one sits over or beside it.</li>
+        <li><strong>No Arabic-Indic digits</strong> (١٢٣) in this version; digits are Latin.</li>
+        <li><strong>No separate numbering styles</strong> per section (i, ii, iii).</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>Can I start numbering at 5?</summary><div class="a"><p>Yes, change the start number. Useful when the file is part of a larger document.</p></div></details><details><summary>Can the numbers be removed?</summary><div class="a"><p>They are a text layer over the page; a full PDF editor can delete them.</p></div></details><details><summary>Does it work on scanned files?</summary><div class="a"><p>Yes, because the numbers are added as a new layer over the scan.</p></div></details><details><summary>Why no Arabic-Indic digits?</summary><div class="a"><p>Standard PDF fonts do not carry them, and shipping an Arabic font adds hundreds of kilobytes to the page.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../watermark-pdf/"><span data-i18n="rel1.t">علامة مائية على PDF</span><span data-i18n="rel1.d">نص شفاف على كل صفحة</span></a></li>
+        <li><a href="../compress-pdf/"><span data-i18n="rel2.t">ضغط ملفات PDF</span><span data-i18n="rel2.d">قلّل الحجم بعد الترقيم</span></a></li>
+        <li><a href="../split-pdf/"><span data-i18n="rel3.t">تقسيم PDF</span><span data-i18n="rel3.d">استخرج صفحات أو قسّم الملف لملفات</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنفتح الملف…","en":"Opening the file…"},"status.working":{"ar":"بنرقّم الصفحات…","en":"Numbering…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح.","en":"That file is not a valid PDF."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"h1":{"ar":"ترقيم صفحات PDF","en":"Add page numbers to a PDF"},"lede":{"ar":"حُطّ رقم كل صفحة في المكان اللي تحبه، بصيغة زي «1» أو «1 / 10»، وابدأ من أي رقم. الملف ما بيطلعش من جهازك.","en":"Put a number on every page where you want it, as \"1\" or \"1 / 10\", starting from any number. The file never leaves your device."},"chip.skip":{"ar":"تخطّي الغلاف","en":"Skip the cover"},"tool.heading":{"ar":"أداة الترقيم","en":"Numbering tool"},"opt.pos":{"ar":"الموضع","en":"Position"},"pos.bc":{"ar":"أسفل في النص","en":"Bottom centre"},"pos.br":{"ar":"أسفل يمين","en":"Bottom right"},"pos.bl":{"ar":"أسفل شمال","en":"Bottom left"},"pos.tc":{"ar":"فوق في النص","en":"Top centre"},"pos.tr":{"ar":"فوق يمين","en":"Top right"},"opt.fmt":{"ar":"الشكل","en":"Format"},"opt.start":{"ar":"ابدأ من رقم","en":"Start at"},"opt.size":{"ar":"حجم الخط","en":"Font size"},"opt.skip":{"ar":"سيب الصفحة الأولى من غير رقم","en":"Leave the first page unnumbered"},"run":{"ar":"رقّم ونزّل","en":"Number and download"},"hint":{"ar":"الأرقام بتتكتب كطبقة نص فوق الصفحة، فبتفضل قابلة للتحديد والبحث. الصفحات اللي فيها أرقام أصلًا مش هتتشال.","en":"Numbers are written as a text layer over the page, so they stay selectable and searchable. Existing numbers printed in the page are not removed."},"related.watermark":{"ar":"علامة مائية على PDF","en":"Watermark a PDF"},"related.watermark.sub":{"ar":"نص شفاف على كل صفحة","en":"Faint text across each page"},"related.cpdf":{"ar":"ضغط ملفات PDF","en":"Compress PDF"},"related.cpdf.sub":{"ar":"قلّل الحجم بعد الترقيم","en":"Shrink it after numbering"},"related.split":{"ar":"تقسيم PDF","en":"Split PDF"},"related.split.sub":{"ar":"استخرج صفحات أو قسّم الملف لملفات","en":"Extract pages or split into files"},"meta.title":{"ar":"ترقيم صفحات PDF","en":"Add page numbers to a PDF"},"meta.description":{"ar":"أضف أرقام الصفحات على ملف PDF: الموضع والحجم والبداية والشكل اللي تختاره، جوه المتصفح وبدون رفع.","en":"Add page numbers to a PDF with the position, size, starting number and format you choose, in your browser with no upload."},"rel1.t":{"ar":"علامة مائية على PDF","en":"Watermark a PDF"},"rel1.d":{"ar":"نص شفاف على كل صفحة","en":"Faint text across each page"},"rel2.t":{"ar":"ضغط ملفات PDF","en":"Compress PDF"},"rel2.d":{"ar":"قلّل الحجم بعد الترقيم","en":"Shrink it after numbering"},"rel3.t":{"ar":"تقسيم PDF","en":"Split PDF"},"rel3.d":{"ar":"استخرج صفحات أو قسّم الملف لملفات","en":"Extract pages or split into files"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
