@@ -73,6 +73,7 @@
     });
   }
 
+  var USE_WEBGL = false; /* flip only after a real-GPU verification */
   var MODEL = { path: '../vendor/upscale/models/x2/model.json', scale: 2 };
 
   function makeEngine() {
@@ -88,12 +89,12 @@
       .then(function () {
         var tf = window.tf;
         if (!tf || !tf.setBackend) throw new Error('tf');
+        /* WebGL is off until it is proven on real hardware: it returned a striped
+           texture from a clean input. The CPU path is the one we can verify. */
         return tf.ready().then(function () {
-          if (tf.getBackend && tf.getBackend() === 'webgl') return;
-          return tf.setBackend('webgl').catch(function () { return null; });
-        }).then(function () {
-          /* No WebGL here: fall back to the CPU instead of refusing to work. */
-          if (tf.getBackend() === 'webgl') return;
+          return tf.setBackend(USE_WEBGL ? 'webgl' : 'cpu');
+        }).then(function () { return tf.ready(); }).then(function () {
+          if (USE_WEBGL && tf.getBackend() === 'webgl') return;
           return tf.setBackend('cpu').then(function () { return tf.ready(); }).then(function () {
             if (tf.getBackend() !== 'cpu') throw new Error('nowebgl');
           });
@@ -108,7 +109,9 @@
      Detect the range from the tensor itself instead of trusting it, and write
      the pixels by hand so a scale mismatch cannot silently produce black. */
   function tensorToImage(t) {
-    var shape = t.shape;
+    var shape = t.shape.slice(0);
+    if (shape.length === 4) shape = shape.slice(1);      /* drop a batch dimension */
+    if (shape.length === 2) shape.push(1);               /* grayscale */
     var h = shape[0], w = shape[1], ch = shape[2] || 1;
     var min = t.min().dataSync()[0];
     var max = t.max().dataSync()[0];
