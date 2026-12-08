@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استخراج النص من PDF — مجانًا وبدون رفع</title>
+<meta name="description" content="استخرج الكلام من ملف PDF كنص عادي تقدر تنسخه أو تدوّر عليه، صفحة صفحة أو في ملف واحد، جوه المتصفح وبدون رفع.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/pdf-to-text/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="استخراج النص من PDF">
+<meta property="og:description" content="استخرج الكلام من ملف PDF كنص عادي تقدر تنسخه أو تدوّر عليه، صفحة صفحة أو في ملف واحد، جوه المتصفح وبدون رفع.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/pdf-to-text/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+#preview{margin-top:12px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:var(--r-sm);background:#fbfcfd;padding:10px 12px;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "استخراج النص من PDF",
+   "url": "https://remote-work-guide.github.io/tools/pdf-to-text/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "استخرج الكلام من ملف PDF كنص عادي تقدر تنسخه أو تدوّر عليه، صفحة صفحة أو في ملف واحد، جوه المتصفح وبدون رفع."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ليه النص طلع فاضي؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "الملف غالبًا ممسوح (صورة). الاستخراج بيقرا طبقة نص، والصور مفيهاش طبقة نص؛ محتاج OCR."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "النص العربي بيطلع صح؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه لو الملف فيه طبقة نص عربي سليمة. الملف يتحفظ بترميز UTF-8."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "أقدر أستخرج صفحة واحدة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، اكتب رقمها في خانة الصفحات."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "الترتيب بيتحفظ؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لحد كبير، لكن الجداول والأعمدة ممكن تتلخبط لأن الترتيب بيتبع مواضع الكلمات على الصفحة."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">استخراج النص من PDF</h1>
+    <p class="lede" data-i18n="lede">النص اللي في الملف بيتحوّل لملف TXT تقدر تنسخه أو تدوّر عليه، بصفحات منفصلة أو في ملف واحد. الملف ما بيطلعش من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.arabic">عربي وإنجليزي</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">أداة استخراج النص</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="opts">
+          <div class="field">
+            <label for="mode" data-i18n="opt.mode">شكل الناتج</label>
+            <select id="mode">
+              <option value="one" selected data-i18n="mode.one">ملف TXT واحد بكل الصفحات</option>
+              <option value="each" data-i18n="mode.each">ملف TXT لكل صفحة (ZIP)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="range" data-i18n="opt.pages">الصفحات</label>
+            <input id="range" type="text" placeholder="1-3, 5" autocomplete="off" spellcheck="false" dir="ltr">
+            <small data-i18n="opt.pages.hint">سيبه فاضي لكل الصفحات. مثال: 1-3, 5</small>
+          </div>
+          <div class="field full">
+            <label for="outname" data-i18n="opt.name">اسم الملف الناتج</label>
+            <input id="outname" type="text" value="text" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">استخرج النص</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">النص بيتقرا من طبقة النص في الملف، وترتيب السطور بيتبع مواضع الكلمات. الجداول والأعمدة ممكن تطلع متلخبطة، وده حد معروف في أي أداة استخراج نص.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> اسحب PDF أو اختاره؛ الأداة بتقراه في المتصفح.</li>
+        <li><strong>اختار الشكل.</strong> ملف واحد بكل الصفحات، أو ملف لكل صفحة في ZIP، وتقدر تحدد نطاق صفحات.</li>
+        <li><strong>نزّل.</strong> ملف TXT بترميز UTF-8، بيفتح على أي جهاز والعربي فيه بيطلع صح.</li>
+      </ol>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>الاستخراج بيتم بمكتبة عرض PDF جوه متصفحك، والنص بيتبني في الصفحة نفسها. مفيش رفع، وتقدر تفصل الإنترنت بعد ما الصفحة تفتح وتكمّل.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>مفيش OCR.</strong> الملف الممسوح صورة، ومفيش نص جواه، فهيطلع فاضي. ده شغل OCR.</li>
+        <li><strong>مفيش تنسيق.</strong> الغامق والألوان والأحجام مش بتتنقل؛ النص بس.</li>
+        <li><strong>الجداول والأعمدة</strong> ممكن تطلع متلخبطة، لأن الترتيب بيتبع مواضع الكلمات.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>ليه النص طلع فاضي؟</summary><div class="a"><p>الملف غالبًا ممسوح (صورة). الاستخراج بيقرا طبقة نص، والصور مفيهاش طبقة نص؛ محتاج OCR.</p></div></details><details><summary>النص العربي بيطلع صح؟</summary><div class="a"><p>أيوه لو الملف فيه طبقة نص عربي سليمة. الملف يتحفظ بترميز UTF-8.</p></div></details><details><summary>أقدر أستخرج صفحة واحدة؟</summary><div class="a"><p>أيوه، اكتب رقمها في خانة الصفحات.</p></div></details><details><summary>الترتيب بيتحفظ؟</summary><div class="a"><p>لحد كبير، لكن الجداول والأعمدة ممكن تتلخبط لأن الترتيب بيتبع مواضع الكلمات على الصفحة.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> Drop a PDF or pick one; the tool reads it in your browser.</li>
+        <li><strong>Choose the shape.</strong> One file with every page, or one file per page as a ZIP, with an optional page range.</li>
+        <li><strong>Download.</strong> A UTF-8 TXT that opens anywhere, with Arabic kept intact.</li>
+      </ol>
+      <h2>Why your file stays on your device</h2>
+      <p>Extraction runs on a PDF library inside your browser and the text is assembled in the page itself. Nothing is uploaded, and it keeps working after you disconnect.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>No OCR.</strong> A scanned file is a picture with no text layer, so it comes out empty. That is OCR work.</li>
+        <li><strong>No formatting.</strong> Bold, colour and font size do not carry over; the text only.</li>
+        <li><strong>Tables and columns</strong> can come out jumbled, because order follows where the words sit.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>Why is the text empty?</summary><div class="a"><p>The file is probably a scan. Extraction reads a text layer, and images have none; that needs OCR.</p></div></details><details><summary>Does Arabic come out right?</summary><div class="a"><p>Yes, when the file has a proper Arabic text layer. The output is saved as UTF-8.</p></div></details><details><summary>Can I extract a single page?</summary><div class="a"><p>Yes, put its number in the pages box.</p></div></details><details><summary>Is the reading order kept?</summary><div class="a"><p>Mostly, but tables and columns can jumble because order follows word positions on the page.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../pdf-to-jpg/"><span data-i18n="rel1.t">تحويل PDF إلى صور</span><span data-i18n="rel1.d">صورة لكل صفحة بالدقة اللي تختارها</span></a></li>
+        <li><a href="../split-pdf/"><span data-i18n="rel2.t">تقسيم PDF</span><span data-i18n="rel2.d">استخرج صفحات أو قسّم الملف لملفات</span></a></li>
+        <li><a href="../compress-pdf/"><span data-i18n="rel3.t">ضغط ملفات PDF</span><span data-i18n="rel3.d">قلّل حجم الملف</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنقرا الصفحة {i} من {n}…","en":"Reading page {i} of {n}…"},"status.working":{"ar":"بنجهّز…","en":"Working…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح.","en":"That file is not a valid PDF."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل ملف النص","en":"Download the text file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {chars} حرف · {size}","en":"{name} — {chars} characters · {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"h1":{"ar":"استخراج النص من PDF","en":"Extract text from a PDF"},"lede":{"ar":"النص اللي في الملف بيتحوّل لملف TXT تقدر تنسخه أو تدوّر عليه، بصفحات منفصلة أو في ملف واحد. الملف ما بيطلعش من جهازك.","en":"The text inside the file becomes a TXT you can copy or search, as separate pages or one file. The file never leaves your device."},"chip.arabic":{"ar":"عربي وإنجليزي","en":"Arabic and English"},"tool.heading":{"ar":"أداة استخراج النص","en":"Text extractor"},"opt.mode":{"ar":"شكل الناتج","en":"Output"},"mode.one":{"ar":"ملف TXT واحد بكل الصفحات","en":"One TXT with every page"},"mode.each":{"ar":"ملف TXT لكل صفحة (ZIP)","en":"One TXT per page (ZIP)"},"run":{"ar":"استخرج النص","en":"Extract the text"},"hint":{"ar":"النص بيتقرا من طبقة النص في الملف، وترتيب السطور بيتبع مواضع الكلمات. الجداول والأعمدة ممكن تطلع متلخبطة، وده حد معروف في أي أداة استخراج نص.","en":"Text is read from the file's text layer and line order follows where the words sit. Tables and columns can come out jumbled; that is a known limit of any text extractor."},"result.preview":{"ar":"أول سطور من النص","en":"The first lines of the text"},"status.empty":{"ar":"مفيش نص في الصفحة {i}. لو الملف ممسوح، ده محتاج OCR مش استخراج.","en":"No text on page {i}. If the file is a scan, that needs OCR, not extraction."},"related.pdf2jpg":{"ar":"تحويل PDF إلى صور","en":"PDF to images"},"related.pdf2jpg.sub":{"ar":"صورة لكل صفحة بالدقة اللي تختارها","en":"One image per page at the resolution you pick"},"related.split":{"ar":"تقسيم PDF","en":"Split PDF"},"related.split.sub":{"ar":"استخرج صفحات أو قسّم الملف لملفات","en":"Extract pages or split into files"},"related.cpdf":{"ar":"ضغط ملفات PDF","en":"Compress PDF"},"related.cpdf.sub":{"ar":"قلّل حجم الملف","en":"Shrink the file"},"marker.page":{"ar":"صفحة {i}","en":"Page {i}"},"meta.title":{"ar":"استخراج النص من PDF","en":"Extract text from a PDF"},"meta.description":{"ar":"استخرج الكلام من ملف PDF كنص عادي تقدر تنسخه أو تدوّر عليه، صفحة صفحة أو في ملف واحد، جوه المتصفح وبدون رفع.","en":"Pull the words out of a PDF as plain text you can copy or search, page by page or in one file, in your browser with no upload."},"rel1.t":{"ar":"تحويل PDF إلى صور","en":"PDF to images"},"rel1.d":{"ar":"صورة لكل صفحة بالدقة اللي تختارها","en":"One image per page at the resolution you pick"},"rel2.t":{"ar":"تقسيم PDF","en":"Split PDF"},"rel2.d":{"ar":"استخرج صفحات أو قسّم الملف لملفات","en":"Extract pages or split into files"},"rel3.t":{"ar":"ضغط ملفات PDF","en":"Compress PDF"},"rel3.d":{"ar":"قلّل حجم الملف","en":"Shrink the file"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/thumbs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
