@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل PDF إلى PowerPoint — مجانًا وبدون رفع</title>
+<meta name="description" content="حوّل كل صفحة PDF لسلايد في ملف PowerPoint قابل للتعديل، جوه المتصفح وبدون رفع.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/pdf-to-powerpoint/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحويل PDF إلى PowerPoint">
+<meta property="og:description" content="حوّل كل صفحة PDF لسلايد في ملف PowerPoint قابل للتعديل، جوه المتصفح وبدون رفع.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/pdf-to-powerpoint/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.field select{max-width:none}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "تحويل PDF إلى PowerPoint",
+   "url": "https://remote-work-guide.github.io/tools/pdf-to-powerpoint/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "حوّل كل صفحة PDF لسلايد في ملف PowerPoint قابل للتعديل، جوه المتصفح وبدون رفع."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "أقدر أعدّل النص في السلايد؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ، الصفحة صورة جوه السلايد. تقدر تحرّكها أو تشيلها، وتضيف نص جديد فوقها."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيشتغل في Google Slides؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، الملف pptx قياسي وبيتفتح في Google Slides وKeynote."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ليه الملف كبير؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "كل سلايد فيه صورة. اختار 100 DPI لو الحجم مهم."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "مقاس السلايد إيه؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "بنفس مقاس أول صفحة في الملف، والصفحات اللي مقاسها مختلف بتتوسّط في السلايد."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">تحويل PDF إلى PowerPoint</h1>
+    <p class="lede" data-i18n="lede">كل صفحة بتتحول لسلايد بنفس مقاسها، والسلايدات بتتفتح في PowerPoint وGoogle Slides وKeynote. الملف ما بيطلعش من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.edit">ملف pptx حقيقي</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">الأداة</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="opts">
+          <div class="field">
+            <label for="dpi" data-i18n="opt.dpi">دقة الصورة في السلايد</label>
+            <select id="dpi">
+              <option value="150" selected data-i18n="dpi.150">150 DPI — متوازن</option>
+              <option value="100" data-i18n="dpi.100">100 DPI — ملف أصغر</option>
+              <option value="200" data-i18n="dpi.200">200 DPI — أوضح</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="outname" data-i18n="opt.name">اسم الملف الناتج</label>
+            <input id="outname" type="text" value="" placeholder="document-slides" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">حوّل ونزّل</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">السلايد جواه صورة الصفحة، فتقدر تحرّكها أو تشيلها، لكن مش تقدر تعدّل الكلام اللي جواها. لو محتاج النص نفسه، استخدم أداة PDF إلى Word.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> اسحب PDF أو اختاره.</li>
+        <li><strong>اختار الدقة.</strong> 150 DPI مناسبة للعرض، و200 للطباعة.</li>
+        <li><strong>نزّل.</strong> ملف pptx، سلايد لكل صفحة، بنفس مقاس الصفحة الأصلية.</li>
+      </ol>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>الصفحات بتترسم على canvas جوه المتصفح والملف بيتبني في الصفحة نفسها. مفيش رفع ولا طلب شبكة.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>النص جوه السلايد صورة.</strong> مش هتقدر تعدّل الكلام ولا تدوّر عليه جوه السلايد.</li>
+        <li><strong>ما بتعملش سلايدات نصية</strong> ولا بتفصل العناوين لوحدها.</li>
+        <li><strong>ما بتضيفش انتقالات ولا أنيميشن</strong> ولا قوالب.</li>
+        <li><strong>الحجم بيكبر</strong>، لأن كل سلايد فيه صورة بدقة 150 DPI.</li>
+        <li><strong>سقف 60 صفحة</strong> في الملف الواحد.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>أقدر أعدّل النص في السلايد؟</summary><div class="a"><p>لأ، الصفحة صورة جوه السلايد. تقدر تحرّكها أو تشيلها، وتضيف نص جديد فوقها.</p></div></details><details><summary>بيشتغل في Google Slides؟</summary><div class="a"><p>أيوه، الملف pptx قياسي وبيتفتح في Google Slides وKeynote.</p></div></details><details><summary>ليه الملف كبير؟</summary><div class="a"><p>كل سلايد فيه صورة. اختار 100 DPI لو الحجم مهم.</p></div></details><details><summary>مقاس السلايد إيه؟</summary><div class="a"><p>بنفس مقاس أول صفحة في الملف، والصفحات اللي مقاسها مختلف بتتوسّط في السلايد.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> Drop a PDF or pick one.</li>
+        <li><strong>Pick a resolution.</strong> 150 DPI suits presenting, 200 for printing.</li>
+        <li><strong>Download.</strong> A pptx with one slide per page, at the original page size.</li>
+      </ol>
+      <h2>Why the file stays on your device</h2>
+      <p>Pages are drawn on a canvas inside the browser and the deck is built in the page itself. Nothing is uploaded and no network request is made.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>The text inside a slide is a picture.</strong> You cannot edit the words or search them within the slide.</li>
+        <li><strong>It does not build text slides</strong> or pull headings out on their own.</li>
+        <li><strong>No transitions, animation or templates.</strong></li>
+        <li><strong>The file gets bigger</strong>, because every slide holds a 150 DPI image.</li>
+        <li><strong>Capped at 60 pages</strong> per file.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>Can I edit the text in a slide?</summary><div class="a"><p>No, the page is a picture inside the slide. You can move or delete it and add new text on top.</p></div></details><details><summary>Does it open in Google Slides?</summary><div class="a"><p>Yes, it is a standard pptx and opens in Google Slides and Keynote.</p></div></details><details><summary>Why is the file large?</summary><div class="a"><p>Every slide holds an image. Choose 100 DPI when size matters.</p></div></details><details><summary>What is the slide size?</summary><div class="a"><p>It matches the first page of the file; pages of a different size are centred on the slide.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../pdf-to-word/"><span data-i18n="rel1.t">تحويل PDF إلى Word</span><span data-i18n="rel1.d">ملف DOCX قابل للتعديل</span></a></li>
+        <li><a href="../pdf-to-jpg/"><span data-i18n="rel2.t">تحويل PDF إلى صور</span><span data-i18n="rel2.d">صورة لكل صفحة</span></a></li>
+        <li><a href="../pdf-to-excel/"><span data-i18n="rel3.t">تحويل PDF إلى Excel</span><span data-i18n="rel3.d">جداول في شيتات</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنفتح الملف…","en":"Opening the file…"},"status.working":{"ar":"بنجهّز…","en":"Working…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح.","en":"That file is not a valid PDF."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"tool.heading":{"ar":"الأداة","en":"Tool"},"opt.dpi":{"ar":"دقة الصورة في السلايد","en":"Image resolution"},"dpi.100":{"ar":"100 DPI — ملف أصغر","en":"100 DPI — smaller file"},"dpi.150":{"ar":"150 DPI — متوازن","en":"150 DPI — balanced"},"dpi.200":{"ar":"200 DPI — أوضح","en":"200 DPI — sharper"},"run":{"ar":"حوّل ونزّل","en":"Convert and download"},"status.slide":{"ar":"بنعمل السلايد {i} من {n}…","en":"Building slide {i} of {n}…"},"err.nolib":{"ar":"مكتبة البناء مش محمّلة. حدّث الصفحة وجرّب تاني.","en":"The builder did not load. Reload the page and try again."},"result.count":{"ar":"{n} سلايد.","en":"{n} slides."},"h1":{"ar":"تحويل PDF إلى PowerPoint","en":"PDF to PowerPoint"},"lede":{"ar":"كل صفحة بتتحول لسلايد بنفس مقاسها، والسلايدات بتتفتح في PowerPoint وGoogle Slides وKeynote. الملف ما بيطلعش من جهازك.","en":"Each page becomes a slide at its own size, and the deck opens in PowerPoint, Google Slides and Keynote. The file never leaves your device."},"chip.edit":{"ar":"ملف pptx حقيقي","en":"A real pptx file"},"hint":{"ar":"السلايد جواه صورة الصفحة، فتقدر تحرّكها أو تشيلها، لكن مش تقدر تعدّل الكلام اللي جواها. لو محتاج النص نفسه، استخدم أداة PDF إلى Word.","en":"A slide holds the page as a picture, so you can move or delete it, but you cannot edit the words inside it. For real text, use PDF to Word."},"title":{"ar":"تحويل PDF إلى PowerPoint","en":"PDF to PowerPoint"},"desc":{"ar":"حوّل صفحات PDF لسلايدات pptx، سلايد لكل صفحة، جوه المتصفح وبدون رفع.","en":"Turn PDF pages into pptx slides, one per page, in your browser, no upload."},"related1":{"ar":"تحويل PDF إلى Word","en":"PDF to Word"},"related2":{"ar":"تحويل PDF إلى صور","en":"PDF to images"},"meta.title":{"ar":"تحويل PDF إلى PowerPoint","en":"PDF to PowerPoint"},"meta.description":{"ar":"حوّل كل صفحة PDF لسلايد في ملف PowerPoint قابل للتعديل، جوه المتصفح وبدون رفع.","en":"Turn each PDF page into a slide in an editable PowerPoint file, in your browser with no upload."},"rel1.t":{"ar":"تحويل PDF إلى Word","en":"PDF to Word"},"rel1.d":{"ar":"ملف DOCX قابل للتعديل","en":"An editable DOCX"},"rel2.t":{"ar":"تحويل PDF إلى صور","en":"PDF to images"},"rel2.d":{"ar":"صورة لكل صفحة","en":"One image per page"},"rel3.t":{"ar":"تحويل PDF إلى Excel","en":"PDF to Excel"},"rel3.d":{"ar":"جداول في شيتات","en":"Tables as sheets"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../assets/thumbs.js"></script>
+<script src="vendor/pptxgen.bundle.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
