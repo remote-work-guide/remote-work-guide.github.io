@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استخراج الصور من PDF — مجانًا وبدون رفع</title>
+<meta name="description" content="استخرج كل الصور المدمجة في ملف PDF كملفات PNG منفصلة، جوه المتصفح وبدون رفع.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/extract-images/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="استخراج الصور من PDF">
+<meta property="og:description" content="استخرج كل الصور المدمجة في ملف PDF كملفات PNG منفصلة، جوه المتصفح وبدون رفع.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/extract-images/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.field select{max-width:none}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "استخراج الصور من PDF",
+   "url": "https://remote-work-guide.github.io/tools/extract-images/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "استخرج كل الصور المدمجة في ملف PDF كملفات PNG منفصلة، جوه المتصفح وبدون رفع."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ليه مفيش صور طلعت من ملفي؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "غالبًا الصفحات كلها نص أو الصور أصغر من الحجم اللي اختارته. جرّب 32 بكسل."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "الصور بتيجي بأي صيغة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "PNG دايمًا، عشان مايحصلش فقدان جودة. لو محتاج JPG استخدم أداة PDF إلى صور."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيشتغل على الموبايل؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، بس ملف فيه صور كتير ممكن ياخد وقت على تليفون قديم."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "الصور بتطلع بنفس الجودة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "بنفس دقة البكسل اللي متخزنة في الملف، من غير أي إعادة ضغط."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">استخراج الصور من PDF</h1>
+    <p class="lede" data-i18n="lede">الصور اللي جوه الملف بتطلع منه كملفات PNG منفصلة في ZIP واحد، بدقتها الأصلية. الملف ما بيطلعش من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.keep">بدقة الصورة الأصلية</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">الأداة</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="opts">
+          <div class="field">
+            <label for="minsize" data-i18n="opt.min">أصغر صورة تتاخد</label>
+            <select id="minsize">
+              <option value="64" selected data-i18n="min.64">64 بكسل</option>
+              <option value="32" data-i18n="min.32">32 بكسل</option>
+              <option value="128" data-i18n="min.128">128 بكسل</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="outname" data-i18n="opt.name">اسم ملف الـ ZIP</label>
+            <input id="outname" type="text" value="" placeholder="document-images" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">استخرج ونزّل</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">الاستخراج بياخد الصور المدمجة زي ما هي. صفحة معمولة كلها نص مش هتطلع منها صورة، لأنها مش صورة في الأصل.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> اسحب PDF أو اختاره.</li>
+        <li><strong>اختار أصغر حجم للصورة.</strong> 64 بكسل بيمسك معظم الصور الحقيقية وبيسيب الأيقونات والخطوط.</li>
+        <li><strong>نزّل الـ ZIP.</strong> جواه صورة PNG لكل صورة، باسم بيقول صفحتها ورقمها.</li>
+      </ol>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>المتصفح بيفك الملف ويقرا الصور من جواه ويرسمها على canvas، والـ ZIP بيتعمل في الصفحة نفسها. مفيش رفع ولا طلب شبكة.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>ما بتستخرجش نص.</strong> لو محتاج الكلام، استخدم أداة PDF إلى نص.</li>
+        <li><strong>ما بتحوّلش صفحة نص لصورة.</strong> الصفحات اللي كلها كلام مالهاش صور مدمجة، فهتطلع فاضية من الاستخراج.</li>
+        <li><strong>ما بترفعش الدقة.</strong> الصورة بتطلع بالدقة اللي اتحفظت بيها، والـ PNG مش بيحسّن صورة وحشة.</li>
+        <li><strong>الشعار المكرر</strong> ممكن يطلع مرة لكل صفحة، لأن كل صفحة بتتقرا لوحدها.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+        <li><strong>مفيش ضغط</strong> للصور، فالـ ZIP ممكن يكون كبير لو الملف فيه صور ضخمة.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>ليه مفيش صور طلعت من ملفي؟</summary><div class="a"><p>غالبًا الصفحات كلها نص أو الصور أصغر من الحجم اللي اختارته. جرّب 32 بكسل.</p></div></details><details><summary>الصور بتيجي بأي صيغة؟</summary><div class="a"><p>PNG دايمًا، عشان مايحصلش فقدان جودة. لو محتاج JPG استخدم أداة PDF إلى صور.</p></div></details><details><summary>بيشتغل على الموبايل؟</summary><div class="a"><p>أيوه، بس ملف فيه صور كتير ممكن ياخد وقت على تليفون قديم.</p></div></details><details><summary>الصور بتطلع بنفس الجودة؟</summary><div class="a"><p>بنفس دقة البكسل اللي متخزنة في الملف، من غير أي إعادة ضغط.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> Drop a PDF or pick one.</li>
+        <li><strong>Pick a minimum size.</strong> 64 pixels keeps real pictures and drops icons and rules.</li>
+        <li><strong>Download the ZIP.</strong> One PNG per image, named by page and index.</li>
+      </ol>
+      <h2>Why the file stays on your device</h2>
+      <p>The browser opens the PDF, reads the images out of it and draws them on a canvas, and the ZIP is built in the page itself. Nothing is uploaded and no network request is made.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>It does not extract text.</strong> Use PDF to text for that.</li>
+        <li><strong>It does not turn a text page into an image.</strong> Pages that are only words have no embedded images, so they produce nothing.</li>
+        <li><strong>It does not add resolution.</strong> Images come out at the size they were saved at; PNG cannot sharpen a bad scan.</li>
+        <li><strong>A repeated logo</strong> may appear once per page, because each page is read on its own.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+        <li><strong>No compression</strong> is applied, so a PDF full of big photos makes a big ZIP.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>Why did my file produce nothing?</summary><div class="a"><p>Most likely the pages are text, or the images are smaller than the minimum you picked. Try 32 pixels.</p></div></details><details><summary>What format are the images?</summary><div class="a"><p>Always PNG, so nothing is lost. For JPG use PDF to images.</p></div></details><details><summary>Does it work on a phone?</summary><div class="a"><p>Yes, though a file with many images can take a while on an older phone.</p></div></details><details><summary>Are the images the same quality?</summary><div class="a"><p>Same pixel size as stored in the file, with no re-compression.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../pdf-to-jpg/"><span data-i18n="rel1.t">تحويل PDF إلى صور</span><span data-i18n="rel1.d">صورة لكل صفحة</span></a></li>
+        <li><a href="../pdf-to-word/"><span data-i18n="rel2.t">تحويل PDF إلى Word</span><span data-i18n="rel2.d">ملف DOCX قابل للتعديل</span></a></li>
+        <li><a href="../pdf-to-text/"><span data-i18n="rel3.t">تحويل PDF إلى نص</span><span data-i18n="rel3.d">نص عادي بدون تنسيق</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنفتح الملف…","en":"Opening the file…"},"status.working":{"ar":"بنجهّز…","en":"Working…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح.","en":"That file is not a valid PDF."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم ملف الـ ZIP","en":"ZIP file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"tool.heading":{"ar":"الأداة","en":"Tool"},"opt.min":{"ar":"أصغر صورة تتاخد","en":"Smallest image to keep"},"min.32":{"ar":"32 بكسل","en":"32 pixels"},"min.64":{"ar":"64 بكسل","en":"64 pixels"},"min.128":{"ar":"128 بكسل","en":"128 pixels"},"run":{"ar":"استخرج ونزّل","en":"Extract and download"},"status.page":{"ar":"بندوّر على الصور في الصفحة {i} من {n}…","en":"Looking for images on page {i} of {n}…"},"result.skipped":{"ar":"اتخطّينا {n} صورة صغيرة أو مش قابلة للاستخراج.","en":"Skipped {n} small or unreadable images."},"err.none":{"ar":"مفيش صور في الملف ده بالحجم اللي اختارته. جرّب تقلّل أصغر حجم.","en":"No images at that size. Try a smaller minimum."},"h1":{"ar":"استخراج الصور من PDF","en":"Extract images from a PDF"},"lede":{"ar":"الصور اللي جوه الملف بتطلع منه كملفات PNG منفصلة في ZIP واحد، بدقتها الأصلية. الملف ما بيطلعش من جهازك.","en":"The pictures inside the file come out as separate PNG files in one ZIP, at their own resolution. The file never leaves your device."},"chip.keep":{"ar":"بدقة الصورة الأصلية","en":"Original resolution"},"hint":{"ar":"الاستخراج بياخد الصور المدمجة زي ما هي. صفحة معمولة كلها نص مش هتطلع منها صورة، لأنها مش صورة في الأصل.","en":"It takes the images that are embedded. A page that is all text produces no image, because it never was one."},"title":{"ar":"استخراج الصور من PDF","en":"Extract images from a PDF"},"desc":{"ar":"استخرج صور ملف PDF كملفات PNG في ZIP، جوه المتصفح وبدون رفع.","en":"Extract a PDF's images as PNG files in a ZIP, in your browser, no upload."},"related1":{"ar":"تحويل PDF إلى صور","en":"PDF to images"},"related2":{"ar":"تحويل PDF إلى Word","en":"PDF to Word"},"meta.title":{"ar":"استخراج الصور من PDF","en":"Extract images from a PDF"},"meta.description":{"ar":"استخرج كل الصور المدمجة في ملف PDF كملفات PNG منفصلة، جوه المتصفح وبدون رفع.","en":"Pull every image embedded in a PDF out as separate PNG files, in your browser with no upload."},"rel1.t":{"ar":"تحويل PDF إلى صور","en":"PDF to images"},"rel1.d":{"ar":"صورة لكل صفحة","en":"One image per page"},"rel2.t":{"ar":"تحويل PDF إلى Word","en":"PDF to Word"},"rel2.d":{"ar":"ملف DOCX قابل للتعديل","en":"An editable DOCX"},"rel3.t":{"ar":"تحويل PDF إلى نص","en":"PDF to text"},"rel3.d":{"ar":"نص عادي بدون تنسيق","en":"Plain text, no layout"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../assets/thumbs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
