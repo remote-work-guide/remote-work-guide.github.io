@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تغيير مقاس صفحات PDF — مجانًا وبدون رفع</title>
+<meta name="description" content="غيّر مقاس كل صفحات PDF لـ A4 أو Letter أو مقاس مخصص، جوه المتصفح وبدون رفع.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/change-pdf-page-size/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تغيير مقاس صفحات PDF">
+<meta property="og:description" content="غيّر مقاس كل صفحات PDF لـ A4 أو Letter أو مقاس مخصص، جوه المتصفح وبدون رفع.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/change-pdf-page-size/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.field select{max-width:none}
+.field input[type=number]{max-width:none}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "تغيير مقاس صفحات PDF",
+   "url": "https://remote-work-guide.github.io/tools/change-pdf-page-size/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "غيّر مقاس كل صفحات PDF لـ A4 أو Letter أو مقاس مخصص، جوه المتصفح وبدون رفع."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "النص بيفضل نص؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، الصفحة بتتنقل زي ما هي على ورق جديد؛ مفيش تحويل لصورة."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "إيه الفرق بين النسبتين؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "«تحافظ على النسبة» بتسيب حواف بيضا، «تملأ الورقة» بتغطي الورقة كلها وممكن تتمطّ."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيقدر يعمل مقاس مخصص؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، اختار «مقاس مخصص» واكتب العرض والطول بالمليمتر."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيغيّر ترتيب الصفحات؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ، الترتيب زي ما هو."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">تغيير مقاس صفحات PDF</h1>
+    <p class="lede" data-i18n="lede">خلي كل الصفحات بمقاس واحد عشان الطباعة تطلع مظبوطة، من غير ما تفقد جودة النص. الملف ما بيطلعش من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.paper">مقاسات جاهزة أو مخصص</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">الأداة</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="opts">
+          <div class="field">
+            <label for="size" data-i18n="opt.size">المقاس الجديد</label>
+            <select id="size">
+              <option value="a4" selected data-i18n="size.a4">A4 — 210×297</option>
+              <option value="a4l" data-i18n="size.a4l">A4 بالعرض — 297×210</option>
+              <option value="letter" data-i18n="size.letter">Letter — 216×279</option>
+              <option value="letterl" data-i18n="size.letterl">Letter بالعرض</option>
+              <option value="a5" data-i18n="size.a5">A5 — 148×210</option>
+              <option value="a3" data-i18n="size.a3">A3 — 297×420</option>
+              <option value="custom" data-i18n="size.custom">مقاس مخصص</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mode" data-i18n="opt.mode">إزاي تتمدد الصفحة</label>
+            <select id="mode">
+              <option value="fit" selected data-i18n="mode.fit">تحافظ على النسبة (حواف بيضا)</option>
+              <option value="stretch" data-i18n="mode.stretch">تملأ الورقة (ممكن تتمطّ)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="w" data-i18n="opt.w">العرض (مم)</label>
+            <input id="w" type="number" min="20" max="2000" step="1" value="210" dir="ltr">
+          </div>
+          <div class="field">
+            <label for="h" data-i18n="opt.h">الطول (مم)</label>
+            <input id="h" type="number" min="20" max="2000" step="1" value="297" dir="ltr">
+          </div>
+          <div class="field full">
+            <label for="outname" data-i18n="opt.name">اسم الملف الناتج</label>
+            <input id="outname" type="text" value="" placeholder="document-resized" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">غيّر ونزّل</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">«تحافظ على النسبة» بتسيب حواف بيضا حوالين الصفحة. «تملأ الورقة» بتكبر الصفحة عشان تغطي كل الورقة، وممكن تتمطّ شوية.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> الأداة بتقولك مقاس أول صفحة.</li>
+        <li><strong>اختار المقاس الجديد</strong> وطريقة التمدد.</li>
+        <li><strong>نزّل.</strong> كل الصفحات بقت بنفس المقاس، والنص لسه نص.</li>
+      </ol>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>كل صفحة بتتنقل لملف جديد جوه المتصفح وبتحط على مقاس الورقة الجديد. مفيش رفع ولا طلب شبكة.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>ما بتعيدش تنسيق الصفحة.</strong> المحتوى بيتصغّر أو يتكبّر زي ما هو؛ مش بيتوزّع من جديد على الورقة.</li>
+        <li><strong>ما بتقصّش المحتوى</strong> ولا بتشيل الهوامش الأصلية.</li>
+        <li><strong>«تملأ الورقة» ممكن تتمطّ</strong> الصفحة لو نسبة المقاس مختلفة.</li>
+        <li><strong>الروابط والحقول</strong> اللي جوه الصفحة مش مضمونة بعد تغيير المقاس.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>النص بيفضل نص؟</summary><div class="a"><p>أيوه، الصفحة بتتنقل زي ما هي على ورق جديد؛ مفيش تحويل لصورة.</p></div></details><details><summary>إيه الفرق بين النسبتين؟</summary><div class="a"><p>«تحافظ على النسبة» بتسيب حواف بيضا، «تملأ الورقة» بتغطي الورقة كلها وممكن تتمطّ.</p></div></details><details><summary>بيقدر يعمل مقاس مخصص؟</summary><div class="a"><p>أيوه، اختار «مقاس مخصص» واكتب العرض والطول بالمليمتر.</p></div></details><details><summary>بيغيّر ترتيب الصفحات؟</summary><div class="a"><p>لأ، الترتيب زي ما هو.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> It tells you the size of the first page.</li>
+        <li><strong>Pick the new size</strong> and how the page should be fitted.</li>
+        <li><strong>Download.</strong> Every page is now that size, and the text is still text.</li>
+      </ol>
+      <h2>Why the file stays on your device</h2>
+      <p>Each page is moved into a new document inside the browser and placed on the new sheet size. Nothing is uploaded and no network request is made.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>It does not reflow the page.</strong> The content is scaled as it is; it is not laid out again for the new sheet.</li>
+        <li><strong>It does not crop</strong> and does not remove the original margins.</li>
+        <li><strong>Fill the sheet can stretch</strong> the page when the proportions differ.</li>
+        <li><strong>Links and form fields</strong> inside the page are not guaranteed after a resize.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>Does the text stay text?</summary><div class="a"><p>Yes. The page is placed as it is on a new sheet; nothing is turned into an image.</p></div></details><details><summary>What is the difference between the two modes?</summary><div class="a"><p>Keep the aspect ratio leaves white margins; fill the sheet covers the whole sheet and may stretch.</p></div></details><details><summary>Can it do a custom size?</summary><div class="a"><p>Yes, choose custom size and enter width and height in millimetres.</p></div></details><details><summary>Does it change the page order?</summary><div class="a"><p>No, the order stays the same.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../n-up-pdf/"><span data-i18n="rel1.t">صفحات متعددة في ورقة</span><span data-i18n="rel1.d">وفّر ورق في الطباعة</span></a></li>
+        <li><a href="../rotate-pdf/"><span data-i18n="rel2.t">تدوير PDF</span><span data-i18n="rel2.d">لف الصفحات المقلوبة</span></a></li>
+        <li><a href="../crop-pdf/"><span data-i18n="rel3.t">قص هوامش PDF</span><span data-i18n="rel3.d">شيل الحواف الزيادة</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنفتح الملف…","en":"Opening the file…"},"status.working":{"ar":"بنجهّز…","en":"Working…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح.","en":"That file is not a valid PDF."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"كل الصفحات بقت {w}×{h} مم.","en":"Every page is now {w}×{h} mm."},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"tool.heading":{"ar":"الأداة","en":"Tool"},"info.first":{"ar":"أول صفحة {w}×{h} مم","en":"first page {w}×{h} mm"},"opt.size":{"ar":"المقاس الجديد","en":"New size"},"size.a4":{"ar":"A4 — 210×297","en":"A4 — 210×297"},"size.a4l":{"ar":"A4 بالعرض — 297×210","en":"A4 landscape — 297×210"},"size.letter":{"ar":"Letter — 216×279","en":"Letter — 216×279"},"size.letterl":{"ar":"Letter بالعرض","en":"Letter landscape"},"size.a5":{"ar":"A5 — 148×210","en":"A5 — 148×210"},"size.a3":{"ar":"A3 — 297×420","en":"A3 — 297×420"},"size.custom":{"ar":"مقاس مخصص","en":"Custom size"},"opt.mode":{"ar":"إزاي تتمدد الصفحة","en":"How the page is fitted"},"mode.fit":{"ar":"تحافظ على النسبة (حواف بيضا)","en":"Keep the aspect ratio (white margins)"},"mode.stretch":{"ar":"تملأ الورقة (ممكن تتمطّ)","en":"Fill the sheet (may stretch)"},"opt.w":{"ar":"العرض (مم)","en":"Width (mm)"},"opt.h":{"ar":"الطول (مم)","en":"Height (mm)"},"run":{"ar":"غيّر ونزّل","en":"Resize and download"},"status.page":{"ar":"بنغيّر مقاس الصفحة {i} من {n}…","en":"Resizing page {i} of {n}…"},"err.size":{"ar":"المقاس المخصص مش مفهوم. اكتب العرض والطول بالمليمتر.","en":"That custom size does not parse. Enter width and height in millimetres."},"h1":{"ar":"تغيير مقاس صفحات PDF","en":"Change PDF page size"},"lede":{"ar":"خلي كل الصفحات بمقاس واحد عشان الطباعة تطلع مظبوطة، من غير ما تفقد جودة النص. الملف ما بيطلعش من جهازك.","en":"Make every page one size so printing comes out right, without losing the quality of the text. The file never leaves your device."},"chip.paper":{"ar":"مقاسات جاهزة أو مخصص","en":"Standard or custom"},"hint":{"ar":"«تحافظ على النسبة» بتسيب حواف بيضا حوالين الصفحة. «تملأ الورقة» بتكبر الصفحة عشان تغطي كل الورقة، وممكن تتمطّ شوية.","en":"Keep the aspect ratio leaves white margins. Fill the sheet enlarges the page to cover the whole sheet, which can stretch it slightly."},"title":{"ar":"تغيير مقاس صفحات PDF","en":"Change PDF page size"},"desc":{"ar":"غيّر مقاس صفحات PDF لـ A4 أو Letter أو مخصص، مع الحفاظ على النص، بدون رفع.","en":"Resize PDF pages to A4, Letter or custom, keeping the text, no upload."},"related1":{"ar":"صفحات متعددة في ورقة","en":"Pages per sheet"},"related2":{"ar":"تدوير PDF","en":"Rotate PDF"},"meta.title":{"ar":"تغيير مقاس صفحات PDF","en":"Change PDF page size"},"meta.description":{"ar":"غيّر مقاس كل صفحات PDF لـ A4 أو Letter أو مقاس مخصص، جوه المتصفح وبدون رفع.","en":"Resize every page of a PDF to A4, Letter or a custom size, in your browser with no upload."},"rel1.t":{"ar":"صفحات متعددة في ورقة","en":"Pages per sheet"},"rel1.d":{"ar":"وفّر ورق في الطباعة","en":"Save paper when printing"},"rel2.t":{"ar":"تدوير PDF","en":"Rotate PDF"},"rel2.d":{"ar":"لف الصفحات المقلوبة","en":"Turn pages the right way up"},"rel3.t":{"ar":"قص هوامش PDF","en":"Crop PDF"},"rel3.d":{"ar":"شيل الحواف الزيادة","en":"Trim the edges"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
