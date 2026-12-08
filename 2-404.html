@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الصفحة مش موجودة — أدوات</title>
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="./" data-path=""><svg class="mark" aria-hidden="true"><use href="assets/icons.svg#mark"/></svg><span>أدوات</span></a>
+    <span class="head-spacer"></span>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section class="hero">
+    <h1>الصفحة مش موجودة</h1>
+    <p class="lede">الرابط ده مش بيوصّل لصفحة على الموقع. ممكن يكون قديم، أو فيه غلطة في الحروف. أدوات الموقع كلها تحت.</p>
+    <p class="lede" lang="en" dir="ltr">This link does not lead to a page on the site. It may be old or mistyped. All the tools are below.</p>
+  </section>
+
+  <div class="prose">
+    <nav class="related" aria-labelledby="all-h">
+      <h2 id="all-h">الأدوات</h2>
+      <ul>
+        <li><a href="./" data-path=""><span>الصفحة الرئيسية</span><span>كل الأدوات في مكان واحد</span></a></li>
+        <li><a href="merge-pdf/" data-path="merge-pdf/"><span>دمج ملفات PDF</span><span>ملفين أو أكتر في ملف واحد</span></a></li>
+        <li><a href="compress-pdf/" data-path="compress-pdf/"><span>ضغط ملفات PDF</span><span>قلّل حجم الملف، وشوف الفرق</span></a></li>
+        <li><a href="split-pdf/" data-path="split-pdf/"><span>تقسيم PDF</span><span>استخرج صفحات أو قسّم الملف لملفات</span></a></li>
+        <li><a href="images-to-pdf/" data-path="images-to-pdf/"><span>تحويل الصور إلى PDF</span><span>صور الموبايل في مستند واحد</span></a></li>
+        <li><a href="compress-image/" data-path="compress-image/"><span>ضغط الصور</span><span>حجم أصغر، وجودة تختارها</span></a></li>
+        <li><a href="resize-image/" data-path="resize-image/"><span>قص الصورة وتغيير مقاسها</span><span>قص، مقاس جاهز، وتحويل صيغة</span></a></li>
+        <li><a href="upscale-image/" data-path="upscale-image/"><span>تكبير الصور وتحسين وضوح النص</span><span>نص صغير، سكرين شوت، لوجو</span></a></li>
+        <li><a href="heic-to-jpg/" data-path="heic-to-jpg/"><span>تحويل HEIC إلى JPG</span><span>صور الآيفون تفتح في أي مكان</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="./" data-path=""><svg class="mark" aria-hidden="true"><use href="assets/icons.svg#mark"/></svg><span>أدوات</span></a>
+      <p>أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<script>
+  /* The same file is served from /tools/ on GitHub Pages and from / on the real domain.
+     Resolve the site root at run time so the links work on both hosts. */
+  (function () {
+    var path = location.pathname;
+    var root = /^\/tools(\/|$)/.test(path) ? '/tools/' : '/';
+    var links = document.querySelectorAll('[data-path]');
+    for (var i = 0; i < links.length; i++) links[i].setAttribute('href', root + links[i].getAttribute('data-path'));
+    var y = document.getElementById('year');
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
