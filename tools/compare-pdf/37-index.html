@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقارنة ملفين PDF — مجانًا وبدون رفع</title>
+<meta name="description" content="قارن ملفين PDF صفحة بصفحة وشوف إيه اللي اتغيّر في الكلام، جوه المتصفح وبدون رفع.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/compare-pdf/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مقارنة ملفين PDF">
+<meta property="og:description" content="قارن ملفين PDF صفحة بصفحة وشوف إيه اللي اتغيّر في الكلام، جوه المتصفح وبدون رفع.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/compare-pdf/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.two{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
+.pick2{border:1px dashed #c8c8c8;border-radius:12px;padding:18px 14px;text-align:center;background:#fafafa;cursor:pointer}
+.pick2 strong{display:block;margin-bottom:6px}
+.pick2 span{font-size:13px;opacity:.75;word-break:break-all}
+.pick2.on{border-color:#2563eb;background:#f5f8ff}
+table.cmp{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+table.cmp th,table.cmp td{border-bottom:1px solid #e6e6e6;padding:8px 6px;text-align:start;vertical-align:top}
+table.cmp th{background:#f7f7f7;font-weight:600}
+.tag{display:inline-block;border-radius:6px;padding:0 8px;font-size:12px}
+.tag.same{background:#e7f6ec;color:#146c2e}
+.tag.diff{background:#fdecec;color:#a11b1b}
+.tag.only{background:#fff3d6;color:#8a5a00}
+.small{font-size:13px;opacity:.8}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "مقارنة ملفين PDF",
+   "url": "https://remote-work-guide.github.io/tools/compare-pdf/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "قارن ملفين PDF صفحة بصفحة وشوف إيه اللي اتغيّر في الكلام، جوه المتصفح وبدون رفع."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "بيقارن الشكل كمان؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ، النص بس. لو النسختين نفس الكلام بشكل مختلف، هيطلعوا زي بعض."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ليه ملفين مختلفين طلعوا زي بعض؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "غالبًا الاتنين صور ممسوحة من غير نص، فمفيش حاجة تتقارن."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيقولي فين التغيير بالظبط؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "بيقولك رقم الصفحة والكلمات اللي اتشالت أو اتضافت. مش بيحدد السطر."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيشتغل مع ملفات كبيرة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، بس بياخد وقت على الملفات اللي فيها صفحات كتير."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">مقارنة ملفين PDF</h1>
+    <p class="lede" data-i18n="lede">افتح النسختين، والأداة بتقولك أي صفحة زي التانية وأي صفحة اتغيّرت، وإيه الكلام اللي اتشال أو اتضاف. الملفين ما بيطلعوش من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.text">مقارنة الكلام مش الشكل</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">الأداة</h2>
+      <div class="two">
+        <div class="pick2" id="boxA" role="button" tabindex="0">
+          <strong data-i18n="pick.first">الملف الأول</strong>
+          <span data-i18n="pick.none">لسه مفيش ملف</span>
+          <div id="dropA" style="margin-top:8px"><span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span></div>
+          <input id="fileA" type="file" accept="application/pdf,.pdf" hidden>
+        </div>
+        <div class="pick2" id="boxB" role="button" tabindex="0">
+          <strong data-i18n="pick.second">الملف التاني</strong>
+          <span data-i18n="pick.none">لسه مفيش ملف</span>
+          <div id="dropB" style="margin-top:8px"><span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span></div>
+          <input id="fileB" type="file" accept="application/pdf,.pdf" hidden>
+        </div>
+      </div>
+      <div class="run" style="margin-top:16px">
+        <button class="btn btn-primary" id="run" type="button" data-i18n="run">قارن</button>
+        <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+      </div>
+      <p class="hint" data-i18n="hint">المقارنة على النص المطبوع بس. لو الملفين صورتين ممسوحتين، مفيش نص يتقارن، والأداة هتقولك إنهم متطابقين لأن الاتنين فاضيين من النص.</p>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح النسخة القديمة والجديدة.</strong> ملف في كل مربع.</li>
+        <li><strong>اضغط قارن.</strong> الأداة بتقرا نص كل صفحة من الملفين.</li>
+        <li><strong>شوف الجدول.</strong> كل صفحة وحالتها، والكلام اللي اتشال أو اتضاف فيها.</li>
+      </ol>
+      <h2>ليه الملفين ما بيطلعوش من جهازك</h2>
+      <p>النص بيتقرا من الملفين جوه المتصفح والمقارنة بتحصل عندك. مفيش رفع ولا طلب شبكة.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>ما بتقارنش الشكل.</strong> الخطوط والألوان والصور وتنسيق الصفحة مش داخلة في المقارنة، النص بس.</li>
+        <li><strong>ما بتقارنش الصور الممسوحة.</strong> لو الصفحة صورة، مالهاش نص، فبتظهر كإنها زي التانية.</li>
+        <li><strong>ما بتقولك مكان التغيير على الصفحة</strong>؛ بتقولك الصفحة والكلام اللي اتغيّر.</li>
+        <li><strong>ما بتعملش ملف ناتج</strong> ولا تعليم على النسخة القديمة.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>بيقارن الشكل كمان؟</summary><div class="a"><p>لأ، النص بس. لو النسختين نفس الكلام بشكل مختلف، هيطلعوا زي بعض.</p></div></details><details><summary>ليه ملفين مختلفين طلعوا زي بعض؟</summary><div class="a"><p>غالبًا الاتنين صور ممسوحة من غير نص، فمفيش حاجة تتقارن.</p></div></details><details><summary>بيقولي فين التغيير بالظبط؟</summary><div class="a"><p>بيقولك رقم الصفحة والكلمات اللي اتشالت أو اتضافت. مش بيحدد السطر.</p></div></details><details><summary>بيشتغل مع ملفات كبيرة؟</summary><div class="a"><p>أيوه، بس بياخد وقت على الملفات اللي فيها صفحات كتير.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the old and the new version.</strong> One file in each box.</li>
+        <li><strong>Press compare.</strong> It reads the text of every page in both files.</li>
+        <li><strong>Read the table.</strong> Each page with its state and the words that went or arrived.</li>
+      </ol>
+      <h2>Why neither file leaves your device</h2>
+      <p>The text is read out of both files inside the browser and the comparison runs locally. Nothing is uploaded and no network request is made.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>It does not compare appearance.</strong> Fonts, colours, images and page layout are not part of the comparison, only text.</li>
+        <li><strong>It cannot compare scans.</strong> A page that is a picture has no text, so it looks the same as the other one.</li>
+        <li><strong>It does not show where on the page</strong> a change sits; it names the page and the words.</li>
+        <li><strong>It produces no output file</strong> and does not mark up the old version.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>Does it compare the layout?</summary><div class="a"><p>No, text only. Two versions with the same words but a different look come out as identical.</p></div></details><details><summary>Why did two different files come out identical?</summary><div class="a"><p>Most likely both are scans without text, so there is nothing to compare.</p></div></details><details><summary>Does it show exactly where?</summary><div class="a"><p>It gives the page number and the words that were removed or added, not the line.</p></div></details><details><summary>Does it work with big files?</summary><div class="a"><p>Yes, though files with many pages take a while.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../pdf-to-text/"><span data-i18n="rel1.t">تحويل PDF إلى نص</span><span data-i18n="rel1.d">نص عادي للنسخ</span></a></li>
+        <li><a href="../search-pdf/"><span data-i18n="rel2.t">بحث في PDF</span><span data-i18n="rel2.d">لاقي كلمة في الملف</span></a></li>
+        <li><a href="../pdf-info/"><span data-i18n="rel3.t">معلومات الملف</span><span data-i18n="rel3.d">تفاصيل وأسماء الخطوط</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنفتح الملف…","en":"Opening the file…"},"status.working":{"ar":"بنجهّز…","en":"Working…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح.","en":"That file is not a valid PDF."},"result.title":{"ar":"نتيجة المقارنة","en":"Comparison"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"tool.heading":{"ar":"الأداة","en":"Tool"},"pick.first":{"ar":"الملف الأول","en":"First file"},"pick.second":{"ar":"الملف التاني","en":"Second file"},"pick.none":{"ar":"لسه مفيش ملف","en":"no file yet"},"run":{"ar":"قارن","en":"Compare"},"status.comparing":{"ar":"بنقارن الصفحات…","en":"Comparing pages…"},"err.two":{"ar":"لازم تفتح الملفين الأول.","en":"Open both files first."},"result.files":{"ar":"{a} مقابل {b}","en":"{a} against {b}"},"summary":{"ar":"{total} صفحة: {same} زي بعض، {diff} اتغيّرت، {onlyA} في الأول بس، {onlyB} في التاني بس.","en":"{total} pages: {same} identical, {diff} changed, {onlyA} only in the first, {onlyB} only in the second."},"summary.same":{"ar":"الملفين متطابقين في النص صفحة بصفحة.","en":"The two files match page for page."},"col.page":{"ar":"الصفحة","en":"Page"},"col.status":{"ar":"الحالة","en":"Status"},"col.what":{"ar":"إيه اللي اتغيّر","en":"What changed"},"tag.same":{"ar":"زي بعض","en":"same"},"tag.diff":{"ar":"مختلفة","en":"changed"},"tag.onlyA":{"ar":"في الأول بس","en":"first only"},"tag.onlyB":{"ar":"في التاني بس","en":"second only"},"what.same":{"ar":"نفس الكلام بنفس الترتيب.","en":"Same words in the same order."},"what.only":{"ar":"الصفحة دي مش موجودة في الملف التاني.","en":"This page is not in the other file."},"what.gone":{"ar":"اتشال {n} كلمة، منها: {w}","en":"{n} words gone, such as: {w}"},"what.new":{"ar":"اتضاف {n} كلمة، منها: {w}","en":"{n} words added, such as: {w}"},"h1":{"ar":"مقارنة ملفين PDF","en":"Compare two PDFs"},"lede":{"ar":"افتح النسختين، والأداة بتقولك أي صفحة زي التانية وأي صفحة اتغيّرت، وإيه الكلام اللي اتشال أو اتضاف. الملفين ما بيطلعوش من جهازك.","en":"Open both versions and see which pages match, which changed, and what words went or arrived. Neither file leaves your device."},"chip.text":{"ar":"مقارنة الكلام مش الشكل","en":"Words, not looks"},"hint":{"ar":"المقارنة على النص المطبوع بس. لو الملفين صورتين ممسوحتين، مفيش نص يتقارن، والأداة هتقولك إنهم متطابقين لأن الاتنين فاضيين من النص.","en":"The comparison is on printed text only. If both files are scans there is no text to compare, and they will look identical because both are empty of text."},"title":{"ar":"مقارنة ملفين PDF","en":"Compare two PDFs"},"desc":{"ar":"قارن نص ملفين PDF صفحة بصفحة، وشوف الكلام اللي اتغيّر، بدون رفع.","en":"Compare the text of two PDFs page by page and see what changed, no upload."},"related1":{"ar":"تحويل PDF إلى نص","en":"PDF to text"},"related2":{"ar":"بحث في PDF","en":"Search in a PDF"},"meta.title":{"ar":"مقارنة ملفين PDF","en":"Compare two PDFs"},"meta.description":{"ar":"قارن ملفين PDF صفحة بصفحة وشوف إيه اللي اتغيّر في الكلام، جوه المتصفح وبدون رفع.","en":"Compare two PDFs page by page and see what changed in the words, in your browser with no upload."},"rel1.t":{"ar":"تحويل PDF إلى نص","en":"PDF to text"},"rel1.d":{"ar":"نص عادي للنسخ","en":"Plain text to copy"},"rel2.t":{"ar":"بحث في PDF","en":"Search in a PDF"},"rel2.d":{"ar":"لاقي كلمة في الملف","en":"Find a word in the file"},"rel3.t":{"ar":"معلومات الملف","en":"File info"},"rel3.d":{"ar":"تفاصيل وأسماء الخطوط","en":"Details and fonts"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../assets/thumbs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
