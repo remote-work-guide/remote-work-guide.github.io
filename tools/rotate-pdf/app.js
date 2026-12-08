@@ -68,9 +68,9 @@
       panel.hidden = false;
       build();
       T.status('', '');
-    }).catch(function () {
+    }).catch(function (err) {
       panel.hidden = true; bytes = null;
-      T.status('err', tr('status.badfile'));
+      T.status('err', T.pdfFail(err));
     });
   }
 

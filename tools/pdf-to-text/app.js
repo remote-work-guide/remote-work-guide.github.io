@@ -12,6 +12,31 @@
   function bdi(s) {
     return '<bdi>' + String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</bdi>';
   }
+
+  /* Set the ZIP UTF-8 name flag (bit 11) on every entry, local header and
+     central directory, so Arabic file names do not decode as mojibake in
+     Windows Explorer, Finder or 7-Zip. Harmless once shell.js does it itself. */
+  function zipUtf8(blob) {
+    return blob.arrayBuffer().then(function (ab) {
+      var u = new Uint8Array(ab), dv = new DataView(ab), i = 0, guard = 0;
+      while (i + 4 <= u.length && guard++ < 200000) {
+        if (u[i] === 0x50 && u[i + 1] === 0x4b && u[i + 2] === 0x03 && u[i + 3] === 0x04) {
+          dv.setUint16(i + 6, dv.getUint16(i + 6, true) | 0x0800, true);
+          var nl = dv.getUint16(i + 26, true), el = dv.getUint16(i + 28, true), cs = dv.getUint32(i + 18, true);
+          i = i + 30 + nl + el + cs;
+          continue;
+        }
+        if (u[i] === 0x50 && u[i + 1] === 0x4b && u[i + 2] === 0x01 && u[i + 3] === 0x02) {
+          dv.setUint16(i + 8, dv.getUint16(i + 8, true) | 0x0800, true);
+          var a = dv.getUint16(i + 28, true), b = dv.getUint16(i + 30, true), c = dv.getUint16(i + 32, true);
+          i = i + 46 + a + b + c;
+          continue;
+        }
+        i++;
+      }
+      return new Blob([u], { type: 'application/zip' });
+    });
+  }
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
@@ -19,6 +44,7 @@
   var drop = T.$('#drop'), input = T.$('#file'), panel = T.$('#panel');
   var info = T.$('#fileinfo'), runBtn = T.$('#run'), resetBtn = T.$('#reset');
   var modeSel = T.$('#mode'), rangeEl = T.$('#range'), nameEl = T.$('#outname');
+  var NAME_DEFAULT = nameEl ? nameEl.value : '';
   var doc = null, bytes = null, count = 0, name = '', busy = false;
 
   function parseRange(text, total) {
@@ -52,12 +78,13 @@
     }).then(function (d) {
       doc = d; count = d.numPages;
       name = file.name.replace(/\.pdf$/i, '') || 'document';
+      if (nameEl && nameEl.value === NAME_DEFAULT) nameEl.value = name + '-text';
       panel.hidden = false;
       info.innerHTML = tr('info.file', { name: bdi(file.name), pages: bdi(count), size: bdi(T.humanBytes(file.size)) });
       T.status('', '');
-    }).catch(function () {
+    }).catch(function (err) {
       panel.hidden = true; doc = null; bytes = null;
-      T.status('err', tr('status.badfile'));
+      T.status('err', T.pdfFail(err));
     });
   }
 
@@ -121,17 +148,18 @@
         var files = texts.map(function (t) {
           return { name: base + '-p' + (t.index + 1) + '.txt', data: new TextEncoder().encode(t.text + '\n') };
         });
-        var zip = T.zip(files);
         var zn = base + '-text.zip';
-        T.status('ok', tr('status.done'));
-        T.result('<h2>' + tr('result.title') + '</h2><p class="big">' + tr('result.zip', { name: bdi(zn), files: bdi(files.length), size: bdi(T.humanBytes(zip.size)) }) + '</p>' +
-          '<div class="row"><button class="btn btn-primary" type="button" id="dlz">' + tr('result.downloadZip') + '</button></div>' + note);
-        T.$('#dlz').addEventListener('click', function () { T.download(zip, zn); });
+        zipUtf8(T.zip(files)).then(function (zip) {
+          T.status('ok', tr('status.done'));
+          T.result('<h2>' + tr('result.title') + '</h2><p class="big">' + tr('result.zip', { name: bdi(zn), files: bdi(files.length), size: bdi(T.humanBytes(zip.size)) }) + '</p>' +
+            '<div class="row"><button class="btn btn-primary" type="button" id="dlz">' + tr('result.downloadZip') + '</button></div>' + note);
+          T.$('#dlz').addEventListener('click', function () { T.download(zip, zn); });
+        });
         return;
       }
 
       var all = texts.map(function (t) {
-        return '--- صفحة ' + (t.index + 1) + ' ---\n' + t.text;
+        return '--- ' + tr('marker.page', { i: t.index + 1 }) + ' ---\n' + t.text;
       }).join('\n\n');
       var bytesOut = new TextEncoder().encode(all + '\n');
       var blob = new Blob([bytesOut], { type: 'text/plain;charset=utf-8' });

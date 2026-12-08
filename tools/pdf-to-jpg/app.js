@@ -13,6 +13,31 @@
     return '<bdi>' + String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</bdi>';
   }
 
+  /* Set the ZIP UTF-8 name flag (bit 11) on every entry, local header and
+     central directory, so Arabic file names do not decode as mojibake in
+     Windows Explorer, Finder or 7-Zip. Harmless once shell.js does it itself. */
+  function zipUtf8(blob) {
+    return blob.arrayBuffer().then(function (ab) {
+      var u = new Uint8Array(ab), dv = new DataView(ab), i = 0, guard = 0;
+      while (i + 4 <= u.length && guard++ < 200000) {
+        if (u[i] === 0x50 && u[i + 1] === 0x4b && u[i + 2] === 0x03 && u[i + 3] === 0x04) {
+          dv.setUint16(i + 6, dv.getUint16(i + 6, true) | 0x0800, true);
+          var nl = dv.getUint16(i + 26, true), el = dv.getUint16(i + 28, true), cs = dv.getUint32(i + 18, true);
+          i = i + 30 + nl + el + cs;
+          continue;
+        }
+        if (u[i] === 0x50 && u[i + 1] === 0x4b && u[i + 2] === 0x01 && u[i + 3] === 0x02) {
+          dv.setUint16(i + 8, dv.getUint16(i + 8, true) | 0x0800, true);
+          var a = dv.getUint16(i + 28, true), b = dv.getUint16(i + 30, true), c = dv.getUint16(i + 32, true);
+          i = i + 46 + a + b + c;
+          continue;
+        }
+        i++;
+      }
+      return new Blob([u], { type: 'application/zip' });
+    });
+  }
+
   var drop = T.$('#drop'), input = T.$('#file'), panel = T.$('#panel');
   var info = T.$('#fileinfo'), runBtn = T.$('#run'), resetBtn = T.$('#reset');
   var fmt = T.$('#format'), dpiSel = T.$('#dpi'), quality = T.$('#quality');
@@ -53,10 +78,11 @@
       doc = d; pageCount = d.numPages;
       panel.hidden = false;
       info.innerHTML = tr('info.file', { name: bdi(file.name), pages: bdi(pageCount), size: bdi(T.humanBytes(file.size)) });
+      if (nameEl && nameEl.value === 'page') nameEl.value = file.name.replace(/\.(pdf|jpe?g|png)$/i, '') || 'page';
       T.status('', '');
-    }).catch(function () {
+    }).catch(function (err) {
       doc = null; panel.hidden = true;
-      T.status('err', tr('status.badfile'));
+      T.status('err', T.pdfFail(err));
     });
   }
 
@@ -135,12 +161,13 @@
           '<div class="row"><button class="btn btn-primary" type="button" id="dl">' + tr('result.download') + '</button></div>');
         T.$('#dl').addEventListener('click', function () { T.download(one, out[0].name); });
       } else {
-        var zip = T.zip(out);
         var zn = base + '-images.zip';
-        T.status('ok', tr('status.done'));
-        T.result('<h2>' + tr('result.title') + '</h2><p class="big">' + tr('result.zip', { name: bdi(zn), files: bdi(out.length), size: bdi(T.humanBytes(zip.size)) }) + '</p>' +
-          '<div class="row"><button class="btn btn-primary" type="button" id="dlz">' + tr('result.downloadZip') + '</button></div>');
-        T.$('#dlz').addEventListener('click', function () { T.download(zip, zn); });
+        zipUtf8(T.zip(out)).then(function (zip) {
+          T.status('ok', tr('status.done'));
+          T.result('<h2>' + tr('result.title') + '</h2><p class="big">' + tr('result.zip', { name: bdi(zn), files: bdi(out.length), size: bdi(T.humanBytes(zip.size)) }) + '</p>' +
+            '<div class="row"><button class="btn btn-primary" type="button" id="dlz">' + tr('result.downloadZip') + '</button></div>');
+          T.$('#dlz').addEventListener('click', function () { T.download(zip, zn); });
+        });
       }
     }
 

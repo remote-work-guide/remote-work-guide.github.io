@@ -17,6 +17,7 @@
   var info = T.$('#fileinfo'), runBtn = T.$('#run'), resetBtn = T.$('#reset');
   var posSel = T.$('#pos'), fmtSel = T.$('#fmt'), startEl = T.$('#start');
   var sizeSel = T.$('#size'), skipEl = T.$('#skip'), rangeEl = T.$('#range'), nameEl = T.$('#outname');
+  var NAME_DEFAULT = nameEl ? nameEl.value : '';
   var bytes = null, count = 0, name = '', busy = false;
 
   function parseRange(text, total) {
@@ -48,12 +49,13 @@
     }).then(function (doc) {
       count = doc.getPageCount();
       name = file.name.replace(/\.pdf$/i, '') || 'document';
+      if (nameEl && nameEl.value === NAME_DEFAULT) nameEl.value = name + '-numbered';
       panel.hidden = false;
       info.innerHTML = tr('info.file', { name: bdi(file.name), pages: bdi(count), size: bdi(T.humanBytes(file.size)) });
       T.status('', '');
-    }).catch(function () {
+    }).catch(function (err) {
       panel.hidden = true; bytes = null;
-      T.status('err', tr('status.badfile'));
+      T.status('err', T.pdfFail(err));
     });
   }
 

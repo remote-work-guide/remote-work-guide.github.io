@@ -103,7 +103,7 @@
       T.status('', '');
     }).catch(function (err) {
       var m = String(err && (err.message || err));
-      T.status('err', /encrypt/i.test(m) ? tr('status.encrypted') : tr('status.broken'));
+      T.status('err', T.pdfFail(err));
       srcBytes = null;
     });
   }

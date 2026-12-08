@@ -26,6 +26,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://remote-work-guide.github.io/tools/annotate-pdf/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://remote-work-guide.github.io/tools/bookmark-pdf/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://remote-work-guide.github.io/tools/change-pdf-page-size/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://remote-work-guide.github.io/tools/compare-pdf/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://remote-work-guide.github.io/tools/compress-image/</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.9</priority>
@@ -36,7 +56,17 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://remote-work-guide.github.io/tools/create-pdf-booklet/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://remote-work-guide.github.io/tools/crop-pdf/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://remote-work-guide.github.io/tools/extract-images/</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.9</priority>
   </url>
@@ -61,7 +91,17 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://remote-work-guide.github.io/tools/invert-pdf/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://remote-work-guide.github.io/tools/merge-pdf/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://remote-work-guide.github.io/tools/n-up-pdf/</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.9</priority>
   </url>
@@ -71,12 +111,67 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://remote-work-guide.github.io/tools/pdf-to-excel/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://remote-work-guide.github.io/tools/pdf-to-grayscale/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://remote-work-guide.github.io/tools/pdf-to-jpg/</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://remote-work-guide.github.io/tools/pdf-to-png/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://remote-work-guide.github.io/tools/pdf-to-powerpoint/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://remote-work-guide.github.io/tools/pdf-to-text/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://remote-work-guide.github.io/tools/pdf-to-tiff/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://remote-work-guide.github.io/tools/pdf-to-word/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://remote-work-guide.github.io/tools/print-pdf-as-poster/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://remote-work-guide.github.io/tools/rasterize-pdf/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://remote-work-guide.github.io/tools/rearrange-pdf/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://remote-work-guide.github.io/tools/redact-pdf/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://remote-work-guide.github.io/tools/remove-pdf-metadata/</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.9</priority>
   </url>
@@ -92,6 +187,11 @@
   </url>
   <url>
     <loc>https://remote-work-guide.github.io/tools/rotate-pdf/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://remote-work-guide.github.io/tools/search-pdf/</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.9</priority>
   </url>

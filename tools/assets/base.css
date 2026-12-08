@@ -90,7 +90,7 @@ h3{font-size:16.5px;line-height:1.5;font-weight:600;margin:var(--s5) 0 var(--s2)
 .file + .file{border-top:1px solid var(--line-2)}
 .file .idx{font-size:12px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;min-width:1.6em}
 .file .name{display:block;font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.file .sub{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
+.file .sub{display:block;font-size:12.5px;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .file .meta{flex:1 1 auto;min-width:0}
 .file .thumb{width:34px;height:44px;object-fit:cover;border:1px solid var(--line);border-radius:var(--r-xs);flex:0 0 auto}
 .icon-btn{
@@ -165,6 +165,8 @@ button.big,.btn.big{font-size:15px;padding:13px 20px}
 .faq dd{margin:var(--s1) 0 0;color:var(--ink-2);font-size:15px;line-height:1.75}
 
 /* ---- hub tool list --------------------------------------------------- */
+.grp{font-size:14px;font-weight:600;color:var(--muted);margin:var(--s5) 0 var(--s2);letter-spacing:.01em}
+.grp:first-child{margin-top:0}
 .tool-list{list-style:none;padding:0;margin:0 0 var(--s6);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .tool-list li + li{border-top:1px solid var(--line-2)}
 .tool-list a{display:flex;align-items:center;gap:var(--s4);padding:var(--s4) var(--s4);text-decoration:none;color:var(--ink);background:var(--bg);transition:background .12s}

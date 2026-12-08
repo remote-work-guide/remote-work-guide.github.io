@@ -199,7 +199,7 @@
     }).catch(function (err) {
       var m = String(err && (err.message || err));
       panel.hidden = true;
-      T.status('err', /encrypt/i.test(m) ? tr('status.encrypted') : tr('status.broken'));
+      T.status('err', T.pdfFail(err));
     });
   }
 

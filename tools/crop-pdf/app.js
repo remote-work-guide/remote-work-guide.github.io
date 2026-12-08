@@ -17,6 +17,7 @@
   var drop = T.$('#drop'), input = T.$('#file'), panel = T.$('#panel');
   var info = T.$('#fileinfo'), runBtn = T.$('#run'), resetBtn = T.$('#reset');
   var modeSel = T.$('#mode'), rangeEl = T.$('#range'), nameEl = T.$('#outname');
+  var NAME_DEFAULT = nameEl ? nameEl.value : '';
   var bytes = null, count = 0, name = '', busy = false, doc = null;
 
   function showManual() {
@@ -57,12 +58,13 @@
     }).then(function (d) {
       doc = d; count = d.numPages;
       name = file.name.replace(/\.pdf$/i, '') || 'document';
+      if (nameEl && nameEl.value === NAME_DEFAULT) nameEl.value = name + '-cropped';
       panel.hidden = false;
       info.innerHTML = tr('info.file', { name: bdi(file.name), pages: bdi(count), size: bdi(T.humanBytes(file.size)) });
       T.status('', '');
-    }).catch(function () {
+    }).catch(function (err) {
       panel.hidden = true; doc = null; bytes = null;
-      T.status('err', tr('status.badfile'));
+      T.status('err', T.pdfFail(err));
     });
   }
 

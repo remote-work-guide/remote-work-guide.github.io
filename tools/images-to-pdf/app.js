@@ -374,7 +374,7 @@
       T.progress(null);
       var msg = String(err && (err.message || err));
       if (/memory|allocation/i.test(msg)) T.status('err', tr('status.memory'));
-      else T.status('err', tr('status.failed', { err: msg }));
+      else T.status('err', T.pdfFail(err, 'build'));
     } finally {
       busy = false;
       refresh();

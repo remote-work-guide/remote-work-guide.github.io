@@ -163,6 +163,23 @@
   };
   var RETRY_LABEL = { ar: 'جرّب تاني', en: 'Try again' };
 
+  /* One place decides what a failed load says, so no engine text ever reaches
+     the page and a locked file is never called broken. */
+  var PDF_FAIL = {
+    encrypted: { ar: 'الملف ده محمي بكلمة سر. افتحه الأول في قارئ PDF وشيل الحماية، وبعدين جرّب تاني.',
+                 en: 'This PDF is password-protected. Unlock it first in a PDF reader, then try again.' },
+    broken: { ar: 'الملف تالف أو مش PDF صالح.',
+              en: 'That file is not a valid PDF.' },
+    build: { ar: 'حصلت مشكلة وإحنا بنجهّز الملف. جرّب تاني، ولو الملف كبير جرّب على دفعات أصغر.',
+             en: 'Something went wrong while building the file. Try again, or use smaller batches if the file is large.' }
+  };
+  function pdfFail(err, kind) {
+    var m = String((err && (err.message || err)) || '');
+    var which = kind === 'build' ? 'build'
+      : (/encrypt|password|passphrase/i.test(m) ? 'encrypted' : 'broken');
+    return PDF_FAIL[which][state.lang] || PDF_FAIL[which].ar;
+  }
+
   function showLibNotice(box) {
     box.innerHTML = '';
     var div = document.createElement('div');
@@ -275,6 +292,6 @@
     $: $, $$: $$, t: t, init: init, lang: function () { return state.lang; },
     applyLang: applyLang, humanBytes: humanBytes, icon: icon, download: download,
     readArrayBuffer: readArrayBuffer, readDataURL: readDataURL, loadImage: loadImage,
-    dropzone: dropzone, status: status, progress: progress, result: result, clearResult: clearResult, zip: zipStore, safeName: safeName
+    dropzone: dropzone, status: status, progress: progress, result: result, clearResult: clearResult, zip: zipStore, safeName: safeName, pdfFail: pdfFail
   };
 })();

@@ -15,6 +15,11 @@
   function bdi(s) {
     return '<bdi>' + esc(s) + '</bdi>';
   }
+  function pretty(s) {
+    return String(s).replace(/\((https?:\/\/[^)\s]+)\)/g, function (m, u) {
+      try { return '(' + new URL(u).hostname.replace(/^www\./, '') + ')'; } catch (e) { return m; }
+    });
+  }
 
   var drop = T.$('#drop'), input = T.$('#file'), panel = T.$('#panel');
   var runBtn = T.$('#run'), resetBtn = T.$('#reset');
@@ -26,9 +31,12 @@
     T.readArrayBuffer(f).then(function (buf) {
       bytes = new Uint8Array(buf);
       file = f;
-      panel.hidden = false;
-    }).catch(function () {
-      panel.hidden = true; T.status('err', tr('status.badfile'));
+      return PDFLib.PDFDocument.load(bytes.slice(), { updateMetadata: false }).then(function () {
+        panel.hidden = false;
+      });
+    }).catch(function (err) {
+      panel.hidden = true; bytes = null; file = null;
+      T.status('err', T.pdfFail(err));
     });
   }
 
@@ -74,11 +82,11 @@
         [tr('row.size'), bdi(T.humanBytes(file.size))],
         [tr('row.pages'), bdi(pages.length)],
         [tr('row.sizes'), sizeList || esc(tr('val.none'))],
-        [tr('row.title'), doc.getTitle() ? bdi(doc.getTitle()) : esc(tr('val.none'))],
-        [tr('row.author'), doc.getAuthor() ? bdi(doc.getAuthor()) : esc(tr('val.none'))],
-        [tr('row.subject'), doc.getSubject() ? bdi(doc.getSubject()) : esc(tr('val.none'))],
-        [tr('row.creator'), doc.getCreator() ? bdi(doc.getCreator()) : esc(tr('val.none'))],
-        [tr('row.producer'), doc.getProducer() ? bdi(doc.getProducer()) : esc(tr('val.none'))],
+        [tr('row.title'), doc.getTitle() ? bdi(pretty(doc.getTitle())) : esc(tr('val.none'))],
+        [tr('row.author'), doc.getAuthor() ? bdi(pretty(doc.getAuthor())) : esc(tr('val.none'))],
+        [tr('row.subject'), doc.getSubject() ? bdi(pretty(doc.getSubject())) : esc(tr('val.none'))],
+        [tr('row.creator'), doc.getCreator() ? bdi(pretty(doc.getCreator())) : esc(tr('val.none'))],
+        [tr('row.producer'), doc.getProducer() ? bdi(pretty(doc.getProducer())) : esc(tr('val.none'))],
         [tr('row.created'), doc.getCreationDate() ? bdi(dateStr(doc.getCreationDate())) : esc(tr('val.none'))],
         [tr('row.modified'), doc.getModificationDate() ? bdi(dateStr(doc.getModificationDate())) : esc(tr('val.none'))],
         [tr('row.fields'), fields ? bdi(fields) : esc(tr('val.none'))],
@@ -93,7 +101,7 @@
     }).catch(function (err) {
       T.progress(null);
       var msg = String(err && (err.message || err));
-      T.status('err', /encrypt/i.test(msg) ? tr('status.enc') : tr('status.failed', { err: msg }));
+      T.status('err', T.pdfFail(err));
     }).then(function () { busy = false; runBtn.disabled = false; });
   }
 
