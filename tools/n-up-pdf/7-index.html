@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحات متعددة في ورقة واحدة — مجانًا وبدون رفع</title>
+<meta name="description" content="حطّ صفحتين أو أربعة أو ستة أو تسعة صفحات PDF في ورقة واحدة للطباعة، جوه المتصفح وبدون رفع.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/n-up-pdf/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="صفحات متعددة في ورقة واحدة">
+<meta property="og:description" content="حطّ صفحتين أو أربعة أو ستة أو تسعة صفحات PDF في ورقة واحدة للطباعة، جوه المتصفح وبدون رفع.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/n-up-pdf/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.field select{max-width:none}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "صفحات متعددة في ورقة واحدة",
+   "url": "https://remote-work-guide.github.io/tools/n-up-pdf/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "حطّ صفحتين أو أربعة أو ستة أو تسعة صفحات PDF في ورقة واحدة للطباعة، جوه المتصفح وبدون رفع."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ده بيقلل الحجم؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "الحجم بيقل غالبًا لأن الورق أقل، لكن مش مضمون. لو الحجم هو الهدف استخدم أداة الضغط."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "الصفحات هتطلع بجودة أقل؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ، الصفحات بتتنقل زي ما هي. التصغير بصري بس."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ينفع أطبع على الوشين؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، الأداة بتعمل الملف بس وإعدادات الطابعة عندك هي اللي بتحدد الطباعة على الوشين."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "لو عدد الصفحات مش متساوي؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "آخر ورقة بتفضل فيها صفحات أقل، والباقي بيبقى فاضي."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">صفحات متعددة في ورقة واحدة</h1>
+    <p class="lede" data-i18n="lede">حطّ كذا صفحة على ورقة واحدة عشان تطبع وتوفّر ورق. الصفحات بتفضل نص، مش صور، فالجودة ما بتقلش.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.paper">يوفّر ورق</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">الأداة</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="opts">
+          <div class="field">
+            <label for="per" data-i18n="opt.per">كام صفحة في الورقة</label>
+            <select id="per">
+              <option value="2" selected data-i18n="per.2">2 في الصفحة</option>
+              <option value="4" data-i18n="per.4">4 في الصفحة</option>
+              <option value="6" data-i18n="per.6">6 في الصفحة</option>
+              <option value="9" data-i18n="per.9">9 في الصفحة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="paper" data-i18n="opt.paper">مقاس الورق</label>
+            <select id="paper">
+              <option value="a4" selected data-i18n="paper.a4">A4</option>
+              <option value="letter" data-i18n="paper.letter">Letter</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="outname" data-i18n="opt.name">اسم الملف الناتج</label>
+            <input id="outname" type="text" value="" placeholder="document-2up" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">رتّب ونزّل</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">الترتيب من الشمال لليمين ومن فوق لتحت. الصفحات بتفضل زي ما هي، الأداة بترتّب مكانها بس.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> اسحب PDF أو اختاره.</li>
+        <li><strong>اختار كام صفحة في الورقة ومقاس الورق.</strong> 2 و6 و9 بتطلع بالعرض، و4 بالطول.</li>
+        <li><strong>نزّل.</strong> ملف جديد، كل ورقة فيه فيها الصفحات اللي اختارتها.</li>
+      </ol>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>الصفحات بتتنقل جوه المتصفح من ملف لملف، والناتج بيتنزّل عندك. مفيش رفع ولا طلب شبكة.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>ما بتصغّرش النص.</strong> الصفحة بتتصغّر بصريًا، فالنص الصغير جدًا ممكن يبقى مش مقروء على ورق A4.</li>
+        <li><strong>ما بتعملش تجليد أو كتيّب.</strong> الترتيب عادي، مش ترتيب كتيّب مطبوع على الوشين.</li>
+        <li><strong>ما بتضيفش علامات قص</strong> ولا أرقام صفحات جديدة.</li>
+        <li><strong>ما بتشيلش هوامش الصفحة الأصلية</strong>؛ لو الصفحة فيها هامش كبير، هيفضل موجود.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>ده بيقلل الحجم؟</summary><div class="a"><p>الحجم بيقل غالبًا لأن الورق أقل، لكن مش مضمون. لو الحجم هو الهدف استخدم أداة الضغط.</p></div></details><details><summary>الصفحات هتطلع بجودة أقل؟</summary><div class="a"><p>لأ، الصفحات بتتنقل زي ما هي. التصغير بصري بس.</p></div></details><details><summary>ينفع أطبع على الوشين؟</summary><div class="a"><p>أيوه، الأداة بتعمل الملف بس وإعدادات الطابعة عندك هي اللي بتحدد الطباعة على الوشين.</p></div></details><details><summary>لو عدد الصفحات مش متساوي؟</summary><div class="a"><p>آخر ورقة بتفضل فيها صفحات أقل، والباقي بيبقى فاضي.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> Drop a PDF or pick one.</li>
+        <li><strong>Pick pages per sheet and paper size.</strong> 2, 6 and 9 come out landscape; 4 is portrait.</li>
+        <li><strong>Download.</strong> A new file, one sheet per group of pages.</li>
+      </ol>
+      <h2>Why the file stays on your device</h2>
+      <p>Pages are moved from one document to another inside the browser and the result is downloaded to you. Nothing is uploaded and no network request is made.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>It does not shrink the text.</strong> The page is scaled down visually, so very small print can become hard to read on A4.</li>
+        <li><strong>It does not make a booklet.</strong> Order is plain, not a folded booklet with imposition.</li>
+        <li><strong>It adds no crop marks</strong> and no new page numbers.</li>
+        <li><strong>It does not trim the original margins</strong>; a wide margin on the source page stays there.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>Does it make the file smaller?</summary><div class="a"><p>Usually yes, because there are fewer pages, but not always. For size, use the compress tool.</p></div></details><details><summary>Do pages lose quality?</summary><div class="a"><p>No, pages are copied as they are. The scaling is visual only.</p></div></details><details><summary>Can I print double-sided?</summary><div class="a"><p>Yes. The tool only builds the file; your printer settings decide double-sided printing.</p></div></details><details><summary>What if the page count does not divide evenly?</summary><div class="a"><p>The last sheet holds the remaining pages and the rest of it stays empty.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../rearrange-pdf/"><span data-i18n="rel1.t">ترتيب صفحات PDF</span><span data-i18n="rel1.d">قدّم وأخّر الصفحات</span></a></li>
+        <li><a href="../rotate-pdf/"><span data-i18n="rel2.t">تدوير PDF</span><span data-i18n="rel2.d">لف الصفحات المقلوبة</span></a></li>
+        <li><a href="../merge-pdf/"><span data-i18n="rel3.t">دمج ملفات PDF</span><span data-i18n="rel3.d">ملف واحد من كذا ملف</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنفتح الملف…","en":"Opening the file…"},"status.working":{"ar":"بنجهّز…","en":"Working…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح.","en":"That file is not a valid PDF."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"tool.heading":{"ar":"الأداة","en":"Tool"},"opt.per":{"ar":"كام صفحة في الورقة","en":"Pages per sheet"},"per.2":{"ar":"2 في الصفحة","en":"2 per sheet"},"per.4":{"ar":"4 في الصفحة","en":"4 per sheet"},"per.6":{"ar":"6 في الصفحة","en":"6 per sheet"},"per.9":{"ar":"9 في الصفحة","en":"9 per sheet"},"opt.paper":{"ar":"مقاس الورق","en":"Paper size"},"paper.a4":{"ar":"A4","en":"A4"},"paper.letter":{"ar":"Letter","en":"Letter"},"run":{"ar":"رتّب ونزّل","en":"Lay out and download"},"status.sheet":{"ar":"بنرتّب الورقة {i} من {n}…","en":"Laying out sheet {i} of {n}…"},"h1":{"ar":"صفحات متعددة في ورقة واحدة","en":"Multiple pages per sheet"},"lede":{"ar":"حطّ كذا صفحة على ورقة واحدة عشان تطبع وتوفّر ورق. الصفحات بتفضل نص، مش صور، فالجودة ما بتقلش.","en":"Put several pages on one sheet to save paper when printing. Pages stay as text, not pictures, so nothing is degraded."},"chip.paper":{"ar":"يوفّر ورق","en":"Saves paper"},"hint":{"ar":"الترتيب من الشمال لليمين ومن فوق لتحت. الصفحات بتفضل زي ما هي، الأداة بترتّب مكانها بس.","en":"Order runs left to right, top to bottom. Pages are kept as they are; only their place on the sheet changes."},"title":{"ar":"صفحات متعددة في ورقة واحدة","en":"Multiple pages per sheet"},"desc":{"ar":"رتّب 2 أو 4 أو 6 أو 9 صفحات PDF على ورقة واحدة للطباعة، بدون رفع.","en":"Lay 2, 4, 6 or 9 PDF pages out on one sheet for printing, no upload."},"related1":{"ar":"ترتيب صفحات PDF","en":"Rearrange pages"},"related2":{"ar":"تدوير PDF","en":"Rotate PDF"},"meta.title":{"ar":"صفحات متعددة في ورقة واحدة","en":"Multiple pages per sheet"},"meta.description":{"ar":"حطّ صفحتين أو أربعة أو ستة أو تسعة صفحات PDF في ورقة واحدة للطباعة، جوه المتصفح وبدون رفع.","en":"Put 2, 4, 6 or 9 PDF pages on one sheet for printing, in your browser with no upload."},"rel1.t":{"ar":"ترتيب صفحات PDF","en":"Rearrange pages"},"rel1.d":{"ar":"قدّم وأخّر الصفحات","en":"Move pages around"},"rel2.t":{"ar":"تدوير PDF","en":"Rotate PDF"},"rel2.d":{"ar":"لف الصفحات المقلوبة","en":"Turn pages the right way up"},"rel3.t":{"ar":"دمج ملفات PDF","en":"Merge PDF"},"rel3.d":{"ar":"ملف واحد من كذا ملف","en":"One file from several"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
