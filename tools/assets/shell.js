@@ -74,7 +74,17 @@
     return (v >= 100 ? Math.round(v) : v.toFixed(v >= 10 ? 1 : 2)) + ' ' + units[i];
   }
 
+  function safeName(name) {
+    var s = String(name == null ? '' : name)
+      .replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '-')
+      .replace(/\s+/g, ' ')
+      .replace(/^[.\s-]+|[.\s-]+$/g, '')
+      .slice(0, 96);
+    return s || 'download';
+  }
+
   function download(blob, filename) {
+    filename = safeName(filename);
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
@@ -140,11 +150,40 @@
     });
   }
 
+  /* A library that never arrived is not a broken file. pdf-lib is 202 KB and has
+     to download before any PDF tool works, so a flaky connection is the most
+     common way a first-time visitor meets it. */
+  function libMissing() {
+    if (document.querySelector('script[src*="pdf-lib"]') && !window.PDFLib) return 'pdf-lib';
+    return null;
+  }
+  var LIB_MSG = {
+    ar: 'الأداة نفسها ما اتحمّلتش: مكتبة الـPDF ما وصلتش من الشبكة، وده مش عيب في ملفك. اتأكد من الاتصال وجرّب تاني.',
+    en: 'The tool itself did not load: the PDF library did not arrive over the network, and that is not a problem with your file. Check your connection and try again.'
+  };
+  var RETRY_LABEL = { ar: 'جرّب تاني', en: 'Try again' };
+
+  function showLibNotice(box) {
+    box.innerHTML = '';
+    var div = document.createElement('div');
+    div.className = 'msg err';
+    div.textContent = LIB_MSG[state.lang] || LIB_MSG.ar;
+    box.appendChild(div);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-ghost';
+    btn.style.marginTop = '10px';
+    btn.textContent = RETRY_LABEL[state.lang] || RETRY_LABEL.ar;
+    btn.addEventListener('click', function () { location.reload(); });
+    box.appendChild(btn);
+  }
+
   function status(type, text) {
     var box = $('#status');
     if (!box) return;
     box.innerHTML = '';
     if (!text) return;
+    if (type === 'err' && libMissing()) { showLibNotice(box); return; }
     var div = document.createElement('div');
     div.className = 'msg ' + (type || 'info');
     div.textContent = text;
@@ -180,6 +219,9 @@
     });
     var y = $('#year');
     if (y) y.textContent = String(new Date().getFullYear());
+    /* Tell the visitor straight away, before they pick a file. */
+    var sb = $('#status');
+    if (sb && libMissing()) showLibNotice(sb);
   }
 
 
@@ -207,14 +249,14 @@
       var nameBytes = enc.encode(f.name);
       var crc = crc32(f.data);
       var lh = new DataView(new ArrayBuffer(30));
-      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0, true);
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); /* bit 11: names are UTF-8 */
       lh.setUint16(8, 0, true); lh.setUint16(10, 0, true); lh.setUint16(12, 0x21, true);
       lh.setUint32(14, crc, true); lh.setUint32(18, f.data.length, true); lh.setUint32(22, f.data.length, true);
       lh.setUint16(26, nameBytes.length, true); lh.setUint16(28, 0, true);
       parts.push(new Uint8Array(lh.buffer), nameBytes, f.data);
       var cd = new DataView(new ArrayBuffer(46));
       cd.setUint32(0, 0x02014b50, true); cd.setUint16(4, 20, true); cd.setUint16(6, 20, true);
-      cd.setUint16(8, 0, true); cd.setUint16(10, 0, true); cd.setUint16(12, 0, true); cd.setUint16(14, 0x21, true);
+      cd.setUint16(8, 0x0800, true); /* bit 11: names are UTF-8 */ cd.setUint16(10, 0, true); cd.setUint16(12, 0, true); cd.setUint16(14, 0x21, true);
       cd.setUint32(16, crc, true); cd.setUint32(20, f.data.length, true); cd.setUint32(24, f.data.length, true);
       cd.setUint16(28, nameBytes.length, true); cd.setUint16(30, 0, true); cd.setUint16(32, 0, true);
       cd.setUint16(34, 0, true); cd.setUint16(36, 0, true); cd.setUint32(38, 0, true); cd.setUint32(42, offset, true);
@@ -233,6 +275,6 @@
     $: $, $$: $$, t: t, init: init, lang: function () { return state.lang; },
     applyLang: applyLang, humanBytes: humanBytes, icon: icon, download: download,
     readArrayBuffer: readArrayBuffer, readDataURL: readDataURL, loadImage: loadImage,
-    dropzone: dropzone, status: status, progress: progress, result: result, clearResult: clearResult, zip: zipStore
+    dropzone: dropzone, status: status, progress: progress, result: result, clearResult: clearResult, zip: zipStore, safeName: safeName
   };
 })();

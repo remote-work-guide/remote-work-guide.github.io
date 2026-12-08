@@ -60,6 +60,7 @@
     'file.remove': { ar: 'شيل الصورة', en: 'Remove image' },
     'status.reading': { ar: 'بنقرا الصور…', en: 'Reading images…' },
     'status.working': { ar: 'بنضغط…', en: 'Compressing…' },
+    'status.unsupported': { ar: 'الملفات دي مش من نوع نقدر نقراه: {names}. المسموح JPG وPNG وWEBP. صور iPhone (HEIC) صدّرها من تطبيق Photos كـJPG الأول، وملفات GIF حوّلها لصورة ثابتة.', en: 'We cannot read: {names}. Allowed are JPG, PNG and WEBP. iPhone photos (HEIC) need exporting as JPG from the Photos app first, and GIFs need converting to a still image.' },
     'status.bad': { ar: 'الصورة «{name}» مش مقروءة في المتصفح ده.', en: '«{name}» cannot be read in this browser.' },
     'status.dupe': { ar: 'الصورة «{name}» مضافة بالفعل.', en: '«{name}» is already in the list.' },
     'status.done': { ar: 'خلصنا. راجع النتايج تحت.', en: 'Done. Check the results below.' },
@@ -154,15 +155,22 @@
 
   function addFiles(files) {
     if (busy) return;
+    var rejected = [];
     var queue = files.filter(function (f) {
-      if (!/^image\/(jpeg|png|webp)$/.test(f.type) && !/\.(jpe?g|png|webp)$/i.test(f.name)) return false;
+      if (!/^image\/(jpeg|png|webp)$/.test(f.type) && !/\.(jpe?g|png|webp)$/i.test(f.name)) {
+        rejected.push(f.name);
+        return false;
+      }
       if (items.some(function (it) { return it.file.name === f.name && it.file.size === f.size; })) {
         T.status('info', tr('status.dupe', { name: f.name }));
         return false;
       }
       return true;
     });
-    if (!queue.length) return;
+    if (!queue.length) {
+      if (rejected.length) T.status('warn', tr('status.unsupported', { names: rejected.join(', ') }));
+      return;
+    }
     T.status('info', tr('status.reading'));
     var bad = [];
     var chain = Promise.resolve();
@@ -179,7 +187,9 @@
     });
     chain.then(function () {
       refresh();
-      if (bad.length) T.status('warn', bad.join(' '));
+      var notes = bad.slice();
+      if (rejected.length) notes.push(tr('status.unsupported', { names: rejected.join(', ') }));
+      if (notes.length) T.status('warn', notes.join(' '));
       else if (items.length) T.status('ok', tr('status.loaded', { files: items.length }));
     });
   }

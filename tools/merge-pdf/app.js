@@ -304,7 +304,8 @@
       var blob = new Blob([bytes], { type: 'application/pdf' });
       lastBlob = blob;
       var total = out.getPageCount();
-      var base = (outname.value || 'merged').replace(/\.pdf$/i, '').trim() || 'merged';
+      var raw = (outname.value || 'merged').replace(/\.pdf$/i, '').trim();
+      var base = raw ? T.safeName(raw) : 'merged';
       var filename = base + '.pdf';
       T.progress(null);
       T.status('ok', tr('status.done'));

@@ -62,6 +62,7 @@
     'status.reading': { ar: 'بنقرا الصور…', en: 'Reading images…' },
     'status.working': { ar: 'بنعمل الـPDF…', en: 'Building the PDF…' },
     'status.dupe': { ar: 'الصورة «{name}» مضافة بالفعل.', en: '«{name}» is already in the list.' },
+    'status.badimg': { ar: '«{name}» مش صورة كاملة: الملف ناقص أو تالف، فمش هنحطه في الـPDF.', en: '"{name}" is not a complete image: the file is truncated or damaged, so it was not added to the PDF.' },
     'status.bad': { ar: 'الصورة «{name}» مش مقروءة في المتصفح ده.', en: '«{name}» cannot be read in this browser.' },
     'status.heic': {
       ar: 'صورة «{name}» بصيغة HEIC من الآيفون، والمتصفح ده مش بيفكها. من إعدادات الكاميرا اختار «أكثر توافقًا» عشان تتخزن JPG، أو حوّلها من تطبيق الصور.',
@@ -141,6 +142,29 @@
     });
   }
 
+  /* A truncated JPEG can still parse far enough for embedJpg to accept it, and
+     then the page comes out grey. Make the browser decode it first. */
+  async function assertDecodes(file) {
+    var url = URL.createObjectURL(file);
+    try {
+      var img = await T.loadImage(url);
+      if (!img.naturalWidth || !img.naturalHeight) throw new Error('badimg');
+    } catch (e) {
+      throw new Error('badimg');
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  /* A truncated JPEG can decode far enough to draw a grey page, so check the
+     file really ends with the JPEG end-of-image marker. */
+  function jpegEndsClean(buf) {
+    var a = new Uint8Array(buf);
+    var i = a.length - 1;
+    while (i > 0 && (a[i] === 0 || a[i] === 0x0A || a[i] === 0x0D || a[i] === 0x20)) i--;
+    return i > 1 && a[i] === 0xD9 && a[i - 1] === 0xFF;
+  }
+
   async function prepare(file) {
     var buf = await T.readArrayBuffer(file);
     var ext = extOf(file.name);
@@ -149,8 +173,10 @@
     var isPng = type === 'image/png' || ext === 'png';
 
     if (isJpeg) {
+      if (!jpegEndsClean(buf)) throw new Error('badimg');
       var o = exifOrientation(buf);
       if (o === 1) {
+        await assertDecodes(file);
         var holder = await PDFLib.PDFDocument.create();
         var jpg = await holder.embedJpg(buf);
         return { buf: buf, w: jpg.width, h: jpg.height, how: 'jpeg' };
@@ -172,7 +198,9 @@
   async function decodeAndEncode(file) {
     var url = URL.createObjectURL(file);
     try {
-      var img = await T.loadImage(url);
+      var img = null;
+      try { img = await T.loadImage(url); } catch (e) { throw new Error('badimg'); }
+      if (!img.naturalWidth || !img.naturalHeight) throw new Error('badimg');
       var canvas = document.createElement('canvas');
       canvas.width = img.naturalWidth || img.width;
       canvas.height = img.naturalHeight || img.height;
@@ -271,9 +299,10 @@
       chain = chain.then(function () {
         return prepare(f).then(function (res) {
           items.push({ file: f, buf: res.buf, w: res.w, h: res.h, how: res.how, thumb: URL.createObjectURL(f) });
-        }).catch(function () {
+        }).catch(function (err) {
           var ext = extOf(f.name);
-          if (ext === 'heic' || ext === 'heif') problems.push(tr('status.heic', { name: f.name }));
+          if (String(err && err.message) === 'badimg') problems.push(tr('status.badimg', { name: f.name }));
+          else if (ext === 'heic' || ext === 'heif') problems.push(tr('status.heic', { name: f.name }));
           else problems.push(tr('status.bad', { name: f.name }));
         });
       });

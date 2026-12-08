@@ -57,6 +57,7 @@
     'status.broken': { ar: 'الملف تالف أو مش PDF صالح.', en: 'The file is damaged or not a valid PDF.' },
     'status.noselect': { ar: 'اختار صفحة واحدة على الأقل.', en: 'Select at least one page.' },
     'status.done': { ar: 'تم.', en: 'Done.' },
+    'status.rangeout': { ar: 'الملف فيه {n} صفحة بس. الصفحات دي مش موجودة فاتخطّت: {list}.', en: 'This file has only {n} pages, so these pages do not exist and were skipped: {list}.' },
     'status.badrange': { ar: 'النطاق مش مفهوم. اكتب زي 1-3, 5, 8-10.', en: 'That range is not clear. Try 1-3, 5, 8-10.' },
     'status.failed': { ar: 'حصلت مشكلة: {err}', en: 'Something went wrong: {err}' },
     'result.title': { ar: 'الملف جاهز', en: 'Your file is ready' },
@@ -224,11 +225,31 @@
       } else ok = false;
     });
     if (!ok) { T.status('warn', tr('status.badrange')); return; }
+    var asked = Object.keys(want).map(Number).sort(function (a, b) { return a - b; });
+    var missing = asked.filter(function (n) { return n < 0 || n >= pages.length; })
+      .map(function (n) { return n + 1; });
     sel = {};
     pages.forEach(function (p) { if (want[p.i]) sel[p.i] = true; });
     render();
+    if (missing.length) {
+      T.status('warn', tr('status.rangeout', { n: pages.length, list: compressNums(missing) }));
+    } else if (!Object.keys(sel).length) {
+      T.status('warn', tr('status.badrange'));
+    }
   });
   modeSel.addEventListener('change', function () { chunkField.hidden = modeSel.value !== 'chunks'; });
+
+  /* 3,4,5,9,10 -> "3-5, 9-10" */
+  function compressNums(nums) {
+    var out = [], i = 0;
+    while (i < nums.length) {
+      var a = nums[i], b = a;
+      while (i + 1 < nums.length && nums[i + 1] === b + 1) { i++; b = nums[i]; }
+      out.push(a === b ? String(a) : a + '-' + b);
+      i++;
+    }
+    return out.join(', ');
+  }
 
   async function buildOne(indices) {
     var out = await PDFLib.PDFDocument.create();

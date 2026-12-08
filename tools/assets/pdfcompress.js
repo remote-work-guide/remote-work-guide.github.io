@@ -36,6 +36,49 @@
     });
   }
 
+  /* Filter can be a name or an array of names. */
+  function filterNames(f) {
+    if (!f) return [];
+    try {
+      if (typeof f.asArray === 'function') return f.asArray().map(function (x) { return String(x); });
+    } catch (e) {}
+    return [String(f)];
+  }
+
+  /* PDF ASCII85 (with ~> end marker, z for four zero bytes). */
+  function ascii85Decode(u8) {
+    var chars = [], i, c;
+    for (i = 0; i < u8.length; i++) {
+      c = u8[i];
+      if (c === 0x7E) break;                       /* ~> */
+      if (c === 0x3C && chars.length === 0 && u8[i + 1] === 0x7E) { i++; continue; }  /* <~ */
+      if (c <= 0x20) continue;                     /* whitespace */
+      chars.push(c);
+    }
+    var out = new Uint8Array(Math.ceil(chars.length * 4 / 5) + 4), o = 0, val = 0, group = 0, k, ch;
+    for (k = 0; k < chars.length; k++) {
+      ch = chars[k];
+      if (ch === 0x7A) {                            /* z */
+        out[o++] = 0; out[o++] = 0; out[o++] = 0; out[o++] = 0;
+        val = 0; group = 0; continue;
+      }
+      val = (val * 85 + (ch - 33)) >>> 0;
+      group++;
+      if (group === 5) {
+        out[o++] = (val >>> 24) & 255; out[o++] = (val >>> 16) & 255;
+        out[o++] = (val >>> 8) & 255; out[o++] = val & 255;
+        val = 0; group = 0;
+      }
+    }
+    if (group) {
+      var pad = 5 - group;
+      for (k = 0; k < pad; k++) val = (val * 85 + 84) >>> 0;
+      var tail = [(val >>> 24) & 255, (val >>> 16) & 255, (val >>> 8) & 255, val & 255];
+      for (k = 0; k < 4 - pad; k++) out[o++] = tail[k];
+    }
+    return out.slice(0, o);
+  }
+
   /* Resolves { bytes, images, total } or { empty: true } when there was nothing to do. */
   function images(bytes, q, onStep) {
     var PDFLib = window.PDFLib;
@@ -52,11 +95,20 @@
         if (!sub || sub.toString() !== '/Image') return;
         var mask = dict.get(PDFLib.PDFName.of('ImageMask'));
         if (mask && mask.toString() === 'true') return;
-        var filt = dict.get(PDFLib.PDFName.of('Filter'));
-        if (!filt || filt.toString() !== '/DCTDecode') return;
+        var fnames = filterNames(dict.get(PDFLib.PDFName.of('Filter')));
+        if (!fnames.length || fnames[fnames.length - 1] !== '/DCTDecode') return;
+        /* A JPEG wrapped in ASCII85 is still a JPEG: scanners and some exporters
+           write it that way. Any other extra filter we leave alone. */
+        if (fnames.length > 2) return;
+        if (fnames.length === 2 && fnames[0] !== '/ASCII85Decode') return;
         var cs = dict.get(PDFLib.PDFName.of('ColorSpace'));
         if (cs && (cs.toString() === '/DeviceCMYK' || cs.toString().indexOf('[') === 0)) return;
-        jobs.push({ ref: ref, dict: dict, bytes: obj.contents });
+        var data = obj.contents;
+        if (fnames.length === 2) {
+          data = ascii85Decode(data);
+          if (data.length < 4 || data[0] !== 0xFF || data[1] !== 0xD8) return;
+        }
+        jobs.push({ ref: ref, dict: dict, bytes: data });
       });
       if (!jobs.length) return { empty: true };
 
@@ -74,6 +126,7 @@
             var nd = job.dict;
             nd.set(PDFLib.PDFName.of('Length'), PDFLib.PDFNumber.of(smaller.length));
             nd.set(PDFLib.PDFName.of('Filter'), PDFLib.PDFName.of('DCTDecode'));
+            try { nd.delete(PDFLib.PDFName.of('DecodeParms')); } catch (e) {}
             ctx.assign(job.ref, PDFLib.PDFRawStream.of(nd, smaller));
             changed++;
           }

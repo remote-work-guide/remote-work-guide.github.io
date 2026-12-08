@@ -34,6 +34,8 @@
     },
     'file.remove': { ar: 'شيل الصورة', en: 'Remove photo' },
     'status.loading': { ar: 'بنحمّل مكتبة فك الترميز…', en: 'Loading the decoder…' },
+    'status.checking': { ar: 'بنقرا الملفات…', en: 'Reading the files…' },
+    'status.badfile': { ar: '«{name}» مش صورة HEIC سليمة. الملف ممكن يكون تالف أو اسمه متغيّر.', en: '«{name}» is not a valid HEIC photo. The file may be damaged or renamed.' },
     'status.working': { ar: 'بنحوّل… {done} من {total}', en: 'Converting… {done} of {total}' },
     'status.done': { ar: 'خلصنا. نزّل الصور من تحت.', en: 'Done. Download the photos below.' },
     'status.loaded': { ar: '{files} صور جاهزة', en: '{files} photos ready' },
@@ -124,9 +126,25 @@
     if (!n) T.status('', '');
   }
 
+  /* A HEIC/HEIF file is an ISO-BMFF box: bytes 4-8 say "ftyp" and 8-12 carry the brand.
+     Checking that here means a renamed PDF or a 0-byte file is refused with a reason
+     instead of being queued as "ready" and failing later. */
+  function looksHeic(f) {
+    if (!f.size) return Promise.resolve(false);
+    return f.slice(0, 12).arrayBuffer().then(function (ab) {
+      var b = new Uint8Array(ab);
+      if (b.length < 12) return false;
+      var tag = String.fromCharCode(b[4], b[5], b[6], b[7]);
+      var brand = String.fromCharCode(b[8], b[9], b[10], b[11]);
+      if (tag !== 'ftyp') return false;
+      return /^(heic|heix|hevc|hevx|heim|heis|hevm|hevs|mif1|msf1|heif)$/.test(brand);
+    }).catch(function () { return false; });
+  }
+
   function addFiles(files) {
     if (busy) return;
-    var added = 0, problems = [];
+    var problems = [];
+    var queue = [];
     files.forEach(function (f) {
       var isHeic = /\.(heic|heif)$/i.test(f.name) || /^image\/hei[cf]$/i.test(f.type || '');
       if (!isHeic) { problems.push(tr('status.notheic', { name: f.name })); return; }
@@ -134,17 +152,29 @@
         problems.push(tr('status.dupe', { name: f.name }));
         return;
       }
-      items.push({ file: f });
-      added++;
+      queue.push(f);
     });
-    refresh();
-    if (problems.length) T.status('warn', problems.join(' '));
-    else if (added) T.status('ok', tr('status.loaded', { files: items.length }));
-    if (added) {
-      T.status('info', tr('status.loading'));
-      loadLib().then(function () { T.status('ok', tr('status.loaded', { files: items.length })); })
-        .catch(function () { T.status('err', tr('status.libfail')); });
+    if (!queue.length) {
+      refresh();
+      if (problems.length) T.status('warn', problems.join(' '));
+      return;
     }
+    T.status('info', tr('status.checking'));
+    Promise.all(queue.map(function (f) {
+      return looksHeic(f).then(function (ok) {
+        if (ok) items.push({ file: f });
+        else problems.push(tr('status.badfile', { name: f.name }));
+      });
+    })).then(function () {
+      refresh();
+      if (problems.length) T.status('warn', problems.join(' '));
+      else if (items.length) T.status('ok', tr('status.loaded', { files: items.length }));
+      if (items.length) {
+        loadLib().then(function () {
+          if (!problems.length) T.status('ok', tr('status.loaded', { files: items.length }));
+        }).catch(function () { T.status('err', tr('status.libfail')); });
+      }
+    });
   }
 
   function outName(name) { return String(name || 'photo').replace(/\.[^.]+$/, '') + '.jpg'; }
