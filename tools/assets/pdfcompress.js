@@ -36,11 +36,20 @@
     });
   }
 
-  /* Filter can be a name or an array of names. */
-  function filterNames(f) {
+  /* Values can be indirect references: resolve them before reading. */
+  function deref(v, ctx) {
+    try {
+      if (v && typeof v.objectNumber === 'number' && ctx && typeof ctx.lookup === 'function') return ctx.lookup(v);
+    } catch (e) {}
+    return v;
+  }
+
+  /* Filter can be a name, an array of names, or a reference to either. */
+  function filterNames(f, ctx) {
+    f = deref(f, ctx);
     if (!f) return [];
     try {
-      if (typeof f.asArray === 'function') return f.asArray().map(function (x) { return String(x); });
+      if (typeof f.asArray === 'function') return f.asArray().map(function (x) { return String(deref(x, ctx)); });
     } catch (e) {}
     return [String(f)];
   }
@@ -91,17 +100,17 @@
         var ref = pair[0], obj = pair[1];
         if (!obj || !obj.dict || !(obj instanceof PDFLib.PDFRawStream)) return;
         var dict = obj.dict;
-        var sub = dict.get(PDFLib.PDFName.of('Subtype'));
+        var sub = deref(dict.get(PDFLib.PDFName.of('Subtype')), ctx);
         if (!sub || sub.toString() !== '/Image') return;
-        var mask = dict.get(PDFLib.PDFName.of('ImageMask'));
+        var mask = deref(dict.get(PDFLib.PDFName.of('ImageMask')), ctx);
         if (mask && mask.toString() === 'true') return;
-        var fnames = filterNames(dict.get(PDFLib.PDFName.of('Filter')));
+        var fnames = filterNames(dict.get(PDFLib.PDFName.of('Filter')), ctx);
         if (!fnames.length || fnames[fnames.length - 1] !== '/DCTDecode') return;
         /* A JPEG wrapped in ASCII85 is still a JPEG: scanners and some exporters
            write it that way. Any other extra filter we leave alone. */
         if (fnames.length > 2) return;
         if (fnames.length === 2 && fnames[0] !== '/ASCII85Decode') return;
-        var cs = dict.get(PDFLib.PDFName.of('ColorSpace'));
+        var cs = deref(dict.get(PDFLib.PDFName.of('ColorSpace')), ctx);
         if (cs && (cs.toString() === '/DeviceCMYK' || cs.toString().indexOf('[') === 0)) return;
         var data = obj.contents;
         if (fnames.length === 2) {
