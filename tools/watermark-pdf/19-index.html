@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إضافة علامة مائية على PDF — مجانًا وبدون رفع</title>
+<meta name="description" content="اكتب علامة مائية زي «DRAFT» أو اسمك على كل صفحات PDF، بشفافية وزاوية وموضع تختارهم، جوه المتصفح وبدون رفع.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/watermark-pdf/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="علامة مائية على PDF">
+<meta property="og:description" content="اكتب علامة مائية زي «DRAFT» أو اسمك على كل صفحات PDF، بشفافية وزاوية وموضع تختارهم، جوه المتصفح وبدون رفع.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/watermark-pdf/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "علامة مائية على PDF",
+   "url": "https://remote-work-guide.github.io/tools/watermark-pdf/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "اكتب علامة مائية زي «DRAFT» أو اسمك على كل صفحات PDF، بشفافية وزاوية وموضع تختارهم، جوه المتصفح وبدون رفع."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "العلامة بتتشال بسهولة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، هي طبقة نص فوق الصفحة. أداة تحرير PDF متقدمة تقدر تشيلها. لو محتاج منع نسخ أو تعديل حقيقي، استخدم كلمة سر أو حجب المحتوى."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ليه مش بيقبل عربي؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "خطوط PDF القياسية اللي بتستخدمها الصفحة مفيهاش حروف عربية. تحميل خط عربي كامل بيكبّر الصفحة بمئات الكيلوبايت، فالأداة بتقول الحد ده بصراحة."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "أقدر أحط العلامة على صفحات معينة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، اكتب نطاق زي 1-3, 5 وسيب المكان فاضي لكل الصفحات."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيغيّر حجم الملف؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "بيزيد شوية بس، لأن النص اللي بيتضاف حجمه صغير جدًا مقارنة بالصور."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">علامة مائية على PDF</h1>
+    <p class="lede" data-i18n="lede">اكتب النص، اختار الشفافية والزاوية، وحُطّ العلامة في نص الصفحة أو مكرّرة على كل صفحة. الملف ما بيطلعش من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.tile">علامة مكرّرة أو في النص</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">أداة العلامة المائية</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="opts">
+          <div class="field full">
+            <label for="text" data-i18n="opt.text">نص العلامة</label>
+            <input id="text" type="text" value="DRAFT" maxlength="40" autocomplete="off" spellcheck="false" dir="ltr">
+          </div>
+          <div class="field">
+            <label for="layout" data-i18n="opt.layout">الموضع</label>
+            <select id="layout">
+              <option value="center" selected data-i18n="layout.center">في نص الصفحة</option>
+              <option value="tile" data-i18n="layout.tile">مكرّرة على الصفحة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="angle" data-i18n="opt.angle">الزاوية</label>
+            <select id="angle">
+              <option value="45" selected>45°</option>
+              <option value="0">0°</option>
+              <option value="-45">-45°</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="opacity" data-i18n="opt.opacity">الشفافية</label>
+            <select id="opacity">
+              <option value="0.08">8%</option>
+              <option value="0.15" selected>15%</option>
+              <option value="0.25">25%</option>
+              <option value="0.45">45%</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="color" data-i18n="opt.color">اللون</label>
+            <select id="color">
+              <option value="gray" selected data-i18n="color.gray">رمادي</option>
+              <option value="red" data-i18n="color.red">أحمر</option>
+              <option value="blue" data-i18n="color.blue">أزرق</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="size" data-i18n="opt.size">حجم الخط</label>
+            <select id="size">
+              <option value="0" selected data-i18n="size.auto">تلقائي حسب عرض الصفحة</option>
+              <option value="24">24 pt</option>
+              <option value="36">36 pt</option>
+              <option value="48">48 pt</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="range" data-i18n="opt.pages">الصفحات</label>
+            <input id="range" type="text" placeholder="1-3, 5" autocomplete="off" spellcheck="false" dir="ltr">
+            <small data-i18n="opt.pages.hint">سيبه فاضي لكل الصفحات. مثال: 1-3, 5</small>
+          </div>
+          <div class="field full">
+            <label for="outname" data-i18n="opt.name">اسم الملف الناتج</label>
+            <input id="outname" type="text" value="watermarked" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">حُطّ العلامة</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">النص بيتكتب بحروف لاتينية وأرقام. الحروف العربية مش مدعومة في خطوط PDF القياسية اللي بتستخدمها الصفحة، فلو كتبت عربي هيطلع مربعات.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> اسحب PDF أو اختاره من جهازك.</li>
+        <li><strong>اكتب العلامة.</strong> النص، والزاوية، والشفافية، واللون، والموضع: في نص الصفحة أو مكرّرة.</li>
+        <li><strong>نزّل.</strong> ملف PDF جديد بالعلامة فوق المحتوى الأصلي، والمحتوى نفسه ما بيتغيّرش.</li>
+      </ol>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>الصفحة ملفات ثابتة بدون سيرفر؛ الكود بيضيف النص على كل صفحة جوه المتصفح والناتج بيتنزّل عندك. مفيش رفع، وتقدر تفصل الإنترنت بعد ما الصفحة تفتح.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>العلامة بتترسم كصورة، مش كنص PDF.</strong> عشان كده العربي شغال، بس حد مش هيقدر يحدد نص العلامة ولا يدوّر عليه جوه الملف.</li>
+        <li><strong>مفيش علامة بصورة أو لوجو</strong> في النسخة دي؛ النص بس.</li>
+        <li><strong>العلامة طبقة فوق الصفحة.</strong> حد يقدر يشيلها بأداة تحرير PDF متقدمة؛ لو محتاج حماية حقيقية، ده شغل تاني (حجب المحتوى نفسه).</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>العلامة بتتشال بسهولة؟</summary><div class="a"><p>أيوه، هي طبقة نص فوق الصفحة. أداة تحرير PDF متقدمة تقدر تشيلها. لو محتاج منع نسخ أو تعديل حقيقي، استخدم كلمة سر أو حجب المحتوى.</p></div></details><details><summary>ليه مش بيقبل عربي؟</summary><div class="a"><p>خطوط PDF القياسية اللي بتستخدمها الصفحة مفيهاش حروف عربية. تحميل خط عربي كامل بيكبّر الصفحة بمئات الكيلوبايت، فالأداة بتقول الحد ده بصراحة.</p></div></details><details><summary>أقدر أحط العلامة على صفحات معينة؟</summary><div class="a"><p>أيوه، اكتب نطاق زي 1-3, 5 وسيب المكان فاضي لكل الصفحات.</p></div></details><details><summary>بيغيّر حجم الملف؟</summary><div class="a"><p>بيزيد شوية بس، لأن النص اللي بيتضاف حجمه صغير جدًا مقارنة بالصور.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> Drop a PDF or pick one.</li>
+        <li><strong>Set the mark.</strong> Text, angle, opacity, colour, and placement: centred or tiled.</li>
+        <li><strong>Download.</strong> A new PDF with the mark over the original content; the content itself is untouched.</li>
+      </ol>
+      <h2>Why your file stays on your device</h2>
+      <p>The page is static with no server; the code draws the text onto each page inside your browser and the result saves to your device. Nothing is uploaded, and it keeps working after you disconnect.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>The mark is drawn as an image, not as PDF text.</strong> That is why Arabic works, but the watermark text cannot be selected or searched in the file.</li>
+        <li><strong>No image or logo watermark</strong> in this version; text only.</li>
+        <li><strong>The mark is a layer over the page.</strong> A full PDF editor can remove it; for real protection you need to redact the content itself.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>Can the watermark be removed?</summary><div class="a"><p>Yes, it is a text layer over the page and a full PDF editor can delete it. For real protection use a password or redact the content.</p></div></details><details><summary>Why is Arabic not accepted?</summary><div class="a"><p>The standard PDF fonts this page uses have no Arabic glyphs. Shipping an Arabic font adds hundreds of kilobytes, so the tool states the limit instead.</p></div></details><details><summary>Can I watermark only some pages?</summary><div class="a"><p>Yes, type a range like 1-3, 5, or leave it empty for every page.</p></div></details><details><summary>Does it change the file size?</summary><div class="a"><p>Only slightly; the added text is tiny next to the images.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../compress-pdf/"><span data-i18n="rel1.t">ضغط ملفات PDF</span><span data-i18n="rel1.d">قلّل الحجم بعد ما تحط العلامة</span></a></li>
+        <li><a href="../merge-pdf/"><span data-i18n="rel2.t">دمج ملفات PDF</span><span data-i18n="rel2.d">اجمع أكتر من PDF في ملف واحد</span></a></li>
+        <li><a href="../pdf-to-jpg/"><span data-i18n="rel3.t">تحويل PDF إلى صور</span><span data-i18n="rel3.d">صورة لكل صفحة بالدقة اللي تختارها</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنفتح الملف…","en":"Opening the file…"},"status.working":{"ar":"بنحط العلامة…","en":"Stamping…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح.","en":"That file is not a valid PDF."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"h1":{"ar":"علامة مائية على PDF","en":"Watermark a PDF"},"lede":{"ar":"اكتب النص، اختار الشفافية والزاوية، وحُطّ العلامة في نص الصفحة أو مكرّرة على كل صفحة. الملف ما بيطلعش من جهازك.","en":"Type the text, set the opacity and angle, and stamp it once in the middle or tiled across the page. The file never leaves your device."},"chip.tile":{"ar":"علامة مكرّرة أو في النص","en":"Tiled or centred"},"tool.heading":{"ar":"أداة العلامة المائية","en":"Watermark tool"},"opt.text":{"ar":"نص العلامة","en":"Watermark text"},"opt.opacity":{"ar":"الشفافية","en":"Opacity"},"opt.size":{"ar":"حجم الخط","en":"Font size"},"opt.angle":{"ar":"الزاوية","en":"Angle"},"opt.layout":{"ar":"الموضع","en":"Placement"},"layout.center":{"ar":"في نص الصفحة","en":"Centred on the page"},"layout.tile":{"ar":"مكرّرة على الصفحة","en":"Tiled across the page"},"opt.color":{"ar":"اللون","en":"Colour"},"color.gray":{"ar":"رمادي","en":"Grey"},"color.red":{"ar":"أحمر","en":"Red"},"color.blue":{"ar":"أزرق","en":"Blue"},"size.auto":{"ar":"تلقائي حسب عرض الصفحة","en":"Automatic from the page width"},"run":{"ar":"حُطّ العلامة","en":"Stamp the watermark"},"hint":{"ar":"النص بيتكتب بحروف لاتينية وأرقام. الحروف العربية مش مدعومة في خطوط PDF القياسية اللي بتستخدمها الصفحة، فلو كتبت عربي هيطلع مربعات.","en":"Text is Latin letters and digits. Arabic glyphs are not in the standard PDF fonts this page uses, so Arabic would come out as boxes."},"warn.empty":{"ar":"اكتب نص العلامة الأول.","en":"Type the watermark text first."},"warn.latin":{"ar":"استخدم حروف لاتينية وأرقام بس في العلامة.","en":"Use Latin letters and digits only in the watermark."},"related.cpdf":{"ar":"ضغط ملفات PDF","en":"Compress PDF"},"related.cpdf.sub":{"ar":"قلّل الحجم بعد ما تحط العلامة","en":"Shrink it after stamping"},"related.merge":{"ar":"دمج ملفات PDF","en":"Merge PDF"},"related.merge.sub":{"ar":"اجمع أكتر من PDF في ملف واحد","en":"Join several PDFs into one"},"related.pdf2jpg":{"ar":"تحويل PDF إلى صور","en":"PDF to images"},"related.pdf2jpg.sub":{"ar":"صورة لكل صفحة بالدقة اللي تختارها","en":"One image per page at the resolution you pick"},"meta.title":{"ar":"إضافة علامة مائية على PDF","en":"Add a watermark to a PDF"},"meta.description":{"ar":"اكتب علامة مائية زي «DRAFT» أو اسمك على كل صفحات PDF، بشفافية وزاوية وموضع تختارهم، جوه المتصفح وبدون رفع.","en":"Stamp a watermark like DRAFT or your name across PDF pages, with the opacity, angle and position you choose, in your browser with no upload."},"rel1.t":{"ar":"ضغط ملفات PDF","en":"Compress PDF"},"rel1.d":{"ar":"قلّل الحجم بعد ما تحط العلامة","en":"Shrink it after stamping"},"rel2.t":{"ar":"دمج ملفات PDF","en":"Merge PDF"},"rel2.d":{"ar":"اجمع أكتر من PDF في ملف واحد","en":"Join several PDFs into one"},"rel3.t":{"ar":"تحويل PDF إلى صور","en":"PDF to images"},"rel3.d":{"ar":"صورة لكل صفحة بالدقة اللي تختارها","en":"One image per page at the resolution you pick"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
