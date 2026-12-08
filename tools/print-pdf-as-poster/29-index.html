@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طباعة PDF كبوستر — مجانًا وبدون رفع</title>
+<meta name="description" content="قسّم صفحات PDF على كذا ورقة A4 أو A3 واطبعها، وبعدين الصقها لبوستر كبير، جوه المتصفح وبدون رفع.">
+<link rel="canonical" href="https://remote-work-guide.github.io/tools/print-pdf-as-poster/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="طباعة PDF كبوستر">
+<meta property="og:description" content="قسّم صفحات PDF على كذا ورقة A4 أو A3 واطبعها، وبعدين الصقها لبوستر كبير، جوه المتصفح وبدون رفع.">
+<meta property="og:url" content="https://remote-work-guide.github.io/tools/print-pdf-as-poster/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.field select{max-width:none}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "طباعة PDF كبوستر",
+   "url": "https://remote-work-guide.github.io/tools/print-pdf-as-poster/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "قسّم صفحات PDF على كذا ورقة A4 أو A3 واطبعها، وبعدين الصقها لبوستر كبير، جوه المتصفح وبدون رفع."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "البوستر بيطلع بحجم قد إيه؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "على A4 بشبكة 2×2 بتطلع ورقة حوالي 42×59 سم، و3×3 حوالي 63×89 سم. المقاس الفعلي بيعتمد على نسبة الصفحة."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ألزق إزاي؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "اختار تداخل 5 أو 10 مم، اطبع، اقص الزيادة من جهة واحدة، والصقها على السطر اللي تحت."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ليه الطبعة مش حادة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "التكبير مش بيضيف تفاصيل. لو الصفحة أصلها صورة صغيرة، البوستر هيبان مش واضح."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيشتغل على الموبايل؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، بس الملفات الكبيرة بتاخد وقت وذاكرة."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool" data-i18n="skip">تخطَّ إلى الأداة</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+    <span class="head-spacer"></span>
+    <button class="lang-btn" type="button" data-lang-label>English</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">طباعة PDF كبوستر</h1>
+    <p class="lede" data-i18n="lede">قسّم الصفحة على كذا ورقة A4 أو A3 واطبعها، وبعدين الصقها لبوستر كبير. الملف ما بيطلعش من جهازك.</p>
+    <ul class="chips">
+      <li class="chip"><span data-i18n="chip.noupload">بدون رفع</span></li>
+      <li class="chip"><span data-i18n="chip.free">مجاني بالكامل</span></li>
+      <li class="chip"><span data-i18n="chip.mobile">يعمل على الموبايل</span></li>
+      <li class="chip"><span data-i18n="chip.big">بوستر من طابعة عادية</span></li>
+    </ul>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-h">
+    <div class="tool-body">
+      <h2 id="tool-h" class="visually-hidden" data-i18n="tool.heading">الأداة</h2>
+      <div class="drop" id="drop" role="button" tabindex="0" data-i18n-attr="aria-label:drop.title">
+        <strong data-i18n="drop.title">اسحب ملف PDF هنا</strong>
+        <span data-i18n="drop.sub">أو اضغط لاختيار ملف واحد</span>
+        <span class="pick"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#upload"/></svg><span data-i18n="drop.pick">اختار ملف</span></span>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      </div>
+
+      <div id="panel" hidden>
+        <p class="hint" id="fileinfo" style="margin-top:14px"></p>
+        <div class="opts">
+          <div class="field">
+            <label for="grid" data-i18n="opt.grid">التقسيم</label>
+            <select id="grid">
+              <option value="2x2" selected>2×2</option>
+              <option value="3x3">3×3</option>
+              <option value="2x3">2×3</option>
+              <option value="3x2">3×2</option>
+              <option value="4x4">4×4</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="paper" data-i18n="opt.paper">مقاس الورق</label>
+            <select id="paper">
+              <option value="a4" selected data-i18n="paper.a4">A4</option>
+              <option value="a3" data-i18n="paper.a3">A3</option>
+              <option value="letter" data-i18n="paper.letter">Letter</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="overlap" data-i18n="opt.overlap">تداخل للّزق</label>
+            <select id="overlap">
+              <option value="0" selected data-i18n="ov.0">بدون تداخل</option>
+              <option value="5" data-i18n="ov.5">5 مم</option>
+              <option value="10" data-i18n="ov.10">10 مم</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="outname" data-i18n="opt.name">اسم الملف الناتج</label>
+            <input id="outname" type="text" value="" placeholder="document-poster" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="run">
+          <button class="btn btn-primary" id="run" type="button" data-i18n="run">اعمل البوستر ونزّل</button>
+          <button class="btn btn-ghost" id="reset" type="button" data-i18n="reset">ابدأ من جديد</button>
+        </div>
+        <p class="hint" data-i18n="hint">اطبع الورق بمقاسه الحقيقي (100%، من غير Fit to page) وبعدين الصق الأجزاء بالترتيب: الصف الأول من الشمال لليمين، وبعده اللي تحته.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <div class="result" id="result" hidden></div>
+      <noscript><div class="msg warn" style="margin-top:16px">الأداة محتاجة JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <div class="prose">
+    <section class="lang-block" data-lang-block="ar">
+      <h2>إزاي بتشتغل</h2>
+      <ol class="steps">
+        <li><strong>افتح الملف.</strong> اسحب PDF أو اختاره.</li>
+        <li><strong>اختار التقسيم والورق.</strong> 2×2 على A4 بيديك بوستر بحجم A2 تقريبًا؛ 3×3 بيكبّره أكتر.</li>
+        <li><strong>نزّل واطبع.</strong> بمقاس 100%، وبعدين الصق الأجزاء بالترتيب.</li>
+      </ol>
+      <h2>الترتيب اللي بيتطلع</h2>
+      <p>الصفحة بتتقسم لشبكة، وكل جزء بيطلع صفحة لوحده بنفس ترتيب القراءة: الصف الأول من الشمال لليمين، وبعده الصف اللي تحته.</p>
+      <h2>ليه ملفك ما بيطلعش من جهازك</h2>
+      <p>التقطيع بيتعمل في المتصفح بنسخ الصفحة على كل ورقة. مفيش رفع ولا طلب شبكة.</p>
+      <h2>اللي الأداة ما بتعملهوش</h2>
+      <ul>
+        <li><strong>ما بتضيفش علامات لزق أو خطوط قص</strong> على الحواف؛ التداخل الاختياري بيساعدك تلزق بدقة.</li>
+        <li><strong>ما بتكبّرش جودة الصفحة.</strong> الصفحة بتتكبر بصريًا؛ لو أصلها صورة صغيرة، هتبان مش واضحة على البوستر.</li>
+        <li><strong>ما بتدوّرش الصفحات</strong> اللي جاية بالعرض.</li>
+        <li><strong>ما بتطبعش لوحدها</strong>؛ إعداد الطباعة (100%، بدون Fit to page) عليك.</li>
+        <li><strong>شبكة واحدة لكل الملف</strong>؛ مش ممكن كل صفحة بتقسيم مختلف.</li>
+        <li><strong>الملفات المشفرة</strong> لازم تتفتح بكلمة السر الأول.</li>
+      </ul>
+      <h2>أسئلة متكررة</h2>
+      <div class="faq">
+<details><summary>البوستر بيطلع بحجم قد إيه؟</summary><div class="a"><p>على A4 بشبكة 2×2 بتطلع ورقة حوالي 42×59 سم، و3×3 حوالي 63×89 سم. المقاس الفعلي بيعتمد على نسبة الصفحة.</p></div></details><details><summary>ألزق إزاي؟</summary><div class="a"><p>اختار تداخل 5 أو 10 مم، اطبع، اقص الزيادة من جهة واحدة، والصقها على السطر اللي تحت.</p></div></details><details><summary>ليه الطبعة مش حادة؟</summary><div class="a"><p>التكبير مش بيضيف تفاصيل. لو الصفحة أصلها صورة صغيرة، البوستر هيبان مش واضح.</p></div></details><details><summary>بيشتغل على الموبايل؟</summary><div class="a"><p>أيوه، بس الملفات الكبيرة بتاخد وقت وذاكرة.</p></div></details>
+      </div>
+    </section>
+    <section class="lang-block" data-lang-block="en" lang="en" dir="ltr">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Open the file.</strong> Drop a PDF or pick one.</li>
+        <li><strong>Pick a grid and paper.</strong> 2×2 on A4 gives roughly an A2 poster; 3×3 goes bigger.</li>
+        <li><strong>Download and print.</strong> At 100%, then glue the pieces in order.</li>
+      </ol>
+      <h2>The order you get</h2>
+      <p>Each page is cut into a grid and every piece becomes its own page in reading order: the top row from left to right, then the row below it.</p>
+      <h2>Why the file stays on your device</h2>
+      <p>The cutting happens in the browser by copying the page onto each sheet. Nothing is uploaded and no network request is made.</p>
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>No glue tabs or crop marks</strong> on the edges; the optional overlap is what helps you line the sheets up.</li>
+        <li><strong>It cannot add resolution.</strong> The page is enlarged visually, so a low-resolution scan will look soft on a big poster.</li>
+        <li><strong>No rotating</strong> of landscape pages.</li>
+        <li><strong>It does not print</strong>; the 100% / no fit-to-page setting is yours to make.</li>
+        <li><strong>One grid for the whole file</strong>; you cannot use a different grid per page.</li>
+        <li><strong>Encrypted files</strong> must be unlocked first.</li>
+      </ul>
+      <h2>Questions</h2>
+      <div class="faq">
+<details><summary>How big is the poster?</summary><div class="a"><p>2×2 on A4 gives about 42×59 cm, 3×3 about 63×89 cm. The exact size depends on the page's proportions.</p></div></details><details><summary>How do I glue it?</summary><div class="a"><p>Pick a 5 or 10 mm overlap, print, trim the extra on one edge, and glue it over the matching edge of the next sheet.</p></div></details><details><summary>Why does it look soft?</summary><div class="a"><p>Enlarging adds no detail. If the page is a small image to begin with, the poster will look soft.</p></div></details><details><summary>Does it work on a phone?</summary><div class="a"><p>Yes, though large files take time and memory.</p></div></details>
+      </div>
+    </section>
+    <nav class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-i18n="related.title">أدوات تانية</h2>
+      <ul>
+        <li><a href="../n-up-pdf/"><span data-i18n="rel1.t">أكثر من صفحة على ورقة</span><span data-i18n="rel1.d">2 أو 4 صفحات في ورقة</span></a></li>
+        <li><a href="../crop-pdf/"><span data-i18n="rel2.t">قص PDF</span><span data-i18n="rel2.d">شيل الهوامش</span></a></li>
+        <li><a href="../resize-image/"><span data-i18n="rel3.t">تغيير مقاس الصور</span><span data-i18n="rel3.d">صوّر بدقة أعلى</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="b" href="../"><svg class="mark" aria-hidden="true"><use href="../assets/icons.svg#mark"/></svg><span data-i18n="brand">أدوات</span></a>
+      <p data-i18n="foot.line">أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://remote-work-guide.github.io/" data-i18n="foot.guide">دليل العمل عن بُعد</a>
+    </div>
+    <p class="foot-legal">© <span id="year">2026</span> <span data-i18n="foot.rights">جميع الحقوق محفوظة.</span></p>
+  </div>
+</footer>
+<script>window.__TOOL_DICT = {"skip":{"ar":"تخطَّ إلى الأداة","en":"Skip to the tool"},"brand":{"ar":"أدوات","en":"Tools"},"drop.title":{"ar":"اسحب ملف PDF هنا","en":"Drop a PDF here"},"drop.sub":{"ar":"أو اضغط لاختيار ملف واحد","en":"or click to pick one file"},"drop.pick":{"ar":"اختار ملف","en":"Choose a file"},"drop.sub.multi":{"ar":"أو اضغط لاختيار ملف","en":"or click to pick a file"},"reset":{"ar":"ابدأ من جديد","en":"Start over"},"related.title":{"ar":"أدوات تانية","en":"Other tools"},"foot.line":{"ar":"أدوات مجانية تعمل في المتصفح. مفيش تسجيل، مفيش رفع، مفيش علامة مائية.","en":"Free tools that run in your browser. No sign-up, no upload, no watermark."},"foot.guide":{"ar":"دليل العمل عن بُعد","en":"Remote Work Guide"},"foot.rights":{"ar":"جميع الحقوق محفوظة.","en":"All rights reserved."},"chip.free":{"ar":"مجاني بالكامل","en":"Completely free"},"chip.noupload":{"ar":"بدون رفع","en":"No upload"},"chip.mobile":{"ar":"يعمل على الموبايل","en":"Works on a phone"},"status.reading":{"ar":"بنفتح الملف…","en":"Opening the file…"},"status.working":{"ar":"بنقطّع الصفحات…","en":"Cutting the pages…"},"status.done":{"ar":"خلص.","en":"Done."},"status.failed":{"ar":"حصلت مشكلة: {err}","en":"Something went wrong: {err}"},"status.badfile":{"ar":"الملف مش PDF صالح، أو متشفر بكلمة سر.","en":"That file is not a valid PDF, or it is password protected."},"result.title":{"ar":"النتيجة","en":"Result"},"result.download":{"ar":"نزّل الملف","en":"Download the file"},"result.downloadZip":{"ar":"نزّل الـ ZIP","en":"Download the ZIP"},"result.size":{"ar":"الحجم: {size}","en":"Size: {size}"},"result.one":{"ar":"{name} — {size}","en":"{name} — {size}"},"result.zip":{"ar":"{name} — {files} ملف · {size}","en":"{name} — {files} files · {size}"},"info.file":{"ar":"{name} · {pages} صفحة · {size}","en":"{name} · {pages} pages · {size}"},"opt.name":{"ar":"اسم الملف الناتج","en":"Output file name"},"opt.pages":{"ar":"الصفحات","en":"Pages"},"opt.pages.hint":{"ar":"سيبه فاضي لكل الصفحات. مثال: 1-3, 5","en":"Leave empty for every page. Example: 1-3, 5"},"err.range":{"ar":"النطاق مش مفهوم. اكتب زي 1-3, 5","en":"That range does not parse. Try 1-3, 5"},"err.nopages":{"ar":"مفيش صفحات مختارة.","en":"No pages selected."},"err.allpages":{"ar":"مش ممكن تشيل كل الصفحات. لازم تفضل صفحة واحدة على الأقل.","en":"You cannot remove every page. At least one has to stay."},"unit.page":{"ar":"صفحة","en":"page"},"unit.pages":{"ar":"صفحة","en":"pages"},"noscript":{"ar":"الأداة محتاجة JavaScript.","en":"This tool needs JavaScript."},"tool.heading":{"ar":"الأداة","en":"Tool"},"opt.grid":{"ar":"التقسيم","en":"Grid"},"opt.paper":{"ar":"مقاس الورق","en":"Paper"},"paper.a4":{"ar":"A4","en":"A4"},"paper.a3":{"ar":"A3","en":"A3"},"paper.letter":{"ar":"Letter","en":"Letter"},"opt.overlap":{"ar":"تداخل للّزق","en":"Overlap for gluing"},"ov.0":{"ar":"بدون تداخل","en":"No overlap"},"ov.5":{"ar":"5 مم","en":"5 mm"},"ov.10":{"ar":"10 مم","en":"10 mm"},"run":{"ar":"اعمل البوستر ونزّل","en":"Build the poster"},"result.tiles":{"ar":"{n} صفحة اتقسمت على شبكة {grid}: {tiles} ورقة للطباعة واللزق.","en":"{n} pages cut on a {grid} grid: {tiles} sheets to print and glue."},"hint":{"ar":"اطبع الورق بمقاسه الحقيقي (100%، من غير Fit to page) وبعدين الصق الأجزاء بالترتيب: الصف الأول من الشمال لليمين، وبعده اللي تحته.","en":"Print at actual size (100%, no fit-to-page), then glue the pieces in order: top row left to right, then the row below it."},"chip.big":{"ar":"بوستر من طابعة عادية","en":"Big poster, normal printer"},"h1":{"ar":"طباعة PDF كبوستر","en":"Print PDF as poster"},"lede":{"ar":"قسّم الصفحة على كذا ورقة A4 أو A3 واطبعها، وبعدين الصقها لبوستر كبير. الملف ما بيطلعش من جهازك.","en":"Split a page across several A4 or A3 sheets, print them, and glue them into a big poster. The file never leaves your device."},"title":{"ar":"طباعة PDF كبوستر","en":"Print PDF as poster"},"desc":{"ar":"قسّم صفحات PDF على شبكة أوراق A4 أو A3 للطباعة واللزق، جوه المتصفح وبدون رفع.","en":"Cut PDF pages into a grid of A4 or A3 sheets to print and glue, no upload."},"meta.title":{"ar":"طباعة PDF كبوستر","en":"Print PDF as poster"},"meta.description":{"ar":"قسّم صفحات PDF على كذا ورقة A4 أو A3 واطبعها، وبعدين الصقها لبوستر كبير، جوه المتصفح وبدون رفع.","en":"Split PDF pages across several A4 or A3 sheets, print them and glue them into a big poster, in the browser with no upload."},"rel1.t":{"ar":"أكثر من صفحة على ورقة","en":"N-up PDF"},"rel1.d":{"ar":"2 أو 4 صفحات في ورقة","en":"2 or 4 pages per sheet"},"rel2.t":{"ar":"قص PDF","en":"Crop PDF"},"rel2.d":{"ar":"شيل الهوامش","en":"Trim the margins"},"rel3.t":{"ar":"تغيير مقاس الصور","en":"Resize image"},"rel3.d":{"ar":"صوّر بدقة أعلى","en":"Bigger source images"}};</script>
+<script src="../assets/shell.js"></script>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../assets/thumbs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
